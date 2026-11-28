@@ -59,7 +59,7 @@ public:
         p.add(Widget::Kind::Knob, "MODO", "mode", 7.40f, 30.0f);
         p.add(Widget::Kind::Knob, "IDADE", "min_age", 21.40f, 30.0f);
         p.add(Widget::Kind::Knob, "DUR", "length", 35.40f, 30.0f);
-        p.add(Widget::Kind::Knob, "CHANCE", "chance", 7.40f, 50.0f);
+        p.add(Widget::Kind::Knob, "PROB", "chance", 7.40f, 50.0f);
         p.add(Widget::Kind::Knob, "PROF", "depth", 21.40f, 50.0f);
         p.add(Widget::Kind::Knob, "SEED", "seed", 35.40f, 50.0f);
         p.add(Widget::Kind::Jack, "IN", "in:in", 18.40f, 90.0f);

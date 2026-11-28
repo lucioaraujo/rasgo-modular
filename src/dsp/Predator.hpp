@@ -56,7 +56,7 @@ public:
         p.hp = 10;
         p.add(Widget::Kind::Label, "PREDATOR", "", 2.5f, 2.0f);
         p.add(Widget::Kind::Display, "predator", "", 2.5f, 6.0f, 45.8f);
-        p.add(Widget::Kind::Knob, "PERIOD", "period", 5.0f, 30.0f);
+        p.add(Widget::Kind::Knob, "CYCLE", "period", 5.0f, 30.0f);
         p.add(Widget::Kind::Knob, "SIZE", "size", 20.5f, 30.0f);
         p.add(Widget::Kind::Knob, "HUNT", "hunt", 36.0f, 30.0f);
         p.add(Widget::Kind::Knob, "WILD", "wild", 5.0f, 50.0f);

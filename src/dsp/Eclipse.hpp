@@ -70,14 +70,14 @@ public:
         p.add(Widget::Kind::Knob, "SPEED", "speed", 7.40f, 46.0f);
         p.add(Widget::Kind::Knob, "LIMIT", "limit", 21.40f, 46.0f);
         p.add(Widget::Kind::Knob, "GATE", "gate_len", 35.40f, 46.0f);
-        p.add(Widget::Kind::Jack, "CLK", "in:clock", 6.00f, 92.0f);
-        p.add(Widget::Kind::Jack, "RST", "in:reset", 18.00f, 92.0f);
-        p.add(Widget::Kind::Jack, "ALIGN", "out:align", 31.00f, 92.0f);
-        p.add(Widget::Kind::Jack, "PHASE", "out:phase", 44.00f, 92.0f);
-        p.add(Widget::Kind::Jack, "SUN", "out:sun", 6.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "MOON", "out:moon", 18.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "NEW", "out:new", 31.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "NODE", "out:node", 44.00f, 110.0f);
+        p.add(Widget::Kind::Jack, "CLK", "in:clock", 19.05f, 76.0f);
+        p.add(Widget::Kind::Jack, "RST", "in:reset", 31.75f, 76.0f);
+        p.add(Widget::Kind::Jack, "ALIGN", "out:align", 11.40f, 93.0f);
+        p.add(Widget::Kind::Jack, "PHASE", "out:phase", 25.40f, 93.0f);
+        p.add(Widget::Kind::Jack, "SUN", "out:sun", 39.40f, 93.0f);
+        p.add(Widget::Kind::Jack, "MOON", "out:moon", 11.40f, 110.0f);
+        p.add(Widget::Kind::Jack, "NEW", "out:new", 25.40f, 110.0f);
+        p.add(Widget::Kind::Jack, "NODE", "out:node", 39.40f, 110.0f);
         return p;
     }
 

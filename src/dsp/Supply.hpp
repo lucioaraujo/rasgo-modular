@@ -54,11 +54,11 @@ public:
         p.add(Widget::Kind::Knob, "ENERG", "energy", 6.0f, 30.0f);
         p.add(Widget::Kind::Knob, "QUEDA", "sag", 24.0f, 30.0f);
         p.add(Widget::Kind::Knob, "TEMPO", "time", 6.0f, 52.0f);
-        p.add(Widget::Kind::Knob, "DERIVA", "wander", 24.0f, 52.0f);
+        p.add(Widget::Kind::Knob, "DERIV", "wander", 24.0f, 52.0f);
         p.add(Widget::Kind::Jack, "CARGA", "in:load", 7.0f, 82.0f);
         p.add(Widget::Kind::Jack, "ENERG", "in:energy_cv", 21.0f, 82.0f);
-        p.add(Widget::Kind::Jack, "TRILHO", "out:rail", 7.0f, 98.0f);
-        p.add(Widget::Kind::Jack, "FALHA", "out:fail", 21.0f, 98.0f);
+        p.add(Widget::Kind::Jack, "TRILHO", "out:rail", 8.6f, 98.0f);
+        p.add(Widget::Kind::Jack, "FALHA", "out:fail", 24.6f, 98.0f);
         p.add(Widget::Kind::Jack, "D1", "out:d1", 5.0f, 116.0f);
         p.add(Widget::Kind::Jack, "D2", "out:d2", 14.0f, 116.0f);
         p.add(Widget::Kind::Jack, "D3", "out:d3", 23.0f, 116.0f);

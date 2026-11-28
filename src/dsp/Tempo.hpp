@@ -71,7 +71,7 @@ public:
         p.add(Widget::Kind::Knob, "MODE", "mode", 63.0f, 30.0f);
         p.add(Widget::Kind::Knob, "PHR", "phrase", 7.0f, 52.0f);
         p.add(Widget::Kind::Knob, "ARCH", "arch_depth", 21.0f, 52.0f);
-        p.add(Widget::Kind::Knob, "RUBATO", "rubato", 35.0f, 52.0f);
+        p.add(Widget::Kind::Knob, "RUBAT", "rubato", 35.0f, 52.0f);
         p.add(Widget::Kind::Knob, "MOLA", "spring", 49.0f, 52.0f);
         p.add(Widget::Kind::Knob, "FERMT", "fermata_len", 63.0f, 52.0f);
         p.add(Widget::Kind::Knob, "SEED", "seed", 7.0f, 74.0f);

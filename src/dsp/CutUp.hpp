@@ -57,15 +57,15 @@ public:
         p.add(Widget::Kind::Label, "CUT-UP", "", 2.5f, 2.0f);
         p.add(Widget::Kind::Display, "cutup", "", 2.5f, 6.0f, 45.80f);
         p.add(Widget::Kind::Knob, "MICRO", "micro_n", 5.40f, 31.0f);
-        p.add(Widget::Kind::Knob, "CHANCE", "chance", 18.40f, 27.0f, 14.0f);   // o herói
+        p.add(Widget::Kind::Knob, "PROB", "chance", 18.40f, 27.0f, 14.0f);   // o herói
         p.add(Widget::Kind::Knob, "MIX", "mix", 37.40f, 31.0f);
         p.add(Widget::Kind::Knob, "SEED", "seed", 21.40f, 52.0f);
-        p.add(Widget::Kind::Jack, "IN", "in:in", 19.05f, 76.0f);
-        p.add(Widget::Kind::Jack, "CLK", "in:clock", 31.75f, 76.0f);
-        p.add(Widget::Kind::Jack, "STUT", "in:stutter", 6.00f, 93.0f);
-        p.add(Widget::Kind::Jack, "BURST", "in:burst", 19.00f, 93.0f);
-        p.add(Widget::Kind::Jack, "MICRO", "in:micro", 32.00f, 93.0f);
-        p.add(Widget::Kind::Jack, "GAP", "in:gap", 45.00f, 93.0f);
+        p.add(Widget::Kind::Jack, "IN", "in:in", 11.40f, 76.0f);
+        p.add(Widget::Kind::Jack, "CLK", "in:clock", 25.40f, 76.0f);
+        p.add(Widget::Kind::Jack, "STUT", "in:stutter", 39.40f, 76.0f);
+        p.add(Widget::Kind::Jack, "BURST", "in:burst", 11.40f, 93.0f);
+        p.add(Widget::Kind::Jack, "MICRO", "in:micro", 25.40f, 93.0f);
+        p.add(Widget::Kind::Jack, "GAP", "in:gap", 39.40f, 93.0f);
         p.add(Widget::Kind::Jack, "OUT", "out:out", 19.05f, 110.0f);
         p.add(Widget::Kind::Jack, "ATIVO", "out:active", 31.75f, 110.0f);
         return p;

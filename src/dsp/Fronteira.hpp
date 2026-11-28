@@ -58,12 +58,12 @@ public:
         p.add(Widget::Kind::Knob, "LIM", "threshold", 18.40f, 27.0f, 14.0f);   // o herói
         p.add(Widget::Kind::Knob, "MIN", "min_notes", 37.40f, 31.0f);
         p.add(Widget::Kind::Knob, "SIL", "silence", 21.40f, 52.0f);
-        p.add(Widget::Kind::Jack, "PTCH", "in:pitch", 19.05f, 92.0f);
-        p.add(Widget::Kind::Jack, "GATE", "in:gate", 31.75f, 92.0f);
-        p.add(Widget::Kind::Jack, "FRONT", "out:boundary", 7.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "FORCA", "out:strength", 19.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "NOTAS", "out:notes", 31.00f, 110.0f);
-        p.add(Widget::Kind::Jack, "FIM", "out:end", 43.00f, 110.0f);
+        p.add(Widget::Kind::Jack, "PTCH", "in:pitch", 11.40f, 92.0f);
+        p.add(Widget::Kind::Jack, "GATE", "in:gate", 25.40f, 92.0f);
+        p.add(Widget::Kind::Jack, "FRONT", "out:boundary", 39.40f, 92.0f);
+        p.add(Widget::Kind::Jack, "FORCA", "out:strength", 11.40f, 110.0f);
+        p.add(Widget::Kind::Jack, "NOTAS", "out:notes", 25.40f, 110.0f);
+        p.add(Widget::Kind::Jack, "FIM", "out:end", 39.40f, 110.0f);
         return p;
     }
 

@@ -65,7 +65,7 @@ public:
         p.add(Widget::Kind::Toggle, "PULSO", "pulse", 28.0f, 21.0f);
         p.add(Widget::Kind::Toggle, "TRANS", "transistor", 6.0f, 30.0f);
         p.add(Widget::Kind::Toggle, "REFLX", "reflux", 28.0f, 30.0f);
-        p.add(Widget::Kind::Toggle, "FALANTE", "speaker", 6.0f, 39.0f);
+        p.add(Widget::Kind::Toggle, "FALAN", "speaker", 6.0f, 39.0f);
         p.add(Widget::Kind::Knob, "MEM", "memory", 7.40f, 54.0f);
         p.add(Widget::Kind::Knob, "CORPO", "body", 21.40f, 54.0f);
         p.add(Widget::Kind::Knob, "NIVEL", "level", 35.40f, 54.0f);

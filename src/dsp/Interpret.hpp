@@ -75,8 +75,8 @@ public:
         p.add(Widget::Kind::Knob, "VIB", "vibrato", c3 - 4.0f, 28.0f);
         p.add(Widget::Kind::Knob, "ENERG", "energy", c1 - 4.0f, 48.0f);
         p.add(Widget::Kind::Knob, "SUAV", "softness", c2 - 4.0f, 48.0f);
-        p.add(Widget::Kind::Knob, "BRILHO", "brightness", c3 - 4.0f, 48.0f);
-        p.add(Widget::Kind::Knob, "DERIVA", "drift", c2 - 4.0f, 68.0f);
+        p.add(Widget::Kind::Knob, "BRILH", "brightness", c3 - 4.0f, 48.0f);
+        p.add(Widget::Kind::Knob, "DERIV", "drift", c2 - 4.0f, 68.0f);
         p.add(Widget::Kind::Jack, "PTCH", "in:pitch", c1, 90.0f);
         p.add(Widget::Kind::Jack, "GATE", "in:gate", c2, 90.0f);
         p.add(Widget::Kind::Jack, "CAR", "in:character", c3, 90.0f);

@@ -59,18 +59,18 @@ public:
         // §4, aprovada em 26/11/2026): colunas simétricas, fileiras em passo
         // regular e a última em 110 mm — a marca RASGO volta ao centro (autor,
         // 26/11: "manter no centro e subir um pouco os jacks").
-        p.add(Widget::Kind::Knob, "N1", "n1", 12.51f, 26.0f);
-        p.add(Widget::Kind::Knob, "N2", "n2", 25.21f, 26.0f);
-        p.add(Widget::Kind::Knob, "N3", "n3", 37.91f, 26.0f);
-        p.add(Widget::Kind::Knob, "N4", "n4", 50.61f, 26.0f);
-        p.add(Widget::Kind::Knob, "F1", "phi1", 12.51f, 44.0f);
-        p.add(Widget::Kind::Knob, "F2", "phi2", 25.21f, 44.0f);
-        p.add(Widget::Kind::Knob, "F3", "phi3", 37.91f, 44.0f);
-        p.add(Widget::Kind::Knob, "F4", "phi4", 50.61f, 44.0f);
-        p.add(Widget::Kind::Knob, "CICLO", "cycle", 25.21f, 62.0f);
-        p.add(Widget::Kind::Knob, "PASSOS", "steps", 37.91f, 62.0f);
-        p.add(Widget::Kind::Jack, "CLK", "in:clock", 29.21f, 80.0f);
-        p.add(Widget::Kind::Jack, "RST", "in:reset", 41.91f, 80.0f);
+        p.add(Widget::Kind::Knob, "N1", "n1", 12.51f, 28.0f);
+        p.add(Widget::Kind::Knob, "N2", "n2", 25.21f, 28.0f);
+        p.add(Widget::Kind::Knob, "N3", "n3", 37.91f, 28.0f);
+        p.add(Widget::Kind::Knob, "N4", "n4", 50.61f, 28.0f);
+        p.add(Widget::Kind::Knob, "F1", "phi1", 12.51f, 46.0f);
+        p.add(Widget::Kind::Knob, "F2", "phi2", 25.21f, 46.0f);
+        p.add(Widget::Kind::Knob, "F3", "phi3", 37.91f, 46.0f);
+        p.add(Widget::Kind::Knob, "F4", "phi4", 50.61f, 46.0f);
+        p.add(Widget::Kind::Knob, "CICLO", "cycle", 24.56f, 63.0f);
+        p.add(Widget::Kind::Knob, "PASSO", "steps", 38.56f, 63.0f);
+        p.add(Widget::Kind::Jack, "CLK", "in:clock", 29.21f, 81.0f);
+        p.add(Widget::Kind::Jack, "RST", "in:reset", 41.91f, 81.0f);
         p.add(Widget::Kind::Jack, "G1", "out:g1", 16.51f, 95.0f);
         p.add(Widget::Kind::Jack, "G2", "out:g2", 29.21f, 95.0f);
         p.add(Widget::Kind::Jack, "G3", "out:g3", 41.91f, 95.0f);

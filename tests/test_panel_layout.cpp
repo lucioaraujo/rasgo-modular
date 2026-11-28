@@ -7,6 +7,7 @@
 // Gate contra regressão: um módulo novo com knobs apertados / rótulo
 // longo demais quebra este teste.
 
+#include <cmath>
 #include <set>
 #include "core/SignalGraph.hpp"
 #include "panel/ModuleCatalog.hpp"   // o catálogo inteiro (ver o fim de main)
@@ -102,6 +103,30 @@ constexpr float kCharMM = 2.8f;
 constexpr float kKn = 9.0f;
 constexpr float kTg = 4.4f;
 
+// a legenda de um toggle simples cabe à direita? (ver o uso abaixo)
+bool cabeADireita(const Panel& p, const Widget& w) {
+    const float W = static_cast<float>(p.hp) * 5.08f;
+    float limite = W - 3.0f;
+    for (const auto& o : p.widgets) {
+        if (&o == &w || o.kind == Widget::Kind::Label) continue;
+        float ox = o.x, oy0 = o.y, oy1 = o.y + 4.0f;
+        if (o.kind == Widget::Kind::Jack) { ox = o.x - 2.4f; oy0 = o.y - 7.0f; oy1 = o.y + 2.4f; }
+        else if (o.kind == Widget::Kind::Knob) { ox = o.x - 2.0f; oy0 = o.y - 4.0f; oy1 = o.y + (o.span > 1.0f ? o.span : 8.0f); }
+        else if (o.kind == Widget::Kind::Slider) { ox = o.x - 2.0f; oy1 = o.y + 33.5f; }
+        else if (o.kind == Widget::Kind::Display) { oy1 = o.y + o.height; }
+        if (ox <= w.x || oy1 < w.y || oy0 > w.y + 4.0f) continue;
+        limite = std::min(limite, ox - 0.5f);
+    }
+    return w.x + 4.0f + 0.5f + static_cast<float>(w.label.size()) * kCharMM <= limite;
+}
+bool toggleADireita(const Panel& p, const Widget& w) {
+    if (!cabeADireita(p, w)) return false;
+    for (const auto& o : p.widgets)
+        if (&o != &w && o.kind == Widget::Kind::Toggle && o.span <= 1.0f
+            && std::fabs(o.y - w.y) < 0.5f && !cabeADireita(p, o)) return false;
+    return true;
+}
+
 std::vector<Rect> footprints(const std::string& type, const Panel& p) {
     std::vector<Rect> v;
     // MATRIX: os 16 g<jk> NÃO são desenhados como knobs — `panel_main.cpp`
@@ -141,8 +166,20 @@ std::vector<Rect> footprints(const std::string& type, const Panel& p) {
             break;
         case Widget::Kind::Toggle:
             v.push_back({w.x, w.y, kTg, kTg, "tgl:" + w.label});
-            v.push_back({w.x + kTg / 2 - tw / 2, w.y + kTg + 1.0f, tw, 4.0f,
-                         "rot:" + w.label});
+            // A legenda do toggle segue a regra dos desenhos (`rack.js`
+            // `rotuloCabeADireita`, a mesma no app): à direita da caixa se
+            // couber antes da margem e do próximo controle da fileira (e se
+            // os toggles da mesma fileira couberem também); senão, centrada
+            // embaixo em 9 mm. O modelo antigo punha sempre embaixo e acusava
+            // VIA e POLY-IN à toa (28/11/2026).
+            if (w.span > 1.0f)
+                v.push_back({w.x + kTg / 2 - tw / 2, w.y + kTg + 1.0f, tw, 4.0f,
+                             "rot:" + w.label});
+            else if (toggleADireita(p, w))
+                v.push_back({w.x + kTg + 0.5f, w.y, tw, kTg, "rot:" + w.label});
+            else
+                v.push_back({w.x + kTg / 2 - 4.5f, w.y + kTg + 1.0f, 9.0f, 4.0f,
+                             "rot:" + w.label});
             break;
         case Widget::Kind::Jack:
             v.push_back({w.x - 2.6f, w.y - 2.6f, 5.2f, 5.2f, "jack:" + w.label});
@@ -177,9 +214,9 @@ bool overlap(const Rect& a, const Rect& b) {
 // próximo lote da revisão de painéis — cada módulo sai desta lista ao ser
 // corrigido. Registro em TAREFAS.md.
 bool ergonomiaPendente(const std::string& t) {
-    static const std::set<std::string> pend = {
-        "POLY-IN", "SUPPLY", "PREDATOR", "POLYGON", "ECLIPSE", "TEMPO", "FRONTEIRA",
-        "INTERPRET", "VIA", "APOCRIFO", "CUTUP"};
+    // vazia desde 28/11/2026: os 11 achados foram corrigidos (POLY-IN e VIA
+    // eram o modelo antigo da legenda do toggle)
+    static const std::set<std::string> pend = {};
     return pend.count(t) > 0;
 }
 
