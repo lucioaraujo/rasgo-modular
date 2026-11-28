@@ -64,22 +64,23 @@ public:
         // creio que podemos diminuir a largura"): duas fileiras de três
         // knobs nas mesmas colunas, as quatro entradas numa fileira e a saída
         // sozinha embaixo, no centro (G1–G4).
+        // Personalização (autor, 28/11/2026: "avance nos 16 módulos que ainda
+        // faltam personalizar"; jacks embaixo): a vogal
+        // grande no centro; SHIFT e RES nos lados.
         p.hp = 10;
-        const float k[3] = {11.4f, 25.4f, 39.4f};          // colunas dos knobs
-        const float j[4] = {10.16f, 20.32f, 30.48f, 40.64f};   // das entradas
         p.add(Widget::Kind::Label, "FORMANT", "", 2.5f, 2.0f);
-        p.add(Widget::Kind::Display, "spec", "", 2.5f, 6.0f, 45.8f);
-        p.add(Widget::Kind::Knob, "VOWEL", "vowel", k[0] - 4.0f, 32.0f);
-        p.add(Widget::Kind::Knob, "SHIFT", "shift", k[1] - 4.0f, 32.0f);
-        p.add(Widget::Kind::Knob, "RES", "res", k[2] - 4.0f, 32.0f);
-        p.add(Widget::Kind::Knob, "MIX", "mix", k[0] - 4.0f, 52.0f);
-        p.add(Widget::Kind::Knob, "DRIFT", "drift", k[1] - 4.0f, 52.0f);
-        p.add(Widget::Kind::Knob, "VOCOD", "vocoder", k[2] - 4.0f, 52.0f);
-        p.add(Widget::Kind::Jack, "IN", "in:in", j[0], 88.0f);
-        p.add(Widget::Kind::Jack, "VOW", "in:vowel", j[1], 88.0f);
-        p.add(Widget::Kind::Jack, "SHF", "in:shift", j[2], 88.0f);
-        p.add(Widget::Kind::Jack, "MOD", "in:mod", j[3], 88.0f);
-        p.add(Widget::Kind::Jack, "OUT", "out:out", 25.4f, 110.0f);
+        p.add(Widget::Kind::Display, "spec", "", 2.5f, 6.0f, 45.80f);
+        p.add(Widget::Kind::Knob, "SHIFT", "shift", 5.40f, 31.0f);
+        p.add(Widget::Kind::Knob, "VOWEL", "vowel", 18.40f, 27.0f, 14.0f);   // o herói
+        p.add(Widget::Kind::Knob, "RES", "res", 37.40f, 31.0f);
+        p.add(Widget::Kind::Knob, "MIX", "mix", 7.40f, 52.0f);
+        p.add(Widget::Kind::Knob, "DRIFT", "drift", 21.40f, 52.0f);
+        p.add(Widget::Kind::Knob, "VOCOD", "vocoder", 35.40f, 52.0f);
+        p.add(Widget::Kind::Jack, "IN", "in:in", 10.16f, 88.0f);
+        p.add(Widget::Kind::Jack, "VOW", "in:vowel", 20.32f, 88.0f);
+        p.add(Widget::Kind::Jack, "SHF", "in:shift", 30.48f, 88.0f);
+        p.add(Widget::Kind::Jack, "MOD", "in:mod", 40.64f, 88.0f);
+        p.add(Widget::Kind::Jack, "OUT", "out:out", 25.40f, 110.0f);
         return p;
     }
 

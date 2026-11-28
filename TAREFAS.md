@@ -134,6 +134,14 @@ pelo `git log` e pela conversa.
   foi publicada (website/play, build de ee245a8) e o site ganhou a seção
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
+  **Ponto de retomada (28/11, fim da personalização):** 11 pendências do
+  teste corrigidas (lista vazia) e os 16 restantes personalizados — ver
+  `dossies/AUDITORIA_diagramacao_paineis.md` §7.2. Página de tocar
+  republicada e push feitos a pedido do autor. Pendente: herói do
+  FILTER/SHIFTER (sem escolha do autor); cabeçalho da página de tocar quebra
+  em duas linhas a 1600 px; o plugin VCV recebe tudo na próxima regeração;
+  resto da lista de inovações (atenuverters, grafismo de painel,
+  tipografia, comportamento, manual por módulo, dados técnicos no site).
 - **VCV Library recusou** (#1048, 25/11, Andrew Belt): "While this plugin
   appears to have substantial functionality, it is not at the level of
   human polish we require for plugins on the VCV Library." O Cardinal já

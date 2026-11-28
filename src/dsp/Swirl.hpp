@@ -55,21 +55,20 @@ public:
 
     Panel panel() const override {
         Panel p;
+        // Personalização (autor, 28/11/2026: "avance nos 16 módulos que ainda
+        // faltam personalizar"; jacks embaixo): o giro: RATE
+        // grande no centro, TYPE e DEPTH nos lados.
         p.hp = 12;
         p.add(Widget::Kind::Label, "SWIRL", "", 2.5f, 2.0f);
-        p.add(Widget::Kind::Display, "swirl", "", 2.5f, 6.0f, 56.0f);
-        // Pela gramática de painel (dossies/AUDITORIA_diagramacao_paineis.md
-        // §4, aprovada em 26/11/2026): colunas simétricas, fileiras em passo
-        // regular e a última em 110 mm — a marca RASGO volta ao centro (autor,
-        // 26/11: "manter no centro e subir um pouco os jacks").
-        p.add(Widget::Kind::Knob, "TYPE", "type", 13.78f, 28.0f);
-        p.add(Widget::Kind::Knob, "RATE", "rate", 26.48f, 28.0f);
-        p.add(Widget::Kind::Knob, "DEPTH", "depth", 39.18f, 28.0f);
-        p.add(Widget::Kind::Knob, "FBK", "feedback", 13.78f, 48.0f);
-        p.add(Widget::Kind::Knob, "TONE", "tone", 26.48f, 48.0f);
-        p.add(Widget::Kind::Knob, "SPRD", "spread", 39.18f, 48.0f);
-        p.add(Widget::Kind::Knob, "AGE", "age", 20.13f, 68.0f);
-        p.add(Widget::Kind::Knob, "MIX", "mix", 32.83f, 68.0f);
+        p.add(Widget::Kind::Display, "swirl", "", 2.5f, 6.0f, 55.96f);
+        p.add(Widget::Kind::Knob, "TYPE", "type", 7.48f, 31.0f);
+        p.add(Widget::Kind::Knob, "RATE", "rate", 23.48f, 27.0f, 14.0f);   // o herói
+        p.add(Widget::Kind::Knob, "DEPTH", "depth", 45.48f, 31.0f);
+        p.add(Widget::Kind::Knob, "FBK", "feedback", 12.48f, 50.0f);
+        p.add(Widget::Kind::Knob, "TONE", "tone", 26.48f, 50.0f);
+        p.add(Widget::Kind::Knob, "SPRD", "spread", 40.48f, 50.0f);
+        p.add(Widget::Kind::Knob, "AGE", "age", 19.48f, 66.0f);
+        p.add(Widget::Kind::Knob, "MIX", "mix", 33.48f, 66.0f);
         p.add(Widget::Kind::Jack, "IN", "in:in", 17.78f, 92.0f);
         p.add(Widget::Kind::Jack, "RTM", "in:rate_mod", 30.48f, 92.0f);
         p.add(Widget::Kind::Jack, "MXM", "in:mix_mod", 43.18f, 92.0f);

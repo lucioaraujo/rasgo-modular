@@ -213,6 +213,17 @@ mostra sem falhar, até o próximo lote os corrigir: POLY-IN, SUPPLY,
 PREDATOR, POLYGON, ECLIPSE, TEMPO, FRONTEIRA, INTERPRET, VIA, APOCRIFO,
 CUT-UP.
 
+**28/11, fechamento:** as 11 pendências foram corrigidas (legendas
+redistribuídas; nomes encurtados para 5 letras: CYCLE, DERIV, PASSO,
+RUBAT, BRILH, FALAN, PROB) e o teste passou a seguir a regra real da
+legenda do toggle (à direita quando cabe) — VIA e POLY-IN eram falso
+alarme; lista de pendentes vazia. Os 16 que faltavam ganharam forma
+própria: herói em BOUNCE, SWIRL, PRISM, TURNTABLE e FORMANT; par em
+PENDULUM, DRIFT, PREDATOR, MOUSSE, APOCRIFO, LOOPER, SAMPLER, LPG,
+VOCODER e SUPPLY; sliders no REFRACT. Fica simples, de propósito, o
+grupo utilitário (MATRIX, MULT, VCA, VCA4, SWITCH, SEQUENCE, MIXER,
+MASTER, SCOPE e afins).
+
 ## 8. A tabela dos 105 (do pior para o melhor)
 
 n = normal, c = compacto. Gerada por `tools/auditar_paineis.mjs` em
