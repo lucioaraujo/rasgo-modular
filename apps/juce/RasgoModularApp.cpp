@@ -3776,13 +3776,6 @@ private:
 
         const juce::Graphics::ScopedSaveState clip(g);
         g.reduceClipRegion(m.bounds.reduced(1));
-        // a área das saídas (`ui::outputPlates`)
-        g.setColour(juce::Colour(0xff000000u | ui::kOutputPlate));
-        for (const auto& r : ui::outputPlates(m.panel))
-            g.fillRoundedRectangle(static_cast<float>(m.bounds.getX() + mmpx(r.x)),
-                                   static_cast<float>(m.bounds.getY() + mmpx(r.y)),
-                                   static_cast<float>(mmpx(r.w)), static_cast<float>(mmpx(r.h)),
-                                   static_cast<float>(mmpx(ui::kOutputPlateRadius)));
         const bool matrix = node.type() == "MATRIX";
         for (const auto& w : m.panel.widgets) {
             if (matrix && w.kind == Widget::Kind::Knob
@@ -3876,6 +3869,15 @@ private:
         const juce::Graphics::ScopedSaveState clip(g);
         g.reduceClipRegion(m.bounds.reduced(1));
         const bool matrix = node.type() == "MATRIX";
+        // a área das saídas (`ui::outputPlates`), na camada FIXA e antes dos
+        // controles: na dinâmica ela cobria os furos e os nomes das saídas
+        // (defeito de 26/11, corrigido em 28/11/2026)
+        g.setColour(juce::Colour(0xff000000u | ui::kOutputPlate));
+        for (const auto& r : ui::outputPlates(m.panel))
+            g.fillRoundedRectangle(static_cast<float>(m.bounds.getX() + mmpx(r.x)),
+                                   static_cast<float>(m.bounds.getY() + mmpx(r.y)),
+                                   static_cast<float>(mmpx(r.w)), static_cast<float>(mmpx(r.h)),
+                                   static_cast<float>(mmpx(ui::kOutputPlateRadius)));
         for (const auto& w : m.panel.widgets) {
             // as 16 células da matriz não são knobs: ver `paintMatrix`
             if (matrix && w.kind == Widget::Kind::Knob
