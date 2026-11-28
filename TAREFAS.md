@@ -137,8 +137,9 @@ pelo `git log` e pela conversa.
   **Ponto de retomada (28/11, fim da personalização):** 11 pendências do
   teste corrigidas (lista vazia) e os 16 restantes personalizados — ver
   `dossies/AUDITORIA_diagramacao_paineis.md` §7.2. Página de tocar
-  republicada e push feitos a pedido do autor. Pendente: herói do
-  FILTER/SHIFTER (sem escolha do autor); cabeçalho da página de tocar quebra
+  republicada e push feitos a pedido do autor. Depois: os 10 sugeridos e o
+  SHIFTER (82 de 105 com forma própria). Pendente: herói do FILTER (sem
+  escolha do autor); cabeçalho da página de tocar quebra
   em duas linhas a 1600 px; o plugin VCV recebe tudo na próxima regeração;
   resto da lista de inovações (atenuverters, grafismo de painel,
   tipografia, comportamento, manual por módulo, dados técnicos no site).

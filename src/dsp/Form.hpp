@@ -75,20 +75,24 @@ public:
         // margens laterais"): sete jacks por fileira não cabiam em 16 HP com
         // 3 mm de margem. Entradas juntas numa fileira, saídas nas duas de
         // baixo (G4); knobs em cinco colunas de 14 mm.
+        // Personalização (autor, 28/11/2026: "avance nesses 10 que sugeriu e
+        // no shifter também"; jacks embaixo): a gramática
+        // (GRAM) grande no centro, entre o tamanho e a profundidade à esquerda e
+        // o gesto e o modo à direita.
         p.hp = 18;
         p.add(Widget::Kind::Label, "FORM", "", 2.5f, 2.0f);
         p.add(Widget::Kind::Display, "arc", "", 2.5f, 6.0f, 86.44f);
-        p.add(Widget::Kind::Knob, "GRAM", "grammar", 13.72f, 28.0f);
-        p.add(Widget::Kind::Knob, "LEN", "length", 27.72f, 28.0f);
-        p.add(Widget::Kind::Knob, "DEPTH", "depth", 41.72f, 28.0f);
-        p.add(Widget::Kind::Knob, "GEST", "gesture", 55.72f, 28.0f);
-        p.add(Widget::Kind::Knob, "MODE", "mode", 69.72f, 28.0f);
-        p.add(Widget::Kind::Knob, "SEG1", "follow1", 13.72f, 48.0f);
-        p.add(Widget::Kind::Knob, "SEG2", "follow2", 27.72f, 48.0f);
-        p.add(Widget::Kind::Knob, "SEG3", "follow3", 41.72f, 48.0f);
-        p.add(Widget::Kind::Knob, "SEG4", "follow4", 55.72f, 48.0f);
-        p.add(Widget::Kind::Knob, "SEED", "seed", 69.72f, 48.0f);
-        p.add(Widget::Kind::Toggle, "LOOP", "loop", 71.72f, 60.0f);
+        p.add(Widget::Kind::Knob, "LEN", "length", 8.72f, 31.0f);
+        p.add(Widget::Kind::Knob, "DEPTH", "depth", 22.72f, 31.0f);
+        p.add(Widget::Kind::Knob, "GRAM", "grammar", 38.72f, 27.0f, 14.0f);   // o herói
+        p.add(Widget::Kind::Knob, "GEST", "gesture", 60.72f, 31.0f);
+        p.add(Widget::Kind::Knob, "MODE", "mode", 74.72f, 31.0f);
+        p.add(Widget::Kind::Knob, "SEG1", "follow1", 13.72f, 50.0f);
+        p.add(Widget::Kind::Knob, "SEG2", "follow2", 27.72f, 50.0f);
+        p.add(Widget::Kind::Knob, "SEG3", "follow3", 41.72f, 50.0f);
+        p.add(Widget::Kind::Knob, "SEG4", "follow4", 55.72f, 50.0f);
+        p.add(Widget::Kind::Knob, "SEED", "seed", 69.72f, 50.0f);
+        p.add(Widget::Kind::Toggle, "LOOP", "loop", 43.72f, 64.0f);
         p.add(Widget::Kind::Jack, "IN1", "in:in1", 6.52f, 80.0f);
         p.add(Widget::Kind::Jack, "IN2", "in:in2", 17.72f, 80.0f);
         p.add(Widget::Kind::Jack, "IN3", "in:in3", 28.92f, 80.0f);

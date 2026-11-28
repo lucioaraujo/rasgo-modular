@@ -57,17 +57,20 @@ public:
         Panel p;
         // Revisão de painel (autor, 26/11/2026): colunas pelo centro, knobs e
         // jacks nas mesmas colunas, saídas embaixo no centro (G1–G4).
+        // Personalização (autor, 28/11/2026: "avance nesses 10 que sugeriu e
+        // no shifter também"; jacks embaixo): o eco: TIME
+        // (a distância) e FBK (quantas voltas), em par de 12 mm.
         p.hp = 12;
         p.add(Widget::Kind::Label, "SPACE", "", 2.5f, 2.0f);
         p.add(Widget::Kind::Display, "taps", "", 2.5f, 6.0f, 55.96f);
-        p.add(Widget::Kind::Knob, "TIME", "time", 5.48f, 30.0f);
-        p.add(Widget::Kind::Knob, "TAPS", "taps", 19.48f, 30.0f);
-        p.add(Widget::Kind::Knob, "SPRD", "spread", 33.48f, 30.0f);
-        p.add(Widget::Kind::Knob, "FBK", "feedback", 47.48f, 30.0f);
-        p.add(Widget::Kind::Knob, "DIFF", "diffusion", 5.48f, 50.0f);
-        p.add(Widget::Kind::Knob, "TONE", "tone", 19.48f, 50.0f);
-        p.add(Widget::Kind::Knob, "MOD", "mod", 33.48f, 50.0f);
-        p.add(Widget::Kind::Knob, "MIX", "mix", 47.48f, 50.0f);
+        p.add(Widget::Kind::Knob, "TIME", "time", 14.32f, 27.0f, 12.0f);
+        p.add(Widget::Kind::Knob, "FBK", "feedback", 34.64f, 27.0f, 12.0f);
+        p.add(Widget::Kind::Knob, "TAPS", "taps", 12.48f, 46.0f);
+        p.add(Widget::Kind::Knob, "SPRD", "spread", 26.48f, 46.0f);
+        p.add(Widget::Kind::Knob, "DIFF", "diffusion", 40.48f, 46.0f);
+        p.add(Widget::Kind::Knob, "TONE", "tone", 12.48f, 62.0f);
+        p.add(Widget::Kind::Knob, "MOD", "mod", 26.48f, 62.0f);
+        p.add(Widget::Kind::Knob, "MIX", "mix", 40.48f, 62.0f);
         p.add(Widget::Kind::Jack, "IN", "in:in", 16.48f, 90.0f);
         p.add(Widget::Kind::Jack, "TIME", "in:time_mod", 30.48f, 90.0f);
         p.add(Widget::Kind::Jack, "FBK", "in:feedback_mod", 44.48f, 90.0f);

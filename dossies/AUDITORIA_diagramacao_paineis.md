@@ -223,6 +223,12 @@ PENDULUM, DRIFT, PREDATOR, MOUSSE, APOCRIFO, LOOPER, SAMPLER, LPG,
 VOCODER e SUPPLY; sliders no REFRACT. Fica simples, de propósito, o
 grupo utilitário (MATRIX, MULT, VCA, VCA4, SWITCH, SEQUENCE, MIXER,
 MASTER, SCOPE e afins).
+Depois, a pedido do autor ("avance nesses 10 que sugeriu e no shifter
+também"): herói em CLOCK (BPM), SHIFTER, ARP (CHORD), CELL (RULE), BUDGET
+(TETO) e FORM (GRAM); par em SPACE (TIME+FBK), TEMPO (ACCEL+RIT), VOLTA
+(MUT+ERODE), HARMONY (MOVE+RATE) e ACCENT (METR+PROF). São 82 de 105 com
+forma própria; os 23 restantes são o grupo utilitário, simples de
+propósito. O herói do FILTER segue sem escolha do autor.
 
 ## 8. A tabela dos 105 (do pior para o melhor)
 
