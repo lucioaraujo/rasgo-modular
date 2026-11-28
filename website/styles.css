@@ -347,3 +347,13 @@ table.ref th { color: var(--ink); font-weight: 400; width: 30%; }
   .modulo .painel { float: none; margin: .4rem 0 .9rem; display: inline-block; }
   .modulo .painel img { max-height: 260px; max-width: 100%; }
 }
+
+/* dados técnicos de cada módulo (28/11/2026): fechados por padrão, abrem no clique */
+.modulo details.tecnico { clear: both; margin: .4rem 0 .9rem; max-width: 48rem; }
+.modulo details.tecnico summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.modulo details.tecnico table { border-collapse: collapse; margin: .6rem 0; font-size: .9rem; min-width: 22rem; }
+.modulo details.tecnico caption { text-align: left; font-weight: 600; padding-bottom: .25rem; }
+.modulo details.tecnico th, .modulo details.tecnico td { border-bottom: 1px solid var(--line); padding: .25rem .9rem .25rem 0; text-align: left; }
+.modulo details.tecnico td b { font-family: "DejaVu Sans Mono", monospace; font-size: .9em; }
+.modulo details.tecnico .nota { color: var(--muted); font-size: .85rem; }
+@media (max-width: 40rem) { .modulo details.tecnico table { min-width: 0; width: 100%; } }

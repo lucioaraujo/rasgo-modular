@@ -40,6 +40,12 @@ pronto.
     VOCODER, SUPPLY; sliders no REFRACT); as 11 pendências do teste de
     layout corrigidas (nomes de 5 letras: CYCLE, DERIV, PASSO, RUBAT,
     BRILH, FALAN, PROB);
+  - **site — dados técnicos de cada módulo** (pedido do autor): em cada
+    módulo do guia, nas quatro línguas, uma ficha que abre no clique, com a
+    largura do painel, cada entrada e saída com o tipo e a tensão no VCV
+    Rack (±5 V, 0–10 V, 1 V/oct), cada controle com faixa e valor padrão, e
+    a polifonia no Rack. Tudo lido do motor (`--despejar-modulos`);
+  - **site — imagens novas** dos 105 painéis e do rack, no visual de 28/11;
   - **site**: a página de tocar no navegador atualizada com tudo acima, e
     uma seção "Tocar no navegador" nas quatro línguas (o que funciona lá:
     105 módulos, REC, salvar, MIDI, microfone); a pílula do topo diz

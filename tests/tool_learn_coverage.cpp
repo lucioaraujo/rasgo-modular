@@ -88,6 +88,42 @@ void despejarModulos() {
                             json(e->understand).c_str(),
                             json(e->explore).c_str());
             }
+            // os DADOS TÉCNICOS (28/11/2026, pedido do autor: "dados técnicos de
+            // cada módulo (voltagem, etc, como são feitos nos sites de módulos
+            // analógicos)"): largura, portas e controles, lidos do próprio motor
+            const auto rotulo = [&](const std::string& bind) {
+                for (const auto& w : n->panel().widgets)
+                    if (w.bind == bind) return w.label;
+                return std::string();
+            };
+            std::printf(", \"tec\": {\"hp\": %d, \"ent\": [", n->panel().hp);
+            for (std::size_t i = 0; i < n->inputCount(); ++i) {
+                const auto& pd = n->inputDescriptor(i);
+                std::printf("%s[%s, %s, %s, %s]", i ? ", " : "", json(rotulo("in:" + pd.name)).c_str(),
+                            json(pd.name).c_str(), json(portKindName(pd.kind)).c_str(), json(pd.unit).c_str());
+            }
+            std::printf("], \"sai\": [");
+            for (std::size_t i = 0; i < n->outputCount(); ++i) {
+                const auto& pd = n->outputDescriptor(i);
+                std::printf("%s[%s, %s, %s, %s]", i ? ", " : "", json(rotulo("out:" + pd.name)).c_str(),
+                            json(pd.name).c_str(), json(portKindName(pd.kind)).c_str(), json(pd.unit).c_str());
+            }
+            std::printf("], \"par\": [");
+            bool pp = true;
+            for (const auto& p : n->parameters()) {
+                const auto& d = p.descriptor;
+                const std::string r = rotulo(d.id);
+                if (r.empty()) continue;   // só o que está no painel
+                const char* tipoW = "knob";
+                for (const auto& w : n->panel().widgets)
+                    if (w.bind == d.id) tipoW = w.kind == rasgo::modular::Widget::Kind::Toggle ? "toggle"
+                                              : w.kind == rasgo::modular::Widget::Kind::Slider ? "slider" : "knob";
+                std::printf("%s[%s, %s, %.6g, %.6g, %.6g, %s, %s]", pp ? "" : ", ", json(r).c_str(),
+                            json(d.id).c_str(), d.minimum, d.maximum, d.defaultValue, json(d.unit).c_str(),
+                            json(tipoW).c_str());
+                pp = false;
+            }
+            std::printf("]}");
             std::printf("}");
         }
         std::printf("\n ]}");

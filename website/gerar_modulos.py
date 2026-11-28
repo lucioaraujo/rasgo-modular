@@ -328,6 +328,117 @@ def e(texto):
     return html.escape(texto, quote=False)
 
 
+
+# ---- dados técnicos (28/11/2026) -----------------------------------------
+# Pedido do autor: "dados técnicos de cada módulo (voltagem, etc, como são
+# feitos nos sites de módulos analógicos)". Tudo lido do motor
+# (`--despejar-modulos`, chave "tec"): largura, portas e controles. As
+# tensões são as do plugin do VCV Rack (a mesma regra de `voltsPorUnidade`
+# no rasgo-modular-vcv); no app e no navegador os sinais correm na escala
+# interna do Rasgo.
+TEC = {
+    "pt": dict(titulo="Dados técnicos", largura="Largura do painel", hp="%d HP (%s mm)",
+               entradas="Entradas", saidas="Saídas", controles="Controles",
+               porta="Porta", tipo="Tipo", tensao="Tensão (VCV Rack)", ctrl="Controle",
+               faixa="Faixa", padrao="Padrão", audio="áudio", control="controle (CV)",
+               event="evento", gate="gate", trig="trigger", voct="afinação",
+               rack="No VCV Rack", poli="polifônico, até 16 vozes",
+               mono="mono (memória longa)", so_app="só no aplicativo e no navegador",
+               nota="No aplicativo e no navegador os sinais correm na escala interna do Rasgo. "
+                    "As tensões são as do plugin do VCV Rack, nas convenções do Eurorack: "
+                    "áudio e CV em ±5 V (1,0 do Rasgo = 5 V), gate e trigger de 0 a 10 V, afinação em 1 V/oct.",
+               a=" a ", chave="liga / desliga", ligado="ligado", desligado="desligado"),
+    "en": dict(titulo="Technical data", largura="Panel width", hp="%d HP (%s mm)",
+               entradas="Inputs", saidas="Outputs", controles="Controls",
+               porta="Port", tipo="Type", tensao="Voltage (VCV Rack)", ctrl="Control",
+               faixa="Range", padrao="Default", audio="audio", control="control (CV)",
+               event="event", gate="gate", trig="trigger", voct="pitch",
+               rack="In VCV Rack", poli="polyphonic, up to 16 voices",
+               mono="mono (long memory)", so_app="application and browser only",
+               nota="In the application and the browser, signals run on Rasgo's internal scale. "
+                    "The voltages are those of the VCV Rack plugin, following Eurorack conventions: "
+                    "audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.",
+               a=" to ", chave="on / off", ligado="on", desligado="off"),
+    "fr": dict(titulo="Données techniques", largura="Largeur du panneau", hp="%d HP (%s mm)",
+               entradas="Entrées", saidas="Sorties", controles="Commandes",
+               porta="Prise", tipo="Type", tensao="Tension (VCV Rack)", ctrl="Commande",
+               faixa="Plage", padrao="Par défaut", audio="audio", control="contrôle (CV)",
+               event="événement", gate="gate", trig="trigger", voct="hauteur",
+               rack="Dans VCV Rack", poli="polyphonique, jusqu’à 16 voix",
+               mono="mono (mémoire longue)", so_app="seulement dans l’application et le navigateur",
+               nota="Dans l’application et le navigateur, les signaux circulent à l’échelle interne de Rasgo. "
+                    "Les tensions sont celles du plugin VCV Rack, selon les conventions Eurorack : "
+                    "audio et CV à ±5 V (1,0 de Rasgo = 5 V), gate et trigger de 0 à 10 V, hauteur en 1 V/oct.",
+               a=" à ", chave="marche / arrêt", ligado="marche", desligado="arrêt"),
+    "es": dict(titulo="Datos técnicos", largura="Ancho del panel", hp="%d HP (%s mm)",
+               entradas="Entradas", saidas="Salidas", controles="Controles",
+               porta="Conector", tipo="Tipo", tensao="Tensión (VCV Rack)", ctrl="Control",
+               faixa="Rango", padrao="Por defecto", audio="audio", control="control (CV)",
+               event="evento", gate="gate", trig="trigger", voct="afinación",
+               rack="En VCV Rack", poli="polifónico, hasta 16 voces",
+               mono="mono (memoria larga)", so_app="solo en la aplicación y el navegador",
+               nota="En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. "
+                    "Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: "
+                    "audio y CV a ±5 V (1,0 de Rasgo = 5 V), gate y trigger de 0 a 10 V, afinación en 1 V/oct.",
+               a=" a ", chave="encendido / apagado", ligado="encendido", desligado="apagado"),
+}
+FORA_DO_RACK = {"SIGNAL-IN", "POLY-IN", "NOTE-OUT", "MIXER", "MASTER"}
+
+
+def numero(codigo, v):
+    t = ("%.4g" % v).replace("-", "−")
+    return t if codigo == "en" else t.replace(".", ",")
+
+
+def tipo_porta(t, kind, unit):
+    if unit == "v/oct":
+        return t["voct"], "1 V/oct"
+    if unit in ("gate", "trig"):
+        return t["gate" if unit == "gate" else "trig"], "0–10 V"
+    return t.get(kind, kind), "±5 V"
+
+
+def faixa_param(codigo, t, mn, mx, padrao, unit):
+    # 0–1 e −1–1 sem unidade são posições do knob: em porcentagem
+    if not unit and mn == 0 and mx == 1:
+        return "0" + t["a"] + "100 %", numero(codigo, round(padrao * 100, 1)) + " %"
+    if not unit and mn == -1 and mx == 1:
+        return "−100" + t["a"] + "+100 %", numero(codigo, round(padrao * 100, 1)) + " %"
+    u = (" " + unit) if unit else ""
+    return (numero(codigo, mn) + t["a"] + numero(codigo, mx) + u), numero(codigo, padrao) + u
+
+
+def html_tecnico(codigo, tipo, familia, tec):
+    if not tec:
+        return []
+    t = TEC[codigo]
+    L = ['    <details class="tecnico">', "      <summary>%s</summary>" % e(t["titulo"])]
+    mm = numero(codigo, round(tec["hp"] * 5.08, 1))
+    rack = t["so_app"] if tipo in FORA_DO_RACK else (t["mono"] if familia == "SPACE" else t["poli"])
+    L.append("      <p>%s: %s · %s: %s</p>" % (e(t["largura"]), e(t["hp"] % (tec["hp"], mm)), e(t["rack"]), e(rack)))
+    for chave, titulo in (("ent", t["entradas"]), ("sai", t["saidas"])):
+        if not tec[chave]:
+            continue
+        L.append("      <table><caption>%s</caption>" % e(titulo))
+        L.append("        <tr><th>%s</th><th>%s</th><th>%s</th></tr>" % (e(t["porta"]), e(t["tipo"]), e(t["tensao"])))
+        for rot, nome, kind, unit in tec[chave]:
+            tp, v = tipo_porta(t, kind, unit)
+            L.append("        <tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % (e(rot or nome), e(tp), e(v)))
+        L.append("      </table>")
+    if tec["par"]:
+        L.append("      <table><caption>%s</caption>" % e(t["controles"]))
+        L.append("        <tr><th>%s</th><th>%s</th><th>%s</th></tr>" % (e(t["ctrl"]), e(t["faixa"]), e(t["padrao"])))
+        for rot, _id, mn, mx, padrao, unit, kind in tec["par"]:
+            if kind == "toggle":
+                f, pd = t["chave"], (t["ligado"] if padrao >= 0.5 else t["desligado"])
+            else:
+                f, pd = faixa_param(codigo, t, mn, mx, padrao, unit)
+            L.append("        <tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % (e(rot), e(f), e(pd)))
+        L.append("      </table>")
+    L.append('      <p class="nota">%s</p>' % e(t["nota"]))
+    L.append("    </details>")
+    return L
+
 def pagina(codigo, dados, familias, marca):
     total = sum(len(f["modulos"]) for f in familias)
     t = dict(dados)
@@ -399,8 +510,10 @@ def pagina(codigo, dados, familias, marca):
             L.append("    <h3>%s</h3>" % e(mod["tipo"]))
             L.extend(figura_painel(codigo, mod["tipo"]))
             didatico = ler_verbete(codigo, mod["tipo"])
+            tecnico = html_tecnico(codigo, mod["tipo"], fam["familia"], mod.get("tec"))
             if didatico is not None:
                 L.extend(html_verbete(codigo, didatico))
+                L.extend(tecnico)
                 L.append("  </article>")
                 continue
             for i, texto in enumerate(verbete):
@@ -408,6 +521,7 @@ def pagina(codigo, dados, familias, marca):
                     continue
                 L.append('    <p><span class="nivel">%s</span> %s</p>'
                          % (e(niveis[i]), e(texto)))
+            L.extend(tecnico)
             L.append("  </article>")
         L.append("</section>")
     L.append("")
