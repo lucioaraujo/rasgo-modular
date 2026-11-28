@@ -22,25 +22,23 @@
          display: flex; flex-direction: column; overflow: hidden; }
   /* O cabeçalho do app (`HeaderBar`): uma fileira de 46 px que quebra em
      duas quando não cabe; grupos separados por uma régua fina */
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; padding: 12px 12px 11px 14px;
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; padding: 12px 10px 11px 12px;
            background: var(--bg); border-bottom: 1px solid var(--line); font: 9.5px system-ui, sans-serif; }
-  .grupo { display: flex; align-items: center; gap: 6px; }
-  /* Duas fileiras organizadas quando a tela não comporta o cabeçalho numa
-     linha só (autor, 28/11/2026): em cima seed, VARIA, genética e arquivo;
-     embaixo desfazer, vista, volume, REC e língua. Antes a quebra caía
-     solta, com só VOLUME e REC descendo. O limite cobre a língua mais
-     longa (es, ~2080 px com os espaços). */
+  .grupo { display: flex; align-items: center; gap: 4px; }
+  /* Uma linha só (autor, 28/11/2026: "arrume esse problema de duas linhas
+     no cabeçalho"): botões e espaços compactos para caber a partir de
+     ~1600 px. Quando não cabe (tela estreita, língua mais longa), a página
+     passa a duas fileiras organizadas (`ajustarCabecalho`: seed, VARIA,
+     genética e arquivo em cima; o resto embaixo), em vez da quebra solta. */
   .quebra { display: none; }
-  @media (max-width: 2100px) {
-    .quebra { display: block; flex-basis: 100%; height: 0; }
-    .quebra + .regua { display: none; }
-  }
+  header.duas .quebra { display: block; flex-basis: 100%; height: 0; }
+  header.duas .quebra + .regua { display: none; }
   .direita { margin-left: auto; }
-  .marca { display: flex; align-items: center; gap: 7px; margin-right: 6px; padding-right: 10px;
+  .marca { display: flex; align-items: center; gap: 6px; margin-right: 4px; padding-right: 8px;
            border-right: 1px solid var(--line); height: 26px; }
   .marca span { color: var(--muted); font-size: 9.5px; letter-spacing: .02em; }
-  .regua { width: 1px; height: 16px; background: var(--line); margin: 0 3px 0 1px; }
-  header button { height: 22px; padding: 0 7px; background: transparent; color: var(--muted);
+  .regua { width: 1px; height: 16px; background: var(--line); margin: 0 2px 0 1px; }
+  header button { height: 22px; padding: 0 4px; background: transparent; color: var(--muted);
                   border: 1px solid var(--line); border-radius: 0; font: inherit; cursor: pointer;
                   white-space: nowrap; }
   header button:hover { border-color: var(--muted); }
@@ -62,13 +60,13 @@
           padding: 0 4px; font: 11px ui-monospace, monospace; border-radius: 0; }
   #seed:focus { outline: none; border-color: var(--prata); }
   /* slider do VARIA e do volume (`varySlider_`): 84 × 14, zero = desligado */
-  .trilho { position: relative; width: 84px; height: 14px; background: var(--recessed); border-radius: 3px;
+  .trilho { position: relative; width: 56px; height: 14px; background: var(--recessed); border-radius: 3px;
             cursor: pointer; touch-action: none; }
   .trilho .cheio { position: absolute; left: 1px; top: 1px; bottom: 1px; background: var(--prata); border-radius: 2px; }
-  .trilho .meio { position: absolute; left: 42px; top: 2px; bottom: 2px; width: 1px; background: rgba(190, 200, 216, .7); }
+  .trilho .meio { position: absolute; left: 28px; top: 2px; bottom: 2px; width: 1px; background: rgba(190, 200, 216, .7); }
   #leitura { color: var(--muted); font-size: 9.5px; white-space: nowrap; }
   #leitura.aviso { color: var(--text); white-space: normal; max-width: 46ch; }
-  #vu { width: 54px; height: 8px; background: var(--recessed); position: relative; }
+  #vu { width: 40px; height: 8px; background: var(--recessed); position: relative; }
   #vu div { position: absolute; left: 0; top: 0; bottom: 0; background: var(--prata); }
   #corpo { flex: 1; display: flex; min-height: 0; }
   #direita { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -330,6 +328,14 @@ function aplicarTextos() {
   learn.mostrado = null; learn.chave = '';
   mostrarLearn();
   syncCabecalho();
+  ajustarCabecalho();
+}
+// uma linha quando cabe; senão, as duas fileiras organizadas (28/11/2026)
+function ajustarCabecalho() {
+  const h = document.querySelector('header');
+  h.classList.remove('duas');
+  const vis = [...h.children].filter((c) => c.offsetParent !== null && c.offsetHeight > 0);
+  if (vis.length && vis[vis.length - 1].offsetTop > vis[0].offsetTop + 10) h.classList.add('duas');
 }
 const versao = () => (local ? cTexto(local, local.rw_versao()) : '');
 
@@ -352,11 +358,11 @@ function acende(acao) {
   setTimeout(() => b.classList.remove('on'), 160);
 }
 
-function trilho(el, frac) { el.querySelector('.cheio').style.width = Math.round(frac * 82) + 'px'; }
+function trilho(el, frac) { el.querySelector('.cheio').style.width = Math.round(frac * (el.clientWidth - 2)) + 'px'; }
 function syncCabecalho() {
   if (document.activeElement !== $('seed')) $('seed').value = est.seed === '0' ? '' : est.seed;
   document.querySelector('[data-acao="repor"]').hidden = est.seed === '0';
-  $('b-tocar').hidden = !!no;
+  if ($('b-tocar').hidden !== !!no) { $('b-tocar').hidden = !!no; ajustarCabecalho(); }   // o TOCAR some ao começar o som
   $('b-espera').classList.toggle('on', est.espera);
   $('b-vista').classList.toggle('on', rack.soSaida);
   $('b-compacto').classList.toggle('on', compacto);
@@ -433,7 +439,7 @@ async function ligar() {
         est.cabos = m.cabos.length / 14;
         // o VU do cabeçalho (`setReadout`): pico contra −1 dBFS
         const f = Math.min(1, m.vu / 0.891), vu = $('vu').firstChild;
-        vu.style.width = Math.round(f * 54) + 'px';
+        vu.style.width = Math.round(f * 40) + 'px';
         vu.style.background = f < 0.85 ? 'var(--prata)' : 'var(--warning)';
       }
       if (m.tipo === 'salvo') salvo(m);
@@ -645,6 +651,7 @@ function relogioRec() {
   const b = $('b-rec');
   b.classList.toggle('gravando', est.rec >= 0);
   b.textContent = '● ' + tx('hdrRec') + (est.rec >= 0 ? ' ' + mmss(est.rec) + (est.rec >= 210 ? ' / 04:00' : '') : '');
+  ajustarCabecalho();   // o relógio da tomada alarga o botão
 }
 function baixar(nome, dados, tipo) {
   const a = document.createElement('a');
@@ -1004,7 +1011,7 @@ function menuLeitura() {
 $('b-leitura').addEventListener('pointerdown', (ev) => ev.stopPropagation());
 $('b-leitura').onclick = (ev) => { ev.stopPropagation(); menuLeitura(); };
 addEventListener('pointerdown', (ev) => { if (!ev.target.closest('#leitura-menu')) $('leitura-menu').classList.remove('aberto'); });
-addEventListener('resize', aplicarLeitura);
+addEventListener('resize', () => { aplicarLeitura(); ajustarCabecalho(); });
 
 // ---- TUTORIAL e SOBRE (`OverlayView`) ---------------------------------------
 // Os cartões são os do app, na mesma ordem; os que no navegador são outros
