@@ -134,6 +134,17 @@ pelo `git log` e pela conversa.
   foi publicada (website/play, build de ee245a8) e o site ganhou a seção
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
+  **Ponto de retomada (28/11, noite): v0.1.14 e VCV 2.1.0 publicadas.**
+  App e plugins VST3/LV2 na v0.1.14 (release com 9 anexos; site com
+  downloads, SEO e página de tocar na 0.1.14). Plugin VCV 2.1.0 publicado
+  (4 pacotes): painéis novos, placa e luz nas saídas, knob claro do mesmo
+  tamanho do preto, legendas de chave à direita, teste de toques
+  (`tests/teste_toques.cpp`) e as 100 fotos do Rack (`Rack -t 2`)
+  conferidas. Site: imagens novas dos 105 painéis e do rack; dados técnicos
+  de cada módulo (ficha que abre no clique, 4 línguas); cabeçalho da
+  página de tocar em duas fileiras. Pendente da lista de inovações:
+  atenuverters, grafismo de painel, tipografia, comportamento (duplo clique,
+  valor com unidade), manual por módulo.
   **Ponto de retomada (28/11, fim da personalização):** 11 pendências do
   teste corrigidas (lista vazia) e os 16 restantes personalizados — ver
   `dossies/AUDITORIA_diagramacao_paineis.md` §7.2. Página de tocar
