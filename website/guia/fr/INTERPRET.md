@@ -2,7 +2,7 @@
 INTERPRET joue les notes qui arrivent comme le ferait un interprète. Il n'invente pas de notes : il reçoit la hauteur et le gate de n'importe quel séquenceur et rend la note jouée, avec un glissé sur l'intervalle, un léger dépassement dans les sauts, un vibrato qui grandit sur la note longue, une articulation selon le contexte, du souffle et de la brillance.
 
 ## Como pensar nele
-La partition dit la note ; l'interprète dit comment. Le module regarde les notes récentes : il marque le saut, soutient le sommet de la phrase, raccourcit deux notes rapides, lie le reste. Le souffle s'use au fil de la phrase et revient dans une pause. Trois axes de caractère (ENERG, SUAV, BRILHO) donnent la personnalité, et DERIVA la fait changer lentement. Avec EXPR à 0, la note sort brute.
+La partition dit la note ; l'interprète dit comment. Le module regarde les notes récentes : il marque le saut, soutient le sommet de la phrase, raccourcit deux notes rapides, lie le reste. Le souffle s'use au fil de la phrase et revient dans une pause. Trois axes de caractère (ENERG, SUAV, BRILH) donnent la personnalité, et DERIV la fait changer lentement. Avec EXPR à 0, la note sort brute.
 
 ## Controles
 - EXPR : la part d'interprétation ; à 0, la note brute.
@@ -10,8 +10,8 @@ La partition dit la note ; l'interprète dit comment. Le module regarde les note
 - VIB : la profondeur du vibrato sur les notes longues.
 - ENERG : le caractère énergique, qui marque les sauts.
 - SUAV : le caractère doux, qui lie les notes.
-- BRILHO : le caractère brillant, qui ouvre le timbre au sommet.
-- DERIVA : combien le caractère change avec le temps.
+- BRILH : le caractère brillant, qui ouvre le timbre au sommet.
+- DERIV : combien le caractère change avec le temps.
 Entrées : PTCH reçoit la hauteur, GATE le gate de chaque note, CAR déplace le caractère par CV. Sorties : PTCH est la hauteur jouée, AMP la dynamique, BRT la brillance, FRASE la position dans la phrase, GT le gate articulé.
 
 ## Experimente

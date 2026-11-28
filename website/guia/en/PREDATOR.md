@@ -5,7 +5,7 @@ PREDATOR is a small ecosystem: prey that grow on their own and predators that gr
 These are the Lotka–Volterra equations, from the 1920s, the same physics as the Aquorbium's ecosystem. When there is plenty of prey, the predator grows; when there are many predators, the prey falls; then the predator goes hungry, and it all starts again. The captures give pulses at CTCH, and the prey's peak, the flight, gives a pulse at FLEE. CANON repeats the prey line with a delay that shrinks as the predator gets closer: a canon that tightens into stretto.
 
 ## Controles
-- PERIOD: the length of one cycle.
+- CYCLE: the length of one cycle.
 - SIZE: the size of the orbit.
 - HUNT: how much the predator hunts.
 - WILD: the noise of the environment.

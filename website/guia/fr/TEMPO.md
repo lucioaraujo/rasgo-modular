@@ -12,7 +12,7 @@ Une horloge fixe sonne comme une machine ; une personne qui joue ne garde jamais
 - MODE : strict, avec arche de phrase, ou élastique, avec le rubato aussi.
 - PHR : la longueur de la phrase en temps.
 - ARCH : l'arche de la phrase — plus rapide au milieu.
-- RUBATO : le temps emprunté et rendu dans la phrase.
+- RUBAT : le temps emprunté et rendu dans la phrase.
 - MOLA : la vitesse à laquelle le tempo suit les changements, toujours sans saut.
 - FERMT : combien de temps dure la fermata.
 - SEED : la graine des sauts et du rubato.

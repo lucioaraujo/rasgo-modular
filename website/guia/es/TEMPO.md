@@ -12,7 +12,7 @@ Un reloj fijo suena como una máquina; una persona tocando nunca mantiene el tem
 - MODE: estricto, con arco de frase, o elástico, también con el rubato.
 - PHR: el tamaño de la frase en tiempos.
 - ARCH: el arco de la frase — más rápido en el medio.
-- RUBATO: el tiempo prestado y devuelto dentro de la frase.
+- RUBAT: el tiempo prestado y devuelto dentro de la frase.
 - MOLA: la rapidez con que el tempo sigue los cambios, siempre sin saltos.
 - FERMT: cuántos tiempos dura la fermata.
 - SEED: la semilla de los saltos y del rubato.

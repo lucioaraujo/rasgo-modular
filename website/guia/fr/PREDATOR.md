@@ -5,7 +5,7 @@ PREDATOR est un petit écosystème : des proies qui croissent seules et des pré
 Ce sont les équations de Lotka et Volterra, des années 1920, la même physique que l’écosystème de l’Aquorbium. Quand les proies abondent, le prédateur croît ; quand les prédateurs abondent, la proie chute ; alors le prédateur a faim, et tout recommence. Les captures donnent des impulsions sur CTCH, et le pic de la proie, la fuite, donne une impulsion sur FLEE. CANON répète la ligne de la proie avec un retard qui rétrécit quand le prédateur s’approche : un canon qui se resserre jusqu’à la strette.
 
 ## Controles
-- PERIOD : la durée d’un cycle.
+- CYCLE : la durée d’un cycle.
 - SIZE : la taille de l’orbite.
 - HUNT : combien le prédateur chasse.
 - WILD : le bruit de l’environnement.

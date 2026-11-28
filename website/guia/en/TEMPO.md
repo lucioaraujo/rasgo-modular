@@ -12,7 +12,7 @@ A fixed clock sounds like a machine; a person playing never keeps the tempo stil
 - MODE: strict, with phrase arch, or elastic, with rubato too.
 - PHR: the phrase length in beats.
 - ARCH: the phrase arch — faster in the middle.
-- RUBATO: time borrowed and given back within the phrase.
+- RUBAT: time borrowed and given back within the phrase.
 - MOLA: how quickly the tempo follows changes, always without jumps.
 - FERMT: how many beats the fermata lasts.
 - SEED: the seed of the jumps and the rubato.

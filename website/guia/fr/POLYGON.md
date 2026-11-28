@@ -8,11 +8,11 @@ Pensez à une horloge avec plusieurs aiguilles invisibles, chacune partageant le
 - N1, N2, N3, N4 : combien de sommets a chaque couche, de 0 (coupée) à 16.
 - F1, F2, F3, F4 : la rotation de chaque couche, jusqu'à un côté du polygone.
 - CICLO : la durée du cycle, de 0,25 à 32 s, quand rien n'est branché sur CLK.
-- PASSOS : avec une horloge sur CLK, combien d'impulsions dure le cycle.
+- PASSO : avec une horloge sur CLK, combien d'impulsions dure le cycle.
 Entrées : CLK mène le cycle par impulsions, RST recommence. Sorties : G1 à G4 sont les impulsions de chaque couche, COINC pulse quand deux sommets ou plus tombent ensemble, EOS à la fin de chaque cycle, FASE est la position dans le cycle.
 
 ## Experimente
 1. Avec N1 à 3 et N2 à 4, branchez G1 dans un DRUM et G2 dans un autre : trois contre quatre.
 2. Branchez COINC dans un troisième son : seulement les rencontres.
 3. Mettez N3 à 5 et tournez F3 lentement : la couche de cinq glisse sur les autres.
-4. Branchez le CLOCK dans CLK avec PASSOS à 16 : la polymétrie suit le tempo du patch.
+4. Branchez le CLOCK dans CLK avec PASSO à 16 : la polymétrie suit le tempo du patch.

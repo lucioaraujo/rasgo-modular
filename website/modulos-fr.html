@@ -1264,7 +1264,7 @@
       <li><b>ENERG</b> : la tension d'alimentation.</li>
       <li><b>QUEDA</b> : combien la charge fait céder le rail.</li>
       <li><b>TEMPO</b> : le temps que met le rail à céder et à revenir, de 0,05 à 5 s.</li>
-      <li><b>DERIVA</b> : combien les voix se désaccordent avec le rail bas.</li>
+      <li><b>DERIV</b> : combien les voix se désaccordent avec le rail bas.</li>
     </ul>
     <p>Entrées : CARGA reçoit le son du patch, ENERG déplace la tension par CV. Sorties : TRILHO est la tension qui reste, D1 à D4 quatre dérives d'accord (jusqu'à 60 cents), FALHA une impulsion à la panne et une autre au retour.</p>
     <h4>À essayer</h4>
@@ -1381,7 +1381,7 @@
     <p>Ce sont les équations de Lotka et Volterra, des années 1920, la même physique que l’écosystème de l’Aquorbium. Quand les proies abondent, le prédateur croît ; quand les prédateurs abondent, la proie chute ; alors le prédateur a faim, et tout recommence. Les captures donnent des impulsions sur CTCH, et le pic de la proie, la fuite, donne une impulsion sur FLEE. CANON répète la ligne de la proie avec un retard qui rétrécit quand le prédateur s’approche : un canon qui se resserre jusqu’à la strette.</p>
     <h4>Commandes</h4>
     <ul class="controles">
-      <li><b>PERIOD</b> : la durée d’un cycle.</li>
+      <li><b>CYCLE</b> : la durée d’un cycle.</li>
       <li><b>SIZE</b> : la taille de l’orbite.</li>
       <li><b>HUNT</b> : combien le prédateur chasse.</li>
       <li><b>WILD</b> : le bruit de l’environnement.</li>
@@ -1649,7 +1649,7 @@
       <li><b>N1, N2, N3, N4</b> : combien de sommets a chaque couche, de 0 (coupée) à 16.</li>
       <li><b>F1, F2, F3, F4</b> : la rotation de chaque couche, jusqu'à un côté du polygone.</li>
       <li><b>CICLO</b> : la durée du cycle, de 0,25 à 32 s, quand rien n'est branché sur CLK.</li>
-      <li><b>PASSOS</b> : avec une horloge sur CLK, combien d'impulsions dure le cycle.</li>
+      <li><b>PASSO</b> : avec une horloge sur CLK, combien d'impulsions dure le cycle.</li>
     </ul>
     <p>Entrées : CLK mène le cycle par impulsions, RST recommence. Sorties : G1 à G4 sont les impulsions de chaque couche, COINC pulse quand deux sommets ou plus tombent ensemble, EOS à la fin de chaque cycle, FASE est la position dans le cycle.</p>
     <h4>À essayer</h4>
@@ -1657,7 +1657,7 @@
       <li>Avec N1 à 3 et N2 à 4, branchez G1 dans un DRUM et G2 dans un autre : trois contre quatre.</li>
       <li>Branchez COINC dans un troisième son : seulement les rencontres.</li>
       <li>Mettez N3 à 5 et tournez F3 lentement : la couche de cinq glisse sur les autres.</li>
-      <li>Branchez le CLOCK dans CLK avec PASSOS à 16 : la polymétrie suit le tempo du patch.</li>
+      <li>Branchez le CLOCK dans CLK avec PASSO à 16 : la polymétrie suit le tempo du patch.</li>
     </ol>
   </article>
   <article class="modulo" id="mod-BUDGET">
@@ -1792,7 +1792,7 @@
       <li><b>MODE</b> : strict, avec arche de phrase, ou élastique, avec le rubato aussi.</li>
       <li><b>PHR</b> : la longueur de la phrase en temps.</li>
       <li><b>ARCH</b> : l'arche de la phrase — plus rapide au milieu.</li>
-      <li><b>RUBATO</b> : le temps emprunté et rendu dans la phrase.</li>
+      <li><b>RUBAT</b> : le temps emprunté et rendu dans la phrase.</li>
       <li><b>MOLA</b> : la vitesse à laquelle le tempo suit les changements, toujours sans saut.</li>
       <li><b>FERMT</b> : combien de temps dure la fermata.</li>
       <li><b>SEED</b> : la graine des sauts et du rubato.</li>
@@ -2145,7 +2145,7 @@
     <h4>Ce que c’est</h4>
     <p>INTERPRET joue les notes qui arrivent comme le ferait un interprète. Il n'invente pas de notes : il reçoit la hauteur et le gate de n'importe quel séquenceur et rend la note jouée, avec un glissé sur l'intervalle, un léger dépassement dans les sauts, un vibrato qui grandit sur la note longue, une articulation selon le contexte, du souffle et de la brillance.</p>
     <h4>Comment l’aborder</h4>
-    <p>La partition dit la note ; l'interprète dit comment. Le module regarde les notes récentes : il marque le saut, soutient le sommet de la phrase, raccourcit deux notes rapides, lie le reste. Le souffle s'use au fil de la phrase et revient dans une pause. Trois axes de caractère (ENERG, SUAV, BRILHO) donnent la personnalité, et DERIVA la fait changer lentement. Avec EXPR à 0, la note sort brute.</p>
+    <p>La partition dit la note ; l'interprète dit comment. Le module regarde les notes récentes : il marque le saut, soutient le sommet de la phrase, raccourcit deux notes rapides, lie le reste. Le souffle s'use au fil de la phrase et revient dans une pause. Trois axes de caractère (ENERG, SUAV, BRILH) donnent la personnalité, et DERIV la fait changer lentement. Avec EXPR à 0, la note sort brute.</p>
     <h4>Commandes</h4>
     <ul class="controles">
       <li><b>EXPR</b> : la part d'interprétation ; à 0, la note brute.</li>
@@ -2153,8 +2153,8 @@
       <li><b>VIB</b> : la profondeur du vibrato sur les notes longues.</li>
       <li><b>ENERG</b> : le caractère énergique, qui marque les sauts.</li>
       <li><b>SUAV</b> : le caractère doux, qui lie les notes.</li>
-      <li><b>BRILHO</b> : le caractère brillant, qui ouvre le timbre au sommet.</li>
-      <li><b>DERIVA</b> : combien le caractère change avec le temps.</li>
+      <li><b>BRILH</b> : le caractère brillant, qui ouvre le timbre au sommet.</li>
+      <li><b>DERIV</b> : combien le caractère change avec le temps.</li>
     </ul>
     <p>Entrées : PTCH reçoit la hauteur, GATE le gate de chaque note, CAR déplace le caractère par CV. Sorties : PTCH est la hauteur jouée, AMP la dynamique, BRT la brillance, FRASE la position dans la phrase, GT le gate articulé.</p>
     <h4>À essayer</h4>
@@ -2298,7 +2298,7 @@
     <h4>Ce que c’est</h4>
     <p>VIA est le chemin du signal traité comme une matière. Il y a sept portes par où le son peut passer : résistance, diode, condensateur, impulsion, transistor, reflux et haut-parleur. Celles qui sont ouvertes se combinent par leur moyenne. Chacune laisse sur le son la marque d'un composant.</p>
     <h4>Comment l’aborder</h4>
-    <p>Dans un circuit, le fil n'est jamais neutre : la diode coupe, le condensateur retient et relâche, le haut-parleur a un corps et sature. VIA met ces comportements entre deux modules quelconques, sur un câble audio ou de contrôle. Les six premières portes viennent de l'Antitotem ; FALANTE est un corps résonant accordé par CORPO. Sans aucune porte ouverte, le chemin reste silencieux.</p>
+    <p>Dans un circuit, le fil n'est jamais neutre : la diode coupe, le condensateur retient et relâche, le haut-parleur a un corps et sature. VIA met ces comportements entre deux modules quelconques, sur un câble audio ou de contrôle. Les six premières portes viennent de l'Antitotem ; FALAN est un corps résonant accordé par CORPO. Sans aucune porte ouverte, le chemin reste silencieux.</p>
     <h4>Commandes</h4>
     <ul class="controles">
       <li><b>RES</b> : la résistance : le signal, atténué.</li>
@@ -2307,7 +2307,7 @@
       <li><b>PULSO</b> : seulement le front ; le signal devient un seuil, presque une marche.</li>
       <li><b>TRANS</b> : la courbe asymétrique du transistor, avec le condensateur.</li>
       <li><b>REFLX</b> : le reflux, la différence entre le signal et la mémoire du condensateur : un courant qui revient altéré.</li>
-      <li><b>FALANTE</b> : le corps d'un haut-parleur, qui résonne et sature.</li>
+      <li><b>FALAN</b> : le corps d'un haut-parleur, qui résonne et sature.</li>
       <li><b>MEM</b> : le temps du condensateur, de 1 ms à 2 s.</li>
       <li><b>CORPO</b> : la résonance du haut-parleur, de 40 à 400 Hz.</li>
       <li><b>NIVEL</b> : le niveau de sortie.</li>
@@ -2316,7 +2316,7 @@
     <h4>À essayer</h4>
     <ol class="passos">
       <li>Passez une voix dans la VIA avec seulement RES ouvert : le son passe tel quel.</li>
-      <li>Ouvrez FALANTE et tournez CORPO : la voix prend le corps d'un petit ou d'un grand baffle.</li>
+      <li>Ouvrez FALAN et tournez CORPO : la voix prend le corps d'un petit ou d'un grand baffle.</li>
       <li>Fermez tout et n'ouvrez que DIODO et CAP : un timbre rongé, avec mémoire.</li>
       <li>Branchez un LFO dans IN et utilisez la sortie CAP pour déplacer un filtre : la VIA traite aussi les signaux de contrôle.</li>
     </ol>
@@ -2603,13 +2603,13 @@
     <h4>Ce que c’est</h4>
     <p>APOCRIFO fait entrer le passé lointain dans le présent, comme une rupture. Le LOOPER répète le maintenant ; l'APOCRIFO cite ce qui a sonné il y a au moins IDADE secondes. Il enregistre l'entrée, jamais sa propre sortie : l'apocryphe ne se cite pas lui-même.</p>
     <h4>Comment l’aborder</h4>
-    <p>Il y a trois façons de citer. Rongée : le passage revient à l'envers et rongé, le présent baissé en dessous, comme une mémoire corrompue. Coupe : une coupe de montage, le passage revient net une fois et les raccords tombent sur les passages par zéro, comme la lame du monteur de bande. Parenthèse : le maintenant bégaie un instant tandis que le patch continue en dessous, et revient exactement là où le patch est déjà. La citation vient d'un déclenchement sur CIT ou d'elle-même, par CHANCE.</p>
+    <p>Il y a trois façons de citer. Rongée : le passage revient à l'envers et rongé, le présent baissé en dessous, comme une mémoire corrompue. Coupe : une coupe de montage, le passage revient net une fois et les raccords tombent sur les passages par zéro, comme la lame du monteur de bande. Parenthèse : le maintenant bégaie un instant tandis que le patch continue en dessous, et revient exactement là où le patch est déjà. La citation vient d'un déclenchement sur CIT ou d'elle-même, par PROB.</p>
     <h4>Commandes</h4>
     <ul class="controles">
       <li><b>MODO</b> : rongée (0), coupe (1) ou parenthèse (2).</li>
       <li><b>IDADE</b> : de combien loin vient la citation, de 5 à 55 s.</li>
       <li><b>DUR</b> : la durée du passage cité.</li>
-      <li><b>CHANCE</b> : la fréquence des citations spontanées ; à 0, seulement par déclenchement.</li>
+      <li><b>PROB</b> : la fréquence des citations spontanées ; à 0, seulement par déclenchement.</li>
       <li><b>PROF</b> : la profondeur de la citation sur le présent.</li>
       <li><b>SEED</b> : la graine qui choisit les passages.</li>
     </ul>
@@ -2617,7 +2617,7 @@
     <h4>À essayer</h4>
     <ol class="passos">
       <li>Branchez la sortie du MIXER dans IN et OUT dans le MASTER.</li>
-      <li>Mettez CHANCE à 0,3, MODO sur rongée et IDADE à 30 : de temps en temps, la pièce d'il y a une demi-minute déchire le milieu.</li>
+      <li>Mettez PROB à 0,3, MODO sur rongée et IDADE à 30 : de temps en temps, la pièce d'il y a une demi-minute déchire le milieu.</li>
       <li>Passez en mode coupe et branchez le COL du COHERENCE dans CIT : quand la ligne devient trop prévisible, la pièce coupe vers le passé.</li>
       <li>Branchez la sortie IDADE dans la coupure d'un FILTER : plus la citation est ancienne, plus elle est sombre.</li>
     </ol>
@@ -2628,10 +2628,10 @@
     <h4>Ce que c’est</h4>
     <p>CUTUP découpe le son du patch dans le tempo. Il garde les quatre dernières secondes et, quand on l'appelle, fait un geste de montage sur les derniers temps de l'horloge : un bégaiement, une rafale mélangée, une répétition microscopique ou un silence.</p>
     <h4>Comment l’aborder</h4>
-    <p>C'est la technique du cut-up de William Burroughs et du collage sur bande, mise sur le bus. Les gestes arrivent par gate, chacun sur son entrée, ou d'eux-mêmes par CHANCE. Chaque fragment a des bords doux de 3 ms, et le geste entier aussi, pour que la coupe ne claque pas.</p>
+    <p>C'est la technique du cut-up de William Burroughs et du collage sur bande, mise sur le bus. Les gestes arrivent par gate, chacun sur son entrée, ou d'eux-mêmes par PROB. Chaque fragment a des bords doux de 3 ms, et le geste entier aussi, pour que la coupe ne claque pas.</p>
     <h4>Commandes</h4>
     <ul class="controles">
-      <li><b>CHANCE</b> : la fréquence des gestes spontanés ; à 0, seulement par gate.</li>
+      <li><b>PROB</b> : la fréquence des gestes spontanés ; à 0, seulement par gate.</li>
       <li><b>MICRO</b> : combien de répétitions a le geste microscopique, de 2 à 8.</li>
       <li><b>MIX</b> : l'équilibre entre le son d'origine et le son découpé.</li>
       <li><b>SEED</b> : la graine qui choisit gestes et tranches.</li>
@@ -2640,7 +2640,7 @@
     <h4>À essayer</h4>
     <ol class="passos">
       <li>Branchez la sortie du MIXER dans IN, OUT dans le MASTER et le CLOCK dans CLK.</li>
-      <li>Mettez CHANCE à 0,15 : de temps en temps, le patch se découpe pile dans le temps.</li>
+      <li>Mettez PROB à 0,15 : de temps en temps, le patch se découpe pile dans le temps.</li>
       <li>Branchez la sortie euclidienne du CLOCK dans STUT : le bégaiement tombe sur les temps du rythme.</li>
       <li>Branchez l'EOS d'un SEQUENCE dans GAP : chaque phrase finit sur un silence coupé.</li>
     </ol>

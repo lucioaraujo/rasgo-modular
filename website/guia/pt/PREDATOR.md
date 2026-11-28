@@ -5,7 +5,7 @@ O PREDATOR é um pequeno ecossistema: presas que crescem sozinhas e predadores q
 São as equações de Lotka e Volterra, dos anos 1920, a mesma física do ecossistema do Aquorbium. Quando há muita presa, o predador cresce; quando há muito predador, a presa cai; então o predador passa fome, e tudo recomeça. As capturas dão pulsos em CTCH, e o pico da presa, a fuga, dá um pulso em FLEE. CANON repete a linha da presa com um atraso que encolhe quando o predador se aproxima: um cânone que se aperta até o stretto.
 
 ## Controles
-- PERIOD: a duração de um ciclo.
+- CYCLE: a duração de um ciclo.
 - SIZE: o tamanho da órbita.
 - HUNT: quanto o predador caça.
 - WILD: o ruído do ambiente.

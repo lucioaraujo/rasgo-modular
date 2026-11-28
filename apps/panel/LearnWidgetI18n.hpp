@@ -999,7 +999,7 @@ inline void registrarLotesTraduzidos() {
         t["APOCRIFO"]["length"] = LearnEntry{"How long the quotation lasts (0.1–3 s). In PARENTHESIS the stuttered passage is ¼ of this.", "", ""};
         t["APOCRIFO"]["chance"] = LearnEntry{"Quotations on their own: 0 = only by trigger; 1 = one every ~10 s on average.", "", ""};
         t["APOCRIFO"]["depth"] = LearnEntry{"How much the present ducks under the quotation (CORRODED, PARENTHESIS).", "", ""};
-        t["APOCRIFO"]["seed"] = LearnEntry{"Seed: where the quotations come from and when they land (with CHANCE).", "", ""};
+        t["APOCRIFO"]["seed"] = LearnEntry{"Seed: where the quotations come from and when they land (with PROB).", "", ""};
         t["APOCRIFO"]["in:in"] = LearnEntry{"The audio APOCRIFO listens to and remembers (the memory keeps the input, never its own output).", "", ""};
         t["APOCRIFO"]["in:trigger"] = LearnEntry{"Quote now (if there is enough past already).", "", ""};
         t["APOCRIFO"]["out:out"] = LearnEntry{"The audio, with the quotations.", "", ""};
@@ -1204,7 +1204,7 @@ inline void registrarLotesTraduzidos() {
         t["APOCRIFO"]["length"] = LearnEntry{"La durée de la citation (0,1–3 s). En PARENTHÈSE, le passage qui bégaie fait ¼ de cela.", "", ""};
         t["APOCRIFO"]["chance"] = LearnEntry{"Citations toutes seules : 0 = seulement par déclenchement ; 1 = une toutes les ~10 s en moyenne.", "", ""};
         t["APOCRIFO"]["depth"] = LearnEntry{"De combien le présent s’abaisse sous la citation (CORRODÉ, PARENTHÈSE).", "", ""};
-        t["APOCRIFO"]["seed"] = LearnEntry{"Graine : d’où viennent les citations et quand elles tombent (avec CHANCE).", "", ""};
+        t["APOCRIFO"]["seed"] = LearnEntry{"Graine : d’où viennent les citations et quand elles tombent (avec PROB).", "", ""};
         t["APOCRIFO"]["in:in"] = LearnEntry{"L’audio que l’APOCRIFO écoute et retient (la mémoire garde l’entrée, jamais sa propre sortie).", "", ""};
         t["APOCRIFO"]["in:trigger"] = LearnEntry{"Cite maintenant (s’il y a déjà assez de passé).", "", ""};
         t["APOCRIFO"]["out:out"] = LearnEntry{"L’audio, avec les citations.", "", ""};
@@ -1409,7 +1409,7 @@ inline void registrarLotesTraduzidos() {
         t["APOCRIFO"]["length"] = LearnEntry{"Cuánto dura la cita (0,1–3 s). En PARÉNTESIS, el pasaje que tartamudea es ¼ de esto.", "", ""};
         t["APOCRIFO"]["chance"] = LearnEntry{"Citas solas: 0 = solo por disparo; 1 = una cada ~10 s en promedio.", "", ""};
         t["APOCRIFO"]["depth"] = LearnEntry{"Cuánto baja el presente bajo la cita (CORROÍDO, PARÉNTESIS).", "", ""};
-        t["APOCRIFO"]["seed"] = LearnEntry{"Semilla: de dónde vienen las citas y cuándo caen (con CHANCE).", "", ""};
+        t["APOCRIFO"]["seed"] = LearnEntry{"Semilla: de dónde vienen las citas y cuándo caen (con PROB).", "", ""};
         t["APOCRIFO"]["in:in"] = LearnEntry{"El audio que el APOCRIFO escucha y recuerda (la memoria guarda la entrada, nunca su propia salida).", "", ""};
         t["APOCRIFO"]["in:trigger"] = LearnEntry{"Cita ahora (si ya hay pasado suficiente).", "", ""};
         t["APOCRIFO"]["out:out"] = LearnEntry{"El audio, con las citas.", "", ""};

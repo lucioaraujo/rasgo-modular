@@ -8,7 +8,7 @@ ENERG es la tensión de alimentación. La carga, el propio sonido del patch, hac
 - ENERG: la tensión de alimentación.
 - QUEDA: cuánto hace ceder la carga al raíl.
 - TEMPO: lo que tarda el raíl en ceder y volver, de 0,05 a 5 s.
-- DERIVA: cuánto se desencuentran las voces con el raíl bajo.
+- DERIV: cuánto se desencuentran las voces con el raíl bajo.
 Entradas: CARGA recibe el sonido del patch, ENERG mueve la tensión por CV. Salidas: TRILHO es la tensión que queda, D1 a D4 cuatro derivas de afinación (hasta 60 cents), FALHA un pulso en el apagón y otro en la vuelta.
 
 ## Experimente

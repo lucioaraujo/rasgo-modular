@@ -8,7 +8,7 @@ ENERG é a tensão de alimentação. A carga, o som do próprio patch, faz essa 
 - ENERG: a tensão de alimentação.
 - QUEDA: o quanto a carga faz o trilho ceder.
 - TEMPO: a demora do trilho para ceder e voltar, de 0,05 a 5 s.
-- DERIVA: o quanto as vozes se desencontram com o trilho baixo.
+- DERIV: o quanto as vozes se desencontram com o trilho baixo.
 Entradas: CARGA recebe o som do patch, ENERG move a tensão por CV. Saídas: TRILHO é a tensão que sobra, D1 a D4 quatro derivas de afinação (até 60 cents), FALHA um pulso no apagão e outro na volta.
 
 ## Experimente

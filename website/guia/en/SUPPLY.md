@@ -8,7 +8,7 @@ ENERG is the supply voltage. The load, the patch's own sound, makes that voltage
 - ENERG: the supply voltage.
 - QUEDA: how much the load makes the rail sag.
 - TEMPO: how long the rail takes to sag and recover, from 0.05 to 5 s.
-- DERIVA: how far the voices drift apart when the rail is low.
+- DERIV: how far the voices drift apart when the rail is low.
 Inputs: CARGA takes the patch's sound, ENERG moves the voltage by CV. Outputs: TRILHO is the remaining voltage, D1 to D4 four tuning drifts (up to 60 cents), FALHA a pulse at the blackout and another at the recovery.
 
 ## Experimente

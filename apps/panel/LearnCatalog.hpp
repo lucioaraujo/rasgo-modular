@@ -853,7 +853,7 @@ inline const LearnTable& learnTable() {
             {"length", {"Quanto dura a citação (0,1–3 s). No PARÊNTESE, o trecho que gagueja é ¼ disto.", "", ""}},
             {"chance", {"Citações sozinhas: 0 = só por gatilho; 1 = uma a cada ~10 s, em média.", "", ""}},
             {"depth", {"Quanto o presente se abaixa sob a citação (CORROÍDA, PARÊNTESE).", "", ""}},
-            {"seed", {"Semente: de onde vêm as citações e quando caem (com CHANCE).", "", ""}},
+            {"seed", {"Semente: de onde vêm as citações e quando caem (com PROB).", "", ""}},
             {"in:in", {"O áudio que o APÓCRIFO escuta e lembra (a memória guarda a entrada, nunca a própria saída).", "", ""}},
             {"in:trigger", {"Cita agora (se já houver passado suficiente).", "", ""}},
             {"out:out", {"O áudio, com as citações.", "", ""}},
@@ -924,8 +924,8 @@ inline const LearnTable& learnTable() {
             {"phi4", {"Gira o polígono 4 (até um lado): os mesmos vértices, deslocados.", "", ""}},
             {"out:g4", {"Os vértices do polígono 4.", "", ""}},
             {"cycle", {"A duração do ciclo comum, em segundos (sem cabo em CLK).", "", ""}},
-            {"steps", {"Com cabo em CLK: o ciclo dura PASSOS pulsos do relógio.", "", ""}},
-            {"in:clock", {"O relógio: o ciclo passa a durar PASSOS pulsos.", "", ""}},
+            {"steps", {"Com cabo em CLK: o ciclo dura PASSO pulsos do relógio.", "", ""}},
+            {"in:clock", {"O relógio: o ciclo passa a durar PASSO pulsos.", "", ""}},
             {"in:reset", {"Volta ao começo do ciclo.", "", ""}},
             {"out:coinc", {"Um pulso quando dois ou mais vértices caem juntos.", "", ""}},
             {"out:eos", {"Um pulso no fim de cada ciclo, quando todos realinham.", "", ""}},
@@ -938,9 +938,9 @@ inline const LearnTable& learnTable() {
             {"pulse", {"Porta PULSO: só a borda — o sinal virado limiar.", "", ""}},
             {"transistor", {"Porta TRANS: um tanh assimétrico com o capacitor (o transistor).", "", ""}},
             {"reflux", {"Porta REFLUXO: o sinal menos a memória do capacitor — uma corrente que volta alterada.", "", ""}},
-            {"speaker", {"Porta FALANTE: um corpo que ressoa em CORPO e satura — o cone que bate no limite.", "", ""}},
+            {"speaker", {"Porta FALAN: um corpo que ressoa em CORPO e satura — o cone que bate no limite.", "", ""}},
             {"memory", {"O tempo de carga do capacitor (1 ms – 2 s).", "", ""}},
-            {"body", {"A frequência do corpo do FALANTE (40–400 Hz).", "", ""}},
+            {"body", {"A frequência do corpo do FALAN (40–400 Hz).", "", ""}},
             {"level", {"O nível de saída.", "", ""}},
             {"in:in", {"O que passa pela VIA (qualquer cabo: áudio ou CV).", "", ""}},
             {"in:memory_cv", {"CV no tempo do capacitor (+1 = 16× mais lento).", "", ""}},
@@ -994,14 +994,14 @@ inline const LearnTable& learnTable() {
             {"vibrato", {"O vibrato das notas longas: começa depois de 0,25 s e cresce.", "", ""}},
             {"energy", {"Eixo ENERGIA do caráter: mais marcato, vibrato maior, overshoot maior.", "", ""}},
             {"softness", {"Eixo SUAVIDADE: glides longos, mais legato, ataques mais macios.", "", ""}},
-            {"brightness", {"Eixo BRILHO: soma ao BRT.", "", ""}},
+            {"brightness", {"Eixo BRILH: soma ao BRT.", "", ""}},
             {"drift", {"O quanto os três eixos derivam sozinhos, devagar (um clima que dura várias frases).", "", ""}},
             {"in:pitch", {"As notas que chegam (1 V/oct), de qualquer sequenciador.", "", ""}},
             {"in:gate", {"Os gates das notas.", "", ""}},
             {"in:character", {"CV somada à ENERGIA.", "", ""}},
             {"out:pitch", {"A altura tocada: glide, overshoot nos saltos, vibrato progressivo.", "", ""}},
             {"out:amp", {"A articulação (legato, staccato, marcato, tenuto, pelo contexto) e o fôlego.", "", ""}},
-            {"out:bright", {"O brilho: registro, ápice e o eixo BRILHO.", "", ""}},
+            {"out:bright", {"O brilho: registro, ápice e o eixo BRILH.", "", ""}},
             {"out:phrase", {"O estado da frase: calma 0 · subida ⅓ · clímax ⅔ · repouso 1.", "", ""}},
             {"out:gate", {"O gate articulado (o staccato encurta).", "", ""}},
         }},
@@ -3619,7 +3619,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
         {"APOCRIFO", {
             "O patch cita o próprio passado — guarda até 60 s do que passa e, por gatilho ou chance, devolve um trecho de longe: corroído e ao contrário, num corte de montagem limpo, ou um parêntese que gagueja o agora.",
             "Conceitos do Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): o rasgo do tempo — a peça se interrompe com uma memória de si.",
-            "MIXER (L+R) → APOCRIFO → MASTER; CHANCE 0,3, MODO CORROÍDA: de vez em quando, a peça de 30 s atrás rasga o presente."}},
+            "MIXER (L+R) → APOCRIFO → MASTER; PROB 0,3, MODO CORROÍDA: de vez em quando, a peça de 30 s atrás rasga o presente."}},
         {"TAP", {
             "O andamento batido por quem toca — três ou mais batidas definem o andamento (a mediana), e o relógio segue sozinho; a primeira batida é o “um”.",
             "Conceito do tap tempo do Maravi: o andamento definido pelo próprio músico; contagem irregular é recusada, em vez de inventar um andamento.",
@@ -3651,7 +3651,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
         {"CUTUP", {
             "O recorte do Navalha no som ao vivo — STUT, BURST, MICRO e GAP sobre os últimos tempos do relógio, com bordas que não estalam.",
             "Os números do FragmentGesture do Navalha 2 (Glerm Soares / Lúcio Araújo): 4 repetições entre 14 e 160 ms, 8 fatias por saco embaralhado entre 18 e 72 ms.",
-            "MIXER → CUT-UP → MASTER; CLOCK → CLK; CHANCE 0,2: de vez em quando o som gagueja ou se embaralha no tempo."}},
+            "MIXER → CUT-UP → MASTER; CLOCK → CLK; PROB 0,2: de vez em quando o som gagueja ou se embaralha no tempo."}},
         {"BUDGET", {
             "O orçamento de eventos — quatro vozes dividem um teto de eventos por ciclo: competem (quem chega primeiro leva) ou cooperam (quem falou muito cede).",
             "A ecologia do Aquorbium vista pelo lado do tempo.",
@@ -3691,7 +3691,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
         {"PREDATOR", {
             "Predador e presa — as equações de Lotka e Volterra: duas populações em órbita fechada viram CV; capturas e fugas viram pulsos; o cânone da presa se aperta até o stretto.",
             "Do Aquorbium (`PopulationCycles`, mesmo autor, copiado e adaptado: em logaritmos, Euler simplético) e do diretor ecológico de lá. CTCH também entra: o patch caça. WILD é o ambiente que empurra.",
-            "PREDATOR PERIOD 40: PREY → FC de um FILTER, PRED → nível de um VCA; CTCH → DRUM; CANON → PTCH de uma segunda voz (o cânone que fecha)."}},
+            "PREDATOR CYCLE 40: PREY → FC de um FILTER, PRED → nível de um VCA; CTCH → DRUM; CANON → PTCH de uma segunda voz (o cânone que fecha)."}},
         {"SWARM", {
             "O cardume — seis relógios que se ouvem (Kuramoto): COHES vai das vozes soltas (heterofonia) ao cardume coeso (homorritmia); SYNC diz o quanto estão juntos.",
             "Do coro de fases do Aquorbium (`ChorusPhase`, mesmo autor) e do cardume coeso/disperso de Blackwell e Bentley (2002). SCAR é o susto que espalha; LEAD é um líder externo.",
@@ -4109,7 +4109,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
         {"APOCRIFO", {
             "The patch quotes its own past — it keeps up to 60 s of what goes through and, by trigger or chance, gives back a distant passage: corroded and reversed, as a clean montage cut, or a parenthesis that stutters the now.",
             "Concepts of the Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): the tear of time — the piece interrupts itself with a memory of itself.",
-            "MIXER (L+R) → APOCRIFO → MASTER; CHANCE 0.3, MODE CORRODED: now and then, the piece from 30 s ago tears the present."}},
+            "MIXER (L+R) → APOCRIFO → MASTER; PROB 0.3, MODE CORRODED: now and then, the piece from 30 s ago tears the present."}},
         {"TAP", {
             "The tempo tapped by the player — three or more taps set the tempo (the median) and the clock carries on by itself; the first tap is the “one”.",
             "Concept of the Maravi's tap tempo: tempo set by the musician; an irregular count is refused instead of inventing a tempo.",
@@ -4141,7 +4141,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
         {"CUTUP", {
             "The Navalha's cutting on the live sound — STUT, BURST, MICRO and GAP over the last clock beats, with click-free edges.",
             "The numbers of the Navalha 2's FragmentGesture (Glerm Soares / Lúcio Araújo): 4 repeats between 14 and 160 ms, 8 slices from a shuffled bag between 18 and 72 ms.",
-            "MIXER → CUT-UP → MASTER; CLOCK → CLK; CHANCE 0.2: now and then the sound stutters or shuffles in time."}},
+            "MIXER → CUT-UP → MASTER; CLOCK → CLK; PROB 0.2: now and then the sound stutters or shuffles in time."}},
         {"BUDGET", {
             "The event budget — four voices share a ceiling of events per cycle: they compete (first come takes it) or cooperate (whoever spoke a lot yields).",
             "The Aquorbium's ecology seen from the side of time.",
@@ -4181,7 +4181,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
         {"PREDATOR", {
             "Predator and prey — the Lotka–Volterra equations: two populations in a closed orbit become CV; captures and flights become pulses; the prey's canon tightens into stretto.",
             "From the Aquorbium (`PopulationCycles`, same author, copied and adapted: in logarithms, symplectic Euler) and its ecological director. CTCH also goes in: the patch hunts. WILD is the environment pushing.",
-            "PREDATOR PERIOD 40: PREY → a FILTER's FC, PRED → a VCA level; CTCH → DRUM; CANON → the PTCH of a second voice (the closing canon)."}},
+            "PREDATOR CYCLE 40: PREY → a FILTER's FC, PRED → a VCA level; CTCH → DRUM; CANON → the PTCH of a second voice (the closing canon)."}},
         {"SWARM", {
             "The school — six clocks that listen to each other (Kuramoto): COHES goes from loose voices (heterophony) to a tight school (homorhythm); SYNC says how together they are.",
             "From the Aquorbium's phase chorus (`ChorusPhase`, same author) and Blackwell and Bentley's tight/loose swarm (2002). SCAR is the scare that scatters; LEAD is an external leader.",
@@ -4527,7 +4527,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
         {"APOCRIFO", {
             "Le patch cite son propre passé — il garde jusqu’à 60 s de ce qui passe et, par déclenchement ou hasard, rend un passage lointain : corrodé et à l’envers, en coupe de montage nette, ou une parenthèse qui bégaie le présent.",
             "Concepts du Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch) : la déchirure du temps — la pièce s’interrompt avec un souvenir d’elle-même.",
-            "MIXER (L+R) → APOCRIFO → MASTER ; CHANCE 0,3, MODE CORRODÉ : de temps en temps, la pièce d’il y a 30 s déchire le présent."}},
+            "MIXER (L+R) → APOCRIFO → MASTER ; PROB 0,3, MODE CORRODÉ : de temps en temps, la pièce d’il y a 30 s déchire le présent."}},
         {"TAP", {
             "Le tempo frappé par qui joue — trois frappes ou plus fixent le tempo (la médiane) et l’horloge continue seule ; la première frappe est le « un ».",
             "Concept du tap tempo du Maravi : le tempo défini par le musicien ; un comptage irrégulier est refusé au lieu d’inventer un tempo.",
@@ -4559,7 +4559,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
         {"CUTUP", {
             "La découpe du Navalha sur le son en direct — STUT, BURST, MICRO et GAP sur les derniers temps de l’horloge, avec des bords sans clic.",
             "Les chiffres du FragmentGesture du Navalha 2 (Glerm Soares / Lúcio Araújo) : 4 répétitions entre 14 et 160 ms, 8 tranches tirées d’un sac mélangé entre 18 et 72 ms.",
-            "MIXER → CUT-UP → MASTER ; CLOCK → CLK ; CHANCE 0,2 : de temps en temps le son bégaie ou se mélange en mesure."}},
+            "MIXER → CUT-UP → MASTER ; CLOCK → CLK ; PROB 0,2 : de temps en temps le son bégaie ou se mélange en mesure."}},
         {"BUDGET", {
             "Le budget d’événements — quatre voix se partagent un plafond d’événements par cycle : elles rivalisent (premier arrivé, premier servi) ou coopèrent (qui a beaucoup parlé cède).",
             "L’écologie de l’Aquorbium vue du côté du temps.",
@@ -4599,7 +4599,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
         {"PREDATOR", {
             "Prédateur et proie — les équations de Lotka et Volterra : deux populations en orbite fermée deviennent CV ; captures et fuites deviennent impulsions ; le canon de la proie se resserre jusqu’à la strette.",
             "De l’Aquorbium (`PopulationCycles`, même auteur, copié et adapté : en logarithmes, Euler symplectique) et de son directeur écologique. CTCH entre aussi : le patch chasse. WILD est l’environnement qui pousse.",
-            "PREDATOR PERIOD 40 : PREY → FC d’un FILTER, PRED → niveau d’un VCA ; CTCH → DRUM ; CANON → PTCH d’une seconde voix (le canon qui se resserre)."}},
+            "PREDATOR CYCLE 40 : PREY → FC d’un FILTER, PRED → niveau d’un VCA ; CTCH → DRUM ; CANON → PTCH d’une seconde voix (le canon qui se resserre)."}},
         {"SWARM", {
             "Le banc — six horloges qui s’écoutent (Kuramoto) : COHES va des voix dispersées (hétérophonie) au banc soudé (homorythmie) ; SYNC dit à quel point elles sont ensemble.",
             "Du chœur de phases de l’Aquorbium (`ChorusPhase`, même auteur) et du banc soudé/dispersé de Blackwell et Bentley (2002). SCAR est la frayeur qui disperse ; LEAD est un meneur externe.",
@@ -4945,7 +4945,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
         {"APOCRIFO", {
             "El patch cita su propio pasado — guarda hasta 60 s de lo que pasa y, por disparo o azar, devuelve un pasaje lejano: corroído y al revés, como un corte de montaje limpio, o un paréntesis que tartamudea el ahora.",
             "Conceptos del Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): el rasgón del tiempo — la pieza se interrumpe con un recuerdo de sí misma.",
-            "MIXER (L+R) → APOCRIFO → MASTER; CHANCE 0,3, MODO CORROÍDO: de vez en cuando, la pieza de hace 30 s rasga el presente."}},
+            "MIXER (L+R) → APOCRIFO → MASTER; PROB 0,3, MODO CORROÍDO: de vez en cuando, la pieza de hace 30 s rasga el presente."}},
         {"TAP", {
             "El tempo golpeado por quien toca — tres golpes o más fijan el tempo (la mediana) y el reloj sigue solo; el primer golpe es el «uno».",
             "Concepto del tap tempo del Maravi: el tempo definido por el músico; una cuenta irregular se rechaza en vez de inventar un tempo.",
@@ -4977,7 +4977,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
         {"CUTUP", {
             "El recorte del Navalha sobre el sonido en vivo — STUT, BURST, MICRO y GAP sobre los últimos tiempos del reloj, con bordes sin clic.",
             "Los números del FragmentGesture del Navalha 2 (Glerm Soares / Lúcio Araújo): 4 repeticiones entre 14 y 160 ms, 8 rodajas de una bolsa barajada entre 18 y 72 ms.",
-            "MIXER → CUT-UP → MASTER; CLOCK → CLK; CHANCE 0,2: de vez en cuando el sonido tartamudea o se baraja a tiempo."}},
+            "MIXER → CUT-UP → MASTER; CLOCK → CLK; PROB 0,2: de vez en cuando el sonido tartamudea o se baraja a tiempo."}},
         {"BUDGET", {
             "El presupuesto de eventos — cuatro voces se reparten un techo de eventos por ciclo: compiten (quien llega primero se lo lleva) o cooperan (quien habló mucho cede).",
             "La ecología del Aquorbium vista desde el lado del tiempo.",
@@ -5017,7 +5017,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
         {"PREDATOR", {
             "Depredador y presa — las ecuaciones de Lotka y Volterra: dos poblaciones en órbita cerrada se vuelven CV; capturas y huidas se vuelven pulsos; el canon de la presa se aprieta hasta el stretto.",
             "Del Aquorbium (`PopulationCycles`, mismo autor, copiado y adaptado: en logaritmos, Euler simpléctico) y de su director ecológico. CTCH también entra: el patch caza. WILD es el ambiente que empuja.",
-            "PREDATOR PERIOD 40: PREY → FC de un FILTER, PRED → nivel de un VCA; CTCH → DRUM; CANON → PTCH de una segunda voz (el canon que se cierra)."}},
+            "PREDATOR CYCLE 40: PREY → FC de un FILTER, PRED → nivel de un VCA; CTCH → DRUM; CANON → PTCH de una segunda voz (el canon que se cierra)."}},
         {"SWARM", {
             "El cardumen — seis relojes que se escuchan (Kuramoto): COHES va de las voces sueltas (heterofonía) al cardumen cohesionado (homorritmia); SYNC dice cuán juntos están.",
             "Del coro de fases del Aquorbium (`ChorusPhase`, mismo autor) y del cardumen cohesionado/disperso de Blackwell y Bentley (2002). SCAR es el susto que dispersa; LEAD es un líder externo.",

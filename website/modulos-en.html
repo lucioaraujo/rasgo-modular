@@ -1264,7 +1264,7 @@
       <li><b>ENERG</b>: the supply voltage.</li>
       <li><b>QUEDA</b>: how much the load makes the rail sag.</li>
       <li><b>TEMPO</b>: how long the rail takes to sag and recover, from 0.05 to 5 s.</li>
-      <li><b>DERIVA</b>: how far the voices drift apart when the rail is low.</li>
+      <li><b>DERIV</b>: how far the voices drift apart when the rail is low.</li>
     </ul>
     <p>Inputs: CARGA takes the patch's sound, ENERG moves the voltage by CV. Outputs: TRILHO is the remaining voltage, D1 to D4 four tuning drifts (up to 60 cents), FALHA a pulse at the blackout and another at the recovery.</p>
     <h4>Try this</h4>
@@ -1381,7 +1381,7 @@
     <p>These are the Lotka–Volterra equations, from the 1920s, the same physics as the Aquorbium's ecosystem. When there is plenty of prey, the predator grows; when there are many predators, the prey falls; then the predator goes hungry, and it all starts again. The captures give pulses at CTCH, and the prey's peak, the flight, gives a pulse at FLEE. CANON repeats the prey line with a delay that shrinks as the predator gets closer: a canon that tightens into stretto.</p>
     <h4>Controls</h4>
     <ul class="controles">
-      <li><b>PERIOD</b>: the length of one cycle.</li>
+      <li><b>CYCLE</b>: the length of one cycle.</li>
       <li><b>SIZE</b>: the size of the orbit.</li>
       <li><b>HUNT</b>: how much the predator hunts.</li>
       <li><b>WILD</b>: the noise of the environment.</li>
@@ -1649,7 +1649,7 @@
       <li><b>N1, N2, N3, N4</b>: how many vertices each layer has, from 0 (off) to 16.</li>
       <li><b>F1, F2, F3, F4</b>: the rotation of each layer, up to one side of the polygon.</li>
       <li><b>CICLO</b>: the length of the cycle, from 0.25 to 32 s, when nothing is patched into CLK.</li>
-      <li><b>PASSOS</b>: with a clock at CLK, how many pulses the cycle lasts.</li>
+      <li><b>PASSO</b>: with a clock at CLK, how many pulses the cycle lasts.</li>
     </ul>
     <p>Inputs: CLK drives the cycle by pulses, RST restarts. Outputs: G1 to G4 are the pulses of each layer, COINC pulses when two or more vertices fall together, EOS at the end of each cycle, FASE is the position in the cycle.</p>
     <h4>Try this</h4>
@@ -1657,7 +1657,7 @@
       <li>With N1 at 3 and N2 at 4, patch G1 into a DRUM and G2 into another: three against four.</li>
       <li>Patch COINC into a third sound: only the meetings.</li>
       <li>Set N3 to 5 and turn F3 slowly: the layer of five slides over the others.</li>
-      <li>Patch the CLOCK into CLK with PASSOS at 16: the polymeter follows the patch's tempo.</li>
+      <li>Patch the CLOCK into CLK with PASSO at 16: the polymeter follows the patch's tempo.</li>
     </ol>
   </article>
   <article class="modulo" id="mod-BUDGET">
@@ -1792,7 +1792,7 @@
       <li><b>MODE</b>: strict, with phrase arch, or elastic, with rubato too.</li>
       <li><b>PHR</b>: the phrase length in beats.</li>
       <li><b>ARCH</b>: the phrase arch — faster in the middle.</li>
-      <li><b>RUBATO</b>: time borrowed and given back within the phrase.</li>
+      <li><b>RUBAT</b>: time borrowed and given back within the phrase.</li>
       <li><b>MOLA</b>: how quickly the tempo follows changes, always without jumps.</li>
       <li><b>FERMT</b>: how many beats the fermata lasts.</li>
       <li><b>SEED</b>: the seed of the jumps and the rubato.</li>
@@ -2145,7 +2145,7 @@
     <h4>What it is</h4>
     <p>INTERPRET plays the incoming notes the way a performer would. It does not invent notes: it takes the pitch and gate of any sequencer and returns the played note, with a glide across the interval, a small overshoot on leaps, vibrato that grows on long notes, articulation by context, breath and brightness.</p>
     <h4>How to think about it</h4>
-    <p>The score says the note; the performer says how. The module looks at the recent notes: it marks the leap, sustains the peak of the phrase, shortens two quick notes, ties the rest. Breath is spent over the phrase and comes back in a rest. Three axes of character (ENERG, SUAV, BRILHO) give the personality, and DERIVA makes it change slowly. With EXPR at 0, the note comes out raw.</p>
+    <p>The score says the note; the performer says how. The module looks at the recent notes: it marks the leap, sustains the peak of the phrase, shortens two quick notes, ties the rest. Breath is spent over the phrase and comes back in a rest. Three axes of character (ENERG, SUAV, BRILH) give the personality, and DERIV makes it change slowly. With EXPR at 0, the note comes out raw.</p>
     <h4>Controls</h4>
     <ul class="controles">
       <li><b>EXPR</b>: how much interpretation; at 0, the raw note.</li>
@@ -2153,8 +2153,8 @@
       <li><b>VIB</b>: the depth of vibrato on long notes.</li>
       <li><b>ENERG</b>: the energetic character, which marks the leaps.</li>
       <li><b>SUAV</b>: the smooth character, which ties the notes.</li>
-      <li><b>BRILHO</b>: the bright character, which opens the tone at the peak.</li>
-      <li><b>DERIVA</b>: how much the character changes over time.</li>
+      <li><b>BRILH</b>: the bright character, which opens the tone at the peak.</li>
+      <li><b>DERIV</b>: how much the character changes over time.</li>
     </ul>
     <p>Inputs: PTCH takes the pitch, GATE the gate of each note, CAR moves the character by CV. Outputs: PTCH is the played pitch, AMP the dynamics, BRT the brightness, FRASE the position in the phrase, GT the articulated gate.</p>
     <h4>Try this</h4>
@@ -2298,7 +2298,7 @@
     <h4>What it is</h4>
     <p>VIA is the signal's path treated as matter. There are seven gates the sound can pass through: resistor, diode, capacitor, pulse, transistor, backflow and loudspeaker. The open ones are combined by their average. Each leaves the mark of a component on the sound.</p>
     <h4>How to think about it</h4>
-    <p>In a circuit, the wire is never neutral: the diode cuts, the capacitor holds and releases, the loudspeaker has a body and saturates. VIA puts those behaviours between any two modules, on an audio or a control cable. The first six gates come from Antitotem; FALANTE is a resonant body tuned by CORPO. With no gate open, the path is silent.</p>
+    <p>In a circuit, the wire is never neutral: the diode cuts, the capacitor holds and releases, the loudspeaker has a body and saturates. VIA puts those behaviours between any two modules, on an audio or a control cable. The first six gates come from Antitotem; FALAN is a resonant body tuned by CORPO. With no gate open, the path is silent.</p>
     <h4>Controls</h4>
     <ul class="controles">
       <li><b>RES</b>: the resistor: the signal, attenuated.</li>
@@ -2307,7 +2307,7 @@
       <li><b>PULSO</b>: the edge only; the signal becomes a threshold, almost a step.</li>
       <li><b>TRANS</b>: the asymmetric curve of the transistor, together with the capacitor.</li>
       <li><b>REFLX</b>: backflow, the difference between the signal and the capacitor's memory: a current that returns altered.</li>
-      <li><b>FALANTE</b>: the body of a loudspeaker, which resonates and saturates.</li>
+      <li><b>FALAN</b>: the body of a loudspeaker, which resonates and saturates.</li>
       <li><b>MEM</b>: the capacitor's time, from 1 ms to 2 s.</li>
       <li><b>CORPO</b>: the loudspeaker's resonance, from 40 to 400 Hz.</li>
       <li><b>NIVEL</b>: the output level.</li>
@@ -2316,7 +2316,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Run a voice through VIA with only RES open: the sound passes unchanged.</li>
-      <li>Open FALANTE and turn CORPO: the voice takes on the body of a small or a large cabinet.</li>
+      <li>Open FALAN and turn CORPO: the voice takes on the body of a small or a large cabinet.</li>
       <li>Close everything and open only DIODO and CAP: an eaten-away tone with memory.</li>
       <li>Patch an LFO into IN and use the CAP output to move a filter: VIA also treats control signals.</li>
     </ol>
@@ -2603,13 +2603,13 @@
     <h4>What it is</h4>
     <p>APOCRIFO brings the distant past into the present, as a rupture. LOOPER repeats the now; APOCRIFO quotes what sounded at least IDADE seconds ago. It records the input, never its own output: the apocryphal never quotes itself.</p>
     <h4>How to think about it</h4>
-    <p>There are three ways to quote. Corroded: the passage comes back reversed and eaten away, with the present ducked underneath, like a corrupted memory. Cut: an editing cut, the passage comes back clean once and the splices fall on zero crossings, like the tape editor's blade. Parenthesis: the now stutters for an instant while the patch carries on underneath, and returns exactly where the patch already is. A quote comes from a trigger at CIT or by itself, through CHANCE.</p>
+    <p>There are three ways to quote. Corroded: the passage comes back reversed and eaten away, with the present ducked underneath, like a corrupted memory. Cut: an editing cut, the passage comes back clean once and the splices fall on zero crossings, like the tape editor's blade. Parenthesis: the now stutters for an instant while the patch carries on underneath, and returns exactly where the patch already is. A quote comes from a trigger at CIT or by itself, through PROB.</p>
     <h4>Controls</h4>
     <ul class="controles">
       <li><b>MODO</b>: corroded (0), cut (1) or parenthesis (2).</li>
       <li><b>IDADE</b>: how far back the quote comes from, from 5 to 55 s.</li>
       <li><b>DUR</b>: how long the quoted passage lasts.</li>
-      <li><b>CHANCE</b>: how often spontaneous quotes happen; at 0, only by trigger.</li>
+      <li><b>PROB</b>: how often spontaneous quotes happen; at 0, only by trigger.</li>
       <li><b>PROF</b>: the depth of the quote over the present.</li>
       <li><b>SEED</b>: the seed that chooses the passages.</li>
     </ul>
@@ -2617,7 +2617,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch the MIXER output into IN and OUT into the MASTER.</li>
-      <li>Set CHANCE to 0.3, MODO to corroded and IDADE to 30: now and then, the piece from half a minute ago tears through the middle.</li>
+      <li>Set PROB to 0.3, MODO to corroded and IDADE to 30: now and then, the piece from half a minute ago tears through the middle.</li>
       <li>Switch to cut mode and patch the COL of COHERENCE into CIT: when the line gets too predictable, the piece cuts to the past.</li>
       <li>Patch the IDADE output into the cutoff of a FILTER: the older the quote, the darker it is.</li>
     </ol>
@@ -2628,10 +2628,10 @@
     <h4>What it is</h4>
     <p>CUTUP cuts up the patch's own sound in tempo. It keeps the last four seconds and, when called, makes an editing gesture over the last beats of the clock: a stutter, a shuffled burst, a microscopic repeat or a silence.</p>
     <h4>How to think about it</h4>
-    <p>It is the cut-up technique of William Burroughs and tape collage, put on the bus. Gestures come by gate, each at its own input, or by themselves through CHANCE. Each fragment has soft 3 ms edges, and so does the whole gesture, so the cut does not click.</p>
+    <p>It is the cut-up technique of William Burroughs and tape collage, put on the bus. Gestures come by gate, each at its own input, or by themselves through PROB. Each fragment has soft 3 ms edges, and so does the whole gesture, so the cut does not click.</p>
     <h4>Controls</h4>
     <ul class="controles">
-      <li><b>CHANCE</b>: how often spontaneous gestures happen; at 0, only by gate.</li>
+      <li><b>PROB</b>: how often spontaneous gestures happen; at 0, only by gate.</li>
       <li><b>MICRO</b>: how many repeats the microscopic gesture has, from 2 to 8.</li>
       <li><b>MIX</b>: the balance between the original and the cut-up sound.</li>
       <li><b>SEED</b>: the seed that chooses gestures and slices.</li>
@@ -2640,7 +2640,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch the MIXER output into IN, OUT into the MASTER and the CLOCK into CLK.</li>
-      <li>Set CHANCE to 0.15: now and then, the patch cuts itself up right in time.</li>
+      <li>Set PROB to 0.15: now and then, the patch cuts itself up right in time.</li>
       <li>Patch the Euclidean output of CLOCK into STUT: the stutter falls on the beats of the rhythm.</li>
       <li>Patch the EOS of a SEQUENCE into GAP: each phrase ends with a cut silence.</li>
     </ol>

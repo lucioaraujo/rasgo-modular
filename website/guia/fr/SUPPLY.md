@@ -8,7 +8,7 @@ ENERG est la tension d'alimentation. La charge, le son du patch lui-même, fait 
 - ENERG : la tension d'alimentation.
 - QUEDA : combien la charge fait céder le rail.
 - TEMPO : le temps que met le rail à céder et à revenir, de 0,05 à 5 s.
-- DERIVA : combien les voix se désaccordent avec le rail bas.
+- DERIV : combien les voix se désaccordent avec le rail bas.
 Entrées : CARGA reçoit le son du patch, ENERG déplace la tension par CV. Sorties : TRILHO est la tension qui reste, D1 à D4 quatre dérives d'accord (jusqu'à 60 cents), FALHA une impulsion à la panne et une autre au retour.
 
 ## Experimente

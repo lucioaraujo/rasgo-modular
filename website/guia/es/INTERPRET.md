@@ -2,7 +2,7 @@
 INTERPRET toca las notas que llegan como lo haría un intérprete. No inventa notas: recibe la altura y el gate de cualquier secuenciador y devuelve la nota tocada, con glide por el intervalo, un pequeño exceso en los saltos, vibrato que crece en la nota larga, articulación según el contexto, aliento y brillo.
 
 ## Como pensar nele
-La partitura dice la nota; el intérprete dice cómo. El módulo mira las notas recientes: marca el salto, sostiene el ápice de la frase, acorta dos notas rápidas, liga el resto. El aliento se gasta a lo largo de la frase y vuelve en una pausa. Tres ejes de carácter (ENERG, SUAV, BRILHO) dan la personalidad, y DERIVA la hace cambiar despacio. Con EXPR en 0, la nota sale cruda.
+La partitura dice la nota; el intérprete dice cómo. El módulo mira las notas recientes: marca el salto, sostiene el ápice de la frase, acorta dos notas rápidas, liga el resto. El aliento se gasta a lo largo de la frase y vuelve en una pausa. Tres ejes de carácter (ENERG, SUAV, BRILH) dan la personalidad, y DERIV la hace cambiar despacio. Con EXPR en 0, la nota sale cruda.
 
 ## Controles
 - EXPR: cuánta interpretación; en 0, la nota cruda.
@@ -10,8 +10,8 @@ La partitura dice la nota; el intérprete dice cómo. El módulo mira las notas 
 - VIB: la profundidad del vibrato en las notas largas.
 - ENERG: el carácter enérgico, que marca los saltos.
 - SUAV: el carácter suave, que liga las notas.
-- BRILHO: el carácter brillante, que abre el timbre en el ápice.
-- DERIVA: cuánto cambia el carácter con el tiempo.
+- BRILH: el carácter brillante, que abre el timbre en el ápice.
+- DERIV: cuánto cambia el carácter con el tiempo.
 Entradas: PTCH recibe la altura, GATE el gate de cada nota, CAR mueve el carácter por CV. Salidas: PTCH es la altura tocada, AMP la dinámica, BRT el brillo, FRASE la posición en la frase, GT el gate articulado.
 
 ## Experimente
