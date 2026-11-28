@@ -62,10 +62,10 @@ public:
         p.add(Widget::Kind::Jack, "ENERG", "in:energy_cv", 28.32f, 70.0f);
         p.add(Widget::Kind::Jack, "TRILHO", "out:rail", 11.82f, 88.0f);
         p.add(Widget::Kind::Jack, "FALHA", "out:fail", 28.82f, 88.0f);
-        p.add(Widget::Kind::Jack, "D1", "out:d1", 8.32f, 110.0f);
-        p.add(Widget::Kind::Jack, "D2", "out:d2", 16.32f, 110.0f);
-        p.add(Widget::Kind::Jack, "D3", "out:d3", 24.32f, 110.0f);
-        p.add(Widget::Kind::Jack, "D4", "out:d4", 32.32f, 110.0f);
+        p.add(Widget::Kind::Jack, "D1", "out:d1", 6.82f, 110.0f);
+        p.add(Widget::Kind::Jack, "D2", "out:d2", 15.82f, 110.0f);
+        p.add(Widget::Kind::Jack, "D3", "out:d3", 24.82f, 110.0f);
+        p.add(Widget::Kind::Jack, "D4", "out:d4", 33.82f, 110.0f);
         return p;
     }
 
