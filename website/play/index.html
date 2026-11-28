@@ -25,6 +25,16 @@
   header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; padding: 12px 12px 11px 14px;
            background: var(--bg); border-bottom: 1px solid var(--line); font: 9.5px system-ui, sans-serif; }
   .grupo { display: flex; align-items: center; gap: 6px; }
+  /* Duas fileiras organizadas quando a tela não comporta o cabeçalho numa
+     linha só (autor, 28/11/2026): em cima seed, VARIA, genética e arquivo;
+     embaixo desfazer, vista, volume, REC e língua. Antes a quebra caía
+     solta, com só VOLUME e REC descendo. O limite cobre a língua mais
+     longa (es, ~2080 px com os espaços). */
+  .quebra { display: none; }
+  @media (max-width: 2100px) {
+    .quebra { display: block; flex-basis: 100%; height: 0; }
+    .quebra + .regua { display: none; }
+  }
   .direita { margin-left: auto; }
   .marca { display: flex; align-items: center; gap: 7px; margin-right: 6px; padding-right: 10px;
            border-right: 1px solid var(--line); height: 26px; }
@@ -190,6 +200,7 @@
     <button data-acao="salvar" title="Ctrl+S">SALVA</button>
     <button data-acao="abrir" title="Ctrl+O">ABRIR</button>
   </div>
+  <div class="quebra"></div>
   <div class="regua"></div>
   <div class="grupo">
     <button data-acao="desfazer" title="Ctrl+Z">DESFAZ</button>
@@ -263,6 +274,9 @@ const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
+// na prévia (`?previa`), o rack fica à vista das ferramentas de captura do
+// site (website/: imagens dos painéis, 28/11/2026); a página normal não expõe nada
+if (new URLSearchParams(location.search).has('previa')) window.__rack = rack;
 // Antes de o som estar pronto, os gestos no rack (cabos, knobs) ficam numa
 // fila e são aplicados ao motor que toca logo depois da seed: sem isto, um
 // cabo feito antes do TOCAR, ou no instante em que o som carrega, sumia
