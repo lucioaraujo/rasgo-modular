@@ -135,7 +135,8 @@ pelo `git log` e pela conversa.
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
   **29/11:** grafismo de painel (linha entre controles e jacks) provado e
-  **recusado** ("sem linha fina"). Atenuverters aprovados e no app, na
+  **recusado** ("sem linha fina"). Tipografia (três níveis) provada e **recusada**: "não
+  precisa mexer nas fontes". Atenuverters aprovados e no app, na
   página e no VCV (commits locais; o VCV ainda sem conferência de imagem).
   **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
   saídas cobria jacks e nomes; corrigido em `c6ea50d`, falta a v0.1.15. O
