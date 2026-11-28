@@ -134,6 +134,12 @@ pelo `git log` e pela conversa.
   foi publicada (website/play, build de ee245a8) e o site ganhou a seção
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
+  **29/11:** grafismo de painel (linha entre controles e jacks) provado e
+  **recusado** ("sem linha fina"). Atenuverters aprovados e no app, na
+  página e no VCV (commits locais; o VCV ainda sem conferência de imagem).
+  **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
+  saídas cobria jacks e nomes; corrigido em `c6ea50d`, falta a v0.1.15. O
+  autor pediu mais inovações antes do push.
   **Decisões do autor sobre plataformas (28/11, noite):** Cardinal NÃO
   ("cardinal não faremos já que recusaram"). Hardware MOD, Raspberry Pi e
   Zynthian: pode fazer, mas o autor não tem os aparelhos para testar —
