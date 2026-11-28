@@ -1,5 +1,14 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.14 — 28 nov. 2026 (publicada)
+
+A [release v0.1.14](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.14)
+foi criada pela execução `46181556238`: Linux, Windows e macOS passaram,
+com a abertura no Fedora, e nove anexos (seis do app, três do plugin
+VST3/LV2). Depois: `estado.py --depois 0.1.14`, `seo.py` (VERSAO 0.1.14),
+`verificar.py` sem problemas, testes do site OK, links conferidos (HTTP 200),
+página de tocar republicada e envio do `main`.
+
 ## Release v0.1.14 — preparação (28 nov. 2026)
 
 Pedido do autor (28/11): "atualize tudo isso" (imagens do site, v0.1.14,
