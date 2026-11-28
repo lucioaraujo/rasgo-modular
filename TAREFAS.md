@@ -134,6 +134,12 @@ pelo `git log` e pela conversa.
   foi publicada (website/play, build de ee245a8) e o site ganhou a seção
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
+  **Decisões do autor sobre plataformas (28/11, noite):** Cardinal NÃO
+  ("cardinal não faremos já que recusaram"). Hardware MOD, Raspberry Pi e
+  Zynthian: pode fazer, mas o autor não tem os aparelhos para testar —
+  publicar só como build não testado, dito assim. **Celular e tablet passam
+  a ser uma frente nova** (a página de tocar hoje é pensada para
+  computador). Ordem combinada: as inovações da lista primeiro.
   **Ponto de retomada (28/11, noite): v0.1.14 e VCV 2.1.0 publicadas.**
   App e plugins VST3/LV2 na v0.1.14 (release com 9 anexos; site com
   downloads, SEO e página de tocar na 0.1.14). Plugin VCV 2.1.0 publicado
