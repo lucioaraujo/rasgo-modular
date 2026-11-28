@@ -234,6 +234,7 @@ export class Rack {
     const ponteiros = new Path2D(), escuros = new Path2D(), ligados = new Path2D(), desligados = new Path2D();
     const bordas = new Path2D(), brilhos = new Path2D(), pegas = [];
     const cheios = new Map();   // cor da família → retângulos dos sliders
+    const arcos = new Map();    // cor da família → arcos dos atenuverters
     for (const m of this.vistos) {
       if (m.by + m.bh < topo || m.by > topo + vh) continue;
       if (!m.cromo) m.cromo = this.cromo(m);
@@ -249,6 +250,15 @@ export class Rack {
           const pp = w.pr ? escuros : ponteiros;   // no principal (claro), ponteiro escuro
           pp.moveTo(cx, cy);
           pp.lineTo(cx + Math.sin(a) * r * 0.8, cy - Math.cos(a) * r * 0.8);
+          if (w.bi) {   // o arco do zero até o ponteiro, na cor da família
+            const ra = r + this.mmpx(0.35), a0 = -Math.PI / 2, a1 = a - Math.PI / 2;
+            if (Math.abs(a1 - a0) > 0.02) {
+              if (!arcos.has(m.familia)) arcos.set(m.familia, new Path2D());
+              const pa = arcos.get(m.familia);
+              pa.moveTo(cx + Math.cos(a0) * ra, cy + Math.sin(a0) * ra);
+              pa.arc(cx, cy, ra, a0, a1, a1 < a0);
+            }
+          }
         } else if (w.k === K.Slider) {
           const bw = this.mmpx(6), bh = this.mmpx(30), fundo = wy + bh;
           const fill = Math.round(bh * this.norma(m, w));
@@ -276,6 +286,8 @@ export class Rack {
     g.strokeStyle = 'rgba(216, 221, 230, 0.56)'; g.stroke(brilhos);
     g.strokeStyle = T.prata; g.lineWidth = 2; g.lineCap = 'butt'; g.stroke(ponteiros);
     g.strokeStyle = T.bg; g.stroke(escuros);
+    g.lineWidth = Math.max(1.3, this.mmpx(0.45));
+    for (const [fam, p] of arcos) { g.strokeStyle = corFamilia(fam); g.stroke(p); }
     this.visiveis(topo, vh);
     const agora = performance.now();
     for (const m of this.vistos) {
@@ -825,6 +837,20 @@ export class Rack {
           g.fillStyle = T.textSecondary;
           this.rotulo(g, m, w.l, wx - this.mmpx(2), wy - this.mmpx(4.6), 2 * r + this.mmpx(4), this.mmpx(3.5));
           break;
+        }
+        if (w.bi) {
+          // o atenuverter (`ui/Attenuverter.hpp`): "−" / "+" nas pontas do
+          // curso, por fora do knob (o zero é onde o arco começa, às 12 h;
+          // uma marca ali riscava o nome do knob)
+          g.strokeStyle = T.textSecondary; g.lineWidth = 1;
+          g.beginPath();
+          const sz = this.mmpx(0.9), rs = r + this.mmpx(1.6);
+          for (const [ang, mais] of [[-135, false], [135, true]]) {
+            const a = ang * Math.PI / 180, sx = cx + Math.sin(a) * rs, sy = cy - Math.cos(a) * rs;
+            g.moveTo(sx - sz, sy); g.lineTo(sx + sz, sy);
+            if (mais) { g.moveTo(sx, sy - sz); g.lineTo(sx, sy + sz); }
+          }
+          g.stroke();
         }
         const gr = g.createLinearGradient(0, wy, 0, wy + 2 * r);
         gr.addColorStop(0, '#2c303a');   // recessed.brighter(0.35)

@@ -66,6 +66,7 @@
 #include "ui/OutputLights.hpp"
 #include "ui/PanelGeometry.hpp"
 #include "ui/PrimaryControl.hpp"
+#include "ui/Attenuverter.hpp"
 #include "ui/ScopeTrace.hpp"
 
 #include <cmath>
@@ -294,6 +295,11 @@ void descrever() {
             o += ",\"h\":"; numero(o, w.height);
             if (w.kind == Kind::Display && rasgo::ui::roundDisplay(n.type())) o += ",\"rd\":1";
             if (w.kind == Kind::Knob && rasgo::ui::isPrimaryControl(n.type(), w.bind)) o += ",\"pr\":1";
+            // o atenuverter (`ui/Attenuverter.hpp`): faixa simétrica em torno de zero
+            if (w.kind == Kind::Knob && !rasgo::ui::isPrimaryControl(n.type(), w.bind))
+                for (const auto& par : n.parameters())
+                    if (par.descriptor.id == w.bind && rasgo::ui::isBipolar(par.descriptor.minimum, par.descriptor.maximum))
+                        o += ",\"bi\":1";
             if ((w.kind == Kind::Knob || w.kind == Kind::Slider || w.kind == Kind::Toggle)
                 && !w.bind.empty()) {
                 for (const auto& par : n.parameters())

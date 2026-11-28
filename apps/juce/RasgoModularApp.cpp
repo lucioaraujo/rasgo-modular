@@ -53,6 +53,7 @@
 #include "ui/OutputLights.hpp"
 #include "ui/PanelGeometry.hpp"
 #include "ui/PrimaryControl.hpp"
+#include "ui/Attenuverter.hpp"
 #include "ui/ScopeTrace.hpp"
 #include "ui/Shortcuts.hpp"        // tabela ÚNICA de atalhos (testada)
 
@@ -3970,6 +3971,24 @@ private:
             const int r = mmpx(ui::knobDiameterMM(w) * 0.5f);
             const juce::Rectangle<int> box(wx, wy, 2 * r, 2 * r);
             const bool principal = ui::isPrimaryControl(node.type(), w.bind);
+            // o atenuverter (`ui/Attenuverter.hpp`): faixa simétrica em torno de zero
+            const bool bipolar = [&] {
+                if (principal || w.bind.empty()) return false;
+                const ParameterDescriptor* dd = paramDesc(node, w.bind);
+                return dd && ui::isBipolar(dd->minimum, dd->maximum);
+            }();
+            if (st && bipolar) {   // "−" e "+" nas pontas do curso, por fora do knob
+                const auto c = box.getCentre().toFloat();
+                const float sz = static_cast<float>(mmpx(ui::kSignSize));
+                const float rs = static_cast<float>(r + mmpx(1.6f));
+                g.setColour(T.textSecondary);
+                for (const float deg : {-135.0f, 135.0f}) {
+                    const float a = juce::degreesToRadians(deg);
+                    const float sx = c.x + std::sin(a) * rs, sy = c.y - std::cos(a) * rs;
+                    g.drawLine(sx - sz, sy, sx + sz, sy, 1.0f);
+                    if (deg > 0.0f) g.drawLine(sx, sy - sz, sx, sy + sz, 1.0f);
+                }
+            }
             if (st && principal) {   // o controle principal: escala e corpo invertido
                 const auto c = box.getCentre().toFloat();
                 g.setColour(T.textSecondary);
@@ -4019,6 +4038,13 @@ private:
                                   : juce::Colour(0xffd8dde6));   // ponteiro prata (autor, 24/11/2026)
             g.drawLine(c.x, c.y, c.x + std::sin(a) * static_cast<float>(r) * 0.8f,
                        c.y - std::cos(a) * static_cast<float>(r) * 0.8f, 2.0f);
+            if (bipolar && std::fabs(a) > 0.02f) {   // o arco do zero ao ponteiro, na cor da família
+                const float ra = static_cast<float>(r) + static_cast<float>(mmpx(ui::kArcGap));
+                juce::Path arco;
+                arco.addCentredArc(c.x, c.y, ra, ra, 0.0f, 0.0f, a, true);
+                g.setColour(familyColour(familyOfType(node.type())));
+                g.strokePath(arco, juce::PathStrokeType(std::max(1.3f, static_cast<float>(mmpx(ui::kArcWidth)))));
+            }
             break;
         }
         case Widget::Kind::Slider: {
