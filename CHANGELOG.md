@@ -7,7 +7,21 @@ pronto.
 
 ---
 
-## Não publicado (desde a v0.1.13)
+## v0.1.14 — 2026-11-28
+
+> **English summary.** The panels were reviewed one by one: each module now
+> has a form tied to its concept (a pair of large knobs, a larger central
+> knob or vertical sliders), outputs sit on a lighter plate with a
+> green/red light beside each one, the main control has a light body, and
+> several displays draw the signal in a new way (phosphor, circle, spectral
+> relief, phase portrait, needle meter). The orange accent is now silver.
+> VCA4 gets CHAIN and MXCV inputs. In the browser, recording no longer
+> freezes the animations. The website shows technical data for every module.
+
+**Resumo.** Painéis revistos um a um, com forma própria por conceito; placa e
+luz nas saídas; controle principal claro; visores novos; acento prata; VCA4
+com CHAIN e MXCV; dados técnicos no site. Detalhe abaixo.
+
 
 - **Frente de acabamento ("human polish"), 26/11** — tudo de regras únicas em
   `src/ui/`, no app (e plugin de DAW) e na página; o plugin VCV recebe na

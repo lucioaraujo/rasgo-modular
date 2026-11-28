@@ -1,5 +1,18 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.14 — preparação (28 nov. 2026)
+
+Pedido do autor (28/11): "atualize tudo isso" (imagens do site, v0.1.14,
+plugin VCV, cabeçalho). Feito: versão 0.1.14 no CMake, CHANGELOG fechado,
+README nas quatro línguas; imagens dos 105 painéis e do rack refeitas;
+dados técnicos de cada módulo no site. O estado do site (`estado.py`,
+`seo.py` VERSAO) **fica em 0.1.13** até os anexos existirem. A escuta do
+autor não foi feita neste ciclo: a mudança de DSP é pequena (VCA4 com CHAIN
+e MXCV); o resto é visual. Portão: tag `v0.1.14` → matriz da CI; depois
+`estado.py --depois 0.1.14`, `seo.py`, `verificar.py`, envio do `main`.
+O plugin VCV 2.1.0 está preparado no repositório próprio, com a tag à
+espera de o autor abri-lo no Rack.
+
 ## Release v0.1.13 — 24 nov. 2026 (publicada)
 
 Autor: "ok" (enviar as tags). Execução `45488627408` sobre a tag `v0.1.13`:
