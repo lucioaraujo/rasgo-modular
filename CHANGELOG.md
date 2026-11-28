@@ -32,7 +32,7 @@ pronto.
     MASTER; os moduladores guardam ~4 s de histórico para o desenho;
   - **pares de 12 mm** ligados ao conceito: CRUSH (RATE+BITS), TAPE
     (SPEED+WEAR), DYNAMICS (THRES+RATIO), SHAPE (FOLD+WRAP);
-  - herói em CLOCK, SHIFTER, ARP, CELL, BUDGET e FORM; par em SPACE,
+  - herói em FILTER (CUT), CLOCK, SHIFTER, ARP, CELL, BUDGET e FORM; par em SPACE,
     TEMPO, VOLTA, HARMONY e ACCENT (82 de 105 com forma própria);
   - **personalização completa**: os 16 módulos que faltavam ganharam
     forma própria (herói em BOUNCE, SWIRL, PRISM, TURNTABLE, FORMANT; par

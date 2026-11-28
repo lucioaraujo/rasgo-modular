@@ -228,7 +228,7 @@ também"): herói em CLOCK (BPM), SHIFTER, ARP (CHORD), CELL (RULE), BUDGET
 (TETO) e FORM (GRAM); par em SPACE (TIME+FBK), TEMPO (ACCEL+RIT), VOLTA
 (MUT+ERODE), HARMONY (MOVE+RATE) e ACCENT (METR+PROF). São 82 de 105 com
 forma própria; os 23 restantes são o grupo utilitário, simples de
-propósito. O herói do FILTER segue sem escolha do autor.
+propósito. O FILTER ganhou o herói CUT em 28/11 (83 de 105).
 
 ## 8. A tabela dos 105 (do pior para o melhor)
 

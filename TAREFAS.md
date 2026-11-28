@@ -138,8 +138,8 @@ pelo `git log` e pela conversa.
   teste corrigidas (lista vazia) e os 16 restantes personalizados — ver
   `dossies/AUDITORIA_diagramacao_paineis.md` §7.2. Página de tocar
   republicada e push feitos a pedido do autor. Depois: os 10 sugeridos e o
-  SHIFTER (82 de 105 com forma própria). Pendente: herói do FILTER (sem
-  escolha do autor); cabeçalho da página de tocar quebra
+  SHIFTER (82 de 105 com forma própria). FILTER com herói CUT
+  (28/11, "ok para sua sugestão no filter"): 83 de 105. Pendente: cabeçalho da página de tocar quebra
   em duas linhas a 1600 px; o plugin VCV recebe tudo na próxima regeração;
   resto da lista de inovações (atenuverters, grafismo de painel,
   tipografia, comportamento, manual por módulo, dados técnicos no site).
