@@ -284,6 +284,11 @@ if(BUILD_TESTING)
     target_compile_options(rasgo_modular_wasp_tests PRIVATE ${rasgo_modular_warnings})
     add_test(NAME rasgo_modular_wasp_tests COMMAND rasgo_modular_wasp_tests)
 
+    add_executable(rasgo_modular_value_tip_tests tests/test_value_tip.cpp)
+    target_link_libraries(rasgo_modular_value_tip_tests PRIVATE rasgo_modular_core)
+    target_compile_options(rasgo_modular_value_tip_tests PRIVATE ${rasgo_modular_warnings})
+    add_test(NAME rasgo_modular_value_tip_tests COMMAND rasgo_modular_value_tip_tests)
+
     add_executable(rasgo_modular_panel_layout_tests tests/test_panel_layout.cpp)
     target_link_libraries(rasgo_modular_panel_layout_tests PRIVATE rasgo_modular_core)
     target_include_directories(rasgo_modular_panel_layout_tests PRIVATE apps)   # o catálogo inteiro

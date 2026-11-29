@@ -18,6 +18,10 @@ pronto.
   aprovado). App e página; o VCV já fazia. Texto no tutorial, nas quatro
   línguas. Teste na página: `apps/web/testes/teste_gestos.mjs`. No app, o
   duplo clique foi testado e aprovado pelo autor (29/11).
+- **Caixa do valor** (29/11, pedido do autor): enquanto se gira um knob ou
+  slider, uma caixa embaixo dele mostra o valor com a unidade. App e página,
+  com o mesmo texto (`ui/ValueTip.hpp`); no VCV é a dica do Rack.
+- O visor do MASTER, no app, mostra os dB inteiros.
 - VIA e SUPPLY mais espaçados (para o VCV). Cabeçalho da página numa linha.
 
 ## v0.1.14 — 2026-11-28

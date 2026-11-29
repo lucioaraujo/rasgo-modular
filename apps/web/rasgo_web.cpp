@@ -68,6 +68,7 @@
 #include "ui/PrimaryControl.hpp"
 #include "ui/Attenuverter.hpp"
 #include "ui/ScopeTrace.hpp"
+#include "ui/ValueTip.hpp"
 
 #include <cmath>
 #include <cstdio>
@@ -1148,6 +1149,15 @@ const char* rw_textos(int l) {
 int g_lingua = 1;
 __attribute__((used, visibility("default")))
 void rw_lingua(int l) { g_lingua = std::clamp(l, 0, 3); }
+
+// a caixa do valor (`ui/ValueTip.hpp`): a unidade vem por rw_entrada(tamanho)
+__attribute__((used, visibility("default")))
+const char* rw_valor_texto(float v, float mn, float mx, int tamanho, int l) {
+    static std::string t;
+    const std::string u(g_entrada.data(), std::min(static_cast<std::size_t>(std::max(0, tamanho)), g_entrada.size()));
+    t = rasgo::ui::valueTip(v, mn, mx, u, l != 0);
+    return t.c_str();
+}
 
 // a versão do motor (o `git describe` do build, como no SOBRE do app)
 #ifndef RASGO_MODULAR_BUILD

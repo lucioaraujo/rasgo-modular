@@ -373,6 +373,7 @@ export class Rack {
     }
     this.desenharDestaques(g, topo, vh);
     if (this.gesto?.tipo === 'cabo') this.desenharPuxada(g);
+    if (this.gesto?.tipo === 'controle') this.desenharValor(g, topo, vw, vh);
     if (this.fantasma) {   // o módulo vindo da paleta
       g.fillStyle = T.accent; g.font = fonte(11); g.textAlign = 'left'; g.textBaseline = 'middle';
       g.fillText('+ ' + this.fantasma.tipo, this.fantasma.x + 8, this.fantasma.y);
@@ -1257,6 +1258,25 @@ export class Rack {
     else if (this.gesto) this.enviar({ tipo: 'mao', ativa: false });
     this.gesto = null;
     this.redesenhar();
+  }
+
+  // a caixa do valor, embaixo do controle que o músico está girando
+  // (`paintValueTip` do app); por cima se não couber embaixo
+  desenharValor(g, topo, vw, vh) {
+    const gs = this.gesto, w = gs.w, m = this.mods.find((x) => x.id === gs.no);
+    if (!m || this.valorMao == null) return;
+    const t = this.textoValor?.(w, this.valorMao);
+    if (!t) return;
+    g.font = fonte(11); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const lw = Math.ceil(g.measureText(t).width) + 12, lh = 17;
+    const x0 = m.bx + this.mmpx(w.x), y0 = m.by + this.mmpx(w.y);
+    const diam = this.mmpx(w.k === K.Knob ? diamKnob(w) : 6), alto = w.k === K.Knob ? diam : this.mmpx(33.5);
+    const x = clamp(x0 + diam / 2 - lw / 2, 2, vw - lw - 2);
+    let y = y0 + alto + 4;
+    if (y + lh > topo + vh - 2) y = y0 - 4 - lh;
+    g.fillStyle = T.recessed; g.fillRect(x, y, lw, lh);
+    g.strokeStyle = corFamilia(m.familia); g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, lw - 1, lh - 1);
+    g.fillStyle = T.textPrimary; g.fillText(t, x + lw / 2, y + lh / 2 + 0.5);
   }
 
   // duplo clique num knob/slider: o valor padrão (`mouseDoubleClick` do app);

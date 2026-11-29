@@ -272,6 +272,13 @@ const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
+// o texto da caixa do valor, do motor da página (a mesma regra do app)
+rack.textoValor = (w, v) => {
+  if (!local) return '';
+  const u = new TextEncoder().encode(w.u || ''), p = local.rw_entrada(u.length);
+  new Uint8Array(local.memory.buffer, p, u.length).set(u);
+  return cTexto(local, local.rw_valor_texto(v, w.min, w.max, u.length, L));
+};
 // na prévia (`?previa`), o rack fica à vista das ferramentas de captura do
 // site (website/: imagens dos painéis, 28/11/2026); a página normal não expõe nada
 if (new URLSearchParams(location.search).has('previa')) window.__rack = rack;
@@ -435,6 +442,7 @@ async function ligar() {
         if (m.entrada !== est.entrada) { est.entrada = m.entrada; entradas(m.entrada); }
         if ((m.rec >= 0) !== (est.rec >= 0) || Math.floor(m.rec) !== Math.floor(est.rec)) { est.rec = m.rec; relogioRec(); }
         if (m.learnValor !== learn.valor) { learn.valor = m.learnValor; if (learn.mostrado?.param) mostrarLearn(); }
+        rack.valorMao = m.mao;
         rack.quadro(m.valores, m.cabos, m.ids, m.visores, m.escalas, m.luzes);
         est.cabos = m.cabos.length / 14;
         // o VU do cabeçalho (`setReadout`): pico contra −1 dBFS

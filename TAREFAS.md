@@ -136,7 +136,9 @@ pelo `git log` e pela conversa.
   "toque no navegador ou baixe" (`estado.py`).
   **29/11:** grafismo de painel (linha entre controles e jacks) provado e
   **recusado** ("sem linha fina"). Caixa de valor ao girar provada (embaixo do
-  knob e no vazio) e **recusada**: "vamos deixar sem essas caixas".
+  knob e no vazio) ; recusada, e depois
+  **aprovada** pelo autor ("faça a caixa, mudei de ideia, próxima do botão"):
+  feita embaixo do botão, no app e na página.
   Duplo clique e Shift fino aprovados e feitos (`8e9199d`; duplo clique testado e
   aprovado pelo autor no app em 29/11). Tipografia (três níveis) provada e **recusada**: "não
   precisa mexer nas fontes". Atenuverters aprovados e no app, na

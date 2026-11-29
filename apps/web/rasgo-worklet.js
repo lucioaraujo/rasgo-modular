@@ -315,7 +315,7 @@ class RasgoProcessor extends AudioWorkletProcessor {
         let f = p; while (u[f]) f++;
         learnValor = deUtf8(u.slice(p, f));
       }
-      this.port.postMessage({ tipo: 'quadro', valores: v, cabos: c, ids, visores: vis, escalas, vu: this.e.rw_vu(), learnValor, entrada: this.e.rw_entrada_necessaria(), rec: this.gravando ? this.recQuadros / sampleRate : -1,
+      this.port.postMessage({ tipo: 'quadro', valores: v, cabos: c, ids, visores: vis, escalas, vu: this.e.rw_vu(), learnValor, mao: this.arrasto ? this.e.rw_param_usuario(this.arrasto.i) : null, entrada: this.e.rw_entrada_necessaria(), rec: this.gravando ? this.recQuadros / sampleRate : -1,
                               lufs: Array.from(new Float32Array(this.mem.buffer, this.e.rw_lufs(), 4)), luzes },
                             [v.buffer, c.buffer, vis.buffer, luzes.buffer]);
     }

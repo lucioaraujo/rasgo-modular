@@ -54,6 +54,7 @@
 #include "ui/PanelGeometry.hpp"
 #include "ui/PrimaryControl.hpp"
 #include "ui/Attenuverter.hpp"
+#include "ui/ValueTip.hpp"
 #include "ui/ScopeTrace.hpp"
 #include "ui/Shortcuts.hpp"        // tabela ÚNICA de atalhos (testada)
 
@@ -1993,6 +1994,7 @@ public:
             if (m.bounds.intersects(vis)) paintModule(g, m);
         paintCables(g);
         paintInspector(g);
+        paintValueTip(g);
 
         // Vista filtrada sem nada pra mostrar: uma dica no lugar do rack
         // vazio. Ficou essencial quando o [n] (descabear) entrou — em
@@ -3220,6 +3222,46 @@ private:
         return best;
     }
 
+    // a caixa do valor, embaixo do controle que o músico está girando
+    // (`ui/ValueTip.hpp`, 29/11/2026); por cima se não couber embaixo
+    void paintValueTip(juce::Graphics& g) {
+        if (!drag_.active) return;
+        for (const auto& m : mods_) {
+            if (m.id != drag_.node) continue;
+            for (const auto& w : m.panel.widgets) {
+                if (w.bind != drag_.bind
+                    || (w.kind != Widget::Kind::Knob && w.kind != Widget::Kind::Slider)) continue;
+                const ParameterDescriptor* d = paramDesc(rack_.graph.node(m.id), w.bind);
+                if (!d) return;
+                const juce::String t = u8(ui::valueTip(rack_.graph.parameterUserValue(m.id, w.bind),
+                                                       d->minimum, d->maximum, d->unit,
+                                                       lang_ != rasgo::panel::Lang::en));
+                const juce::Font f(juce::FontOptions(11.0f));
+                const int lw = static_cast<int>(std::ceil(juce::GlyphArrangement::getStringWidth(f, t)))
+                             + 2 * ui::kTipPad;
+                const bool knob = w.kind == Widget::Kind::Knob;
+                const int diam = mmpx(knob ? ui::knobDiameterMM(w) : 6.0f);
+                const int alto = knob ? diam : mmpx(33.5f);   // slider: abaixo do nome dele
+                const int x0 = m.bounds.getX() + mmpx(w.x), y0 = m.bounds.getY() + mmpx(w.y);
+                juce::Rectangle<int> vista = getLocalBounds();
+                if (auto* vp = findParentComponentOfClass<juce::Viewport>()) vista = vp->getViewArea();
+                const int x = juce::jlimit(vista.getX() + 2, std::max(vista.getX() + 2, vista.getRight() - lw - 2),
+                                           x0 + diam / 2 - lw / 2);
+                int y = y0 + alto + ui::kTipGap;
+                if (y + ui::kTipHeight > vista.getBottom() - 2) y = y0 - ui::kTipGap - ui::kTipHeight;
+                const juce::Rectangle<int> r(x, y, lw, ui::kTipHeight);
+                g.setColour(T.recessed);
+                g.fillRect(r);
+                g.setColour(familyColour(familyOfType(rack_.graph.node(m.id).type())));
+                g.drawRect(r, 1);
+                g.setColour(T.textPrimary);
+                g.setFont(f);
+                g.drawText(t, r, juce::Justification::centred, false);
+                return;
+            }
+        }
+    }
+
     // DUPLO CLIQUE num knob ou slider: o valor padrão do módulo (29/11/2026,
     // aprovado). Entra no DESFAZ, porque apaga um ajuste de uma vez. As
     // chaves ficam de fora: nelas cada clique já liga e desliga.
@@ -3503,6 +3545,19 @@ public:
     }
     int contentHeight() const { return contentH_; }
     void setOutputOnly(bool v) { outputOnly_ = v; layoutFor(viewportW_, viewportH_); }
+
+    // `RASGO_EXPORTAR_VALOR=TIPO.controle`: a exportação da tela mostra a
+    // caixa do valor desse controle, para conferir sem mouse
+    void fingirPega(const juce::String& alvo) {
+        const juce::String tipo = alvo.upToFirstOccurrenceOf(".", false, false);
+        const std::string bind = alvo.fromFirstOccurrenceOf(".", false, false).toStdString();
+        for (const auto& m : mods_)
+            if (u8(rack_.graph.node(m.id).type()) == tipo)
+                if (const auto* d = paramDesc(rack_.graph.node(m.id), bind)) {
+                    drag_ = {true, m.id, bind, 0.0f, d->minimum, d->maximum, 0};
+                    return;
+                }
+    }
 
     // Exporta o painel de cada módulo como PNG (`TIPO.png`), desenhado
     // direto na imagem em `scale`× — sem passar pelo cache de chrome de
@@ -6040,6 +6095,7 @@ public:
                         setSize(tw, th); resized();
                         header_.setReadout(view_->visibleModuleCount(), rack_.shown.size(),
                                            rack_.graph.cableCount(), 0.5f, false, false, 0.0);
+                        if (const char* valor = std::getenv("RASGO_EXPORTAR_VALOR")) view_->fingirPega(u8(valor));
                         const auto img = createComponentSnapshot(getLocalBounds(), true, 1.0f);
                         juce::FileOutputStream os(juce::File(dir).getChildFile("tela.png"));
                         if (os.openedOk()) { os.setPosition(0); os.truncate(); juce::PNGImageFormat().writeImageToStream(img, os); }
