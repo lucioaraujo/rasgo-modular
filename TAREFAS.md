@@ -145,8 +145,9 @@ pelo `git log` e pela conversa.
   precisa mexer nas fontes". Atenuverters aprovados e no app, na
   página e no VCV (commits locais; vistos pelo autor no Rack, "ok").
   **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
-  saídas cobria jacks e nomes; corrigido em `c6ea50d`, falta a v0.1.15. O
-  autor pediu mais inovações antes do push.
+  saídas cobria jacks e nomes; corrigido na **v0.1.15, publicada em 29/11** com o
+  VCV 2.1.1 e a página. Formato do manual aprovado: lotes de 10, o autor
+  escuta cada lote antes do site.
   **Manual por módulo (29/11): prova de 3 páginas** (FILTER, SPRING, TURING)
   em `.local-build/scratch/manual/` (8800), cada uma com patch que toca.
   Erros achados no que está publicado: ficha técnica com "2e+04" (13) e

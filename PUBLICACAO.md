@@ -1,5 +1,13 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.15 — 29 nov. 2026 (publicada)
+
+Execução `46222076350`: Linux, Windows e macOS, e a abertura no Fedora,
+Ubuntu 24.04, Debian 12 e Arch. Nove anexos **baixados e abertos**: o app do
+`.tar.gz` de Linux rodou e a tela foi olhada (saídas com nomes); os outros
+têm a marca do código desta versão. Audio Unit presente no pacote do macOS.
+Windows e macOS não foram abertos por ninguém. VCV 2.1.1 publicado antes.
+
 ## Release v0.1.15 — preparação (29 nov. 2026)
 
 Autor: "ok pode fazer o push e lançar". Motivo principal: na v0.1.14 a placa
