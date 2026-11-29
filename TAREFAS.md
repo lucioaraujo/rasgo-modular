@@ -138,7 +138,8 @@ pelo `git log` e pela conversa.
   **recusado** ("sem linha fina"). Caixa de valor ao girar provada (embaixo do
   knob e no vazio) ; recusada, e depois
   **aprovada** pelo autor ("faça a caixa, mudei de ideia, próxima do botão"):
-  feita embaixo do botão, no app e na página.
+  feita embaixo do botão, no app e na página; testada por ele no app
+  ("funciona as caixas e os dois cliques").
   Duplo clique e Shift fino aprovados e feitos (`8e9199d`; duplo clique testado e
   aprovado pelo autor no app em 29/11). Tipografia (três níveis) provada e **recusada**: "não
   precisa mexer nas fontes". Atenuverters aprovados e no app, na
