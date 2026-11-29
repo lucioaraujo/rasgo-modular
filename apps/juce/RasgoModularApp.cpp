@@ -4491,7 +4491,7 @@ private:
                 const float ang = a0 + (a1 - a0) * f;
                 g.setColour(clip ? T.warning : kPrata);
                 g.drawLine(cx, cy, cx + std::sin(ang) * (R - 1.0f), cy - std::cos(ang) * (R - 1.0f), 1.5f);
-                dlabel = juce::String(db, 0) + "dB";
+                dlabel = juce::String(juce::roundToInt(db)) + "dB";   // String(x, 0) mostra todas as casas
 
             } else if (mtype == "MASTER") {
                 // VU com clip-latch — "o medidor esconde estouros" (achado
