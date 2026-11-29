@@ -135,7 +135,10 @@ pelo `git log` e pela conversa.
   "Tocar no navegador" nas quatro línguas, com a pílula do topo dizendo
   "toque no navegador ou baixe" (`estado.py`).
   **29/11:** grafismo de painel (linha entre controles e jacks) provado e
-  **recusado** ("sem linha fina"). Tipografia (três níveis) provada e **recusada**: "não
+  **recusado** ("sem linha fina"). Caixa de valor ao girar provada (embaixo do
+  knob e no vazio) e **recusada**: "vamos deixar sem essas caixas".
+  Duplo clique e Shift fino aprovados e feitos (`8e9199d`; no app falta o
+  teste do autor). Tipografia (três níveis) provada e **recusada**: "não
   precisa mexer nas fontes". Atenuverters aprovados e no app, na
   página e no VCV (commits locais; o VCV ainda sem conferência de imagem).
   **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
