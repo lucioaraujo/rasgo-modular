@@ -153,9 +153,9 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>FM</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>PWM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>PWM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>SYNC</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SUBD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SUBD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -178,7 +178,7 @@
         <tr><td><b>UNI</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>SUBD</b></td><td>2 to 16</td><td>2</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-WAVETABLE">
@@ -212,7 +212,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>POS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>POS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FM</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>CAP</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>GRAB</b></td><td>trigger</td><td>0–10 V</td></tr>
@@ -232,7 +232,7 @@
         <tr><td><b>DEF</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>MODO</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ADDITIVE">
@@ -268,17 +268,17 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>TILT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>STRCH</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TILT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>STRCH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FM</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>TENS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TENS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>RSG</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>INT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>INT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -292,7 +292,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>TENS</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-OPERATOR">
@@ -326,7 +326,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>IDX</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IDX</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -344,7 +344,7 @@
         <tr><td><b>FBK</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PULSAR">
@@ -379,7 +379,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PIT</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>FQM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>FQM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -397,7 +397,7 @@
         <tr><td><b>SPRD</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LEVEL</b></td><td>0 to 100 %</td><td>70 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SPECTRA">
@@ -451,7 +451,7 @@
         <tr><td><b>FRZ</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PLL">
@@ -494,10 +494,10 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>RING</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>LOCK</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LOCK</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>ENC</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>SEP</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>BAT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>BAT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -511,7 +511,7 @@
         <tr><td><b>FTYP</b></td><td>0 to 5</td><td>0</td></tr>
         <tr><td><b>PERTO</b></td><td>0.1 to 10 Hz</td><td>1 Hz</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CHORD">
@@ -546,7 +546,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PITCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>CHRD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CHRD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FM</b></td><td>audio</td><td>±5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -564,7 +564,7 @@
         <tr><td><b>WAVE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-NOISE">
@@ -615,7 +615,7 @@
         <tr><td><b>SPRD</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>POIS</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MATTER">
@@ -651,7 +651,7 @@
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>HIT</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>STR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>STR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -667,7 +667,7 @@
         <tr><td><b>EXCIT</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-STRING">
@@ -703,7 +703,7 @@
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>PLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>DMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>DMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -719,7 +719,7 @@
         <tr><td><b>DRIVE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-DRUM">
@@ -754,7 +754,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GATE</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>ACC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ACC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>PIT</b></td><td>pitch</td><td>1 V/oct</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -772,7 +772,7 @@
         <tr><td><b>ROLL</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SIGNAL-IN">
@@ -807,8 +807,8 @@
         <tr><td><b>R</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>GATE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>VEL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>CC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>VEL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>CC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CLK</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>RUN</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
@@ -821,7 +821,7 @@
         <tr><td><b>ON</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>DIV</b></td><td>0 to 3</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-GENDYN">
@@ -856,7 +856,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>FRZ</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>AMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>AMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -872,7 +872,7 @@
         <tr><td><b>DIST</b></td><td>0 to 3</td><td>2</td></tr>
         <tr><td><b>LEVEL</b></td><td>0 to 100 %</td><td>50 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-RUNGLER">
@@ -906,14 +906,14 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTA</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>PTB</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>LOOP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LOOP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>TRIA</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>TRIB</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>PWM</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>RUNG</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RUNG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -924,7 +924,7 @@
         <tr><td><b>LOOP</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LEVEL</b></td><td>0 to 100 %</td><td>50 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-POLY-IN">
@@ -955,16 +955,16 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>P1</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>G1</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>V1</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>V1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>P2</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>G2</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>V2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>V2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>P3</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>G3</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>V3</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>V3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>P4</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>G4</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>V4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>V4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -973,7 +973,7 @@
         <tr><td><b>BEND</b></td><td>0 to 24 st</td><td>2 st</td></tr>
         <tr><td><b>ON</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -1009,8 +1009,8 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>FC</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>Q</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SPR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>Q</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SPR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1021,12 +1021,12 @@
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
-        <tr><td><b>CUT</b></td><td>20 to 2e+04 Hz</td><td>800 Hz</td></tr>
+        <tr><td><b>CUT</b></td><td>20 to 20000 Hz</td><td>800 Hz</td></tr>
         <tr><td><b>RESO</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>SPRD</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIVE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LADDER">
@@ -1059,7 +1059,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>FC</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>Q</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>Q</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1068,13 +1068,13 @@
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
-        <tr><td><b>CUT</b></td><td>20 to 2e+04 Hz</td><td>400 Hz</td></tr>
+        <tr><td><b>CUT</b></td><td>20 to 20000 Hz</td><td>400 Hz</td></tr>
         <tr><td><b>RESO</b></td><td>0 to 100 %</td><td>30 %</td></tr>
         <tr><td><b>DRIVE</b></td><td>0 to 100 %</td><td>20 %</td></tr>
         <tr><td><b>COMP</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>DIODO</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-FORMANT">
@@ -1107,8 +1107,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>VOW</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SHF</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>VOW</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SHF</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>MOD</b></td><td>audio</td><td>±5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -1124,7 +1124,7 @@
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VOCODER">
@@ -1175,7 +1175,7 @@
         <tr><td><b>FRZ</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-RESONATOR">
@@ -1230,7 +1230,7 @@
         <tr><td><b>POS</b></td><td>0 to 100 %</td><td>30 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-WASP">
@@ -1265,7 +1265,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>FC</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>Q</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>Q</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1273,7 +1273,7 @@
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
-        <tr><td><b>CUT</b></td><td>20 to 2.4e+04 Hz</td><td>700 Hz</td></tr>
+        <tr><td><b>CUT</b></td><td>20 to 24000 Hz</td><td>700 Hz</td></tr>
         <tr><td><b>RESO</b></td><td>0 to 100 %</td><td>35 %</td></tr>
         <tr><td><b>MODE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIVE</b></td><td>0.1 to 8</td><td>1</td></tr>
@@ -1281,7 +1281,7 @@
         <tr><td><b>BIAS</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LPG">
@@ -1315,7 +1315,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>STRK</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>CV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1330,7 +1330,7 @@
         <tr><td><b>BNCE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VCA">
@@ -1362,9 +1362,9 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN1</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>CV1</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CV1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>IN2</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>CV2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CV2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1383,7 +1383,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>SAT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VCA4">
@@ -1414,15 +1414,15 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN1</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>C1</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>C1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>IN2</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>C2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>C2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>IN3</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>C3</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>C3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>IN4</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>C4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>C4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CHAIN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>MXCV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MXCV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1447,7 +1447,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>SAT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SHAPE">
@@ -1483,7 +1483,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>MOD</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>FCV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>FCV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1500,7 +1500,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>TEAR</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SHIFTER">
@@ -1532,7 +1532,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>SFT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SFT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1547,7 +1547,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CRUSH">
@@ -1582,8 +1582,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>RTM</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>MXM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RTM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>MXM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1591,7 +1591,7 @@
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
-        <tr><td><b>RATE</b></td><td>100 to 2.4e+04 Hz</td><td>6000 Hz</td></tr>
+        <tr><td><b>RATE</b></td><td>100 to 24000 Hz</td><td>6000 Hz</td></tr>
         <tr><td><b>BITS</b></td><td>1 to 16</td><td>12</td></tr>
         <tr><td><b>DRIVE</b></td><td>0 to 4</td><td>1</td></tr>
         <tr><td><b>WRAP</b></td><td>0 to 100 %</td><td>0 %</td></tr>
@@ -1600,7 +1600,7 @@
         <tr><td><b>TONE</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PARAMETRIC">
@@ -1636,7 +1636,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>SWP</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>AMT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>AMT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1645,22 +1645,22 @@
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
         <tr><td><b>1</b></td><td>0 to 5</td><td>1</td></tr>
-        <tr><td><b>FREQ</b></td><td>20 to 2e+04 Hz</td><td>80 Hz</td></tr>
+        <tr><td><b>FREQ</b></td><td>20 to 20000 Hz</td><td>80 Hz</td></tr>
         <tr><td><b>GAIN</b></td><td>−24 to 24 dB</td><td>0 dB</td></tr>
         <tr><td><b>Q</b></td><td>0.1 to 10</td><td>0.7</td></tr>
         <tr><td><b>SLP</b></td><td>1 to 3</td><td>1</td></tr>
         <tr><td><b>2</b></td><td>0 to 5</td><td>3</td></tr>
-        <tr><td><b>FREQ</b></td><td>20 to 2e+04 Hz</td><td>300 Hz</td></tr>
+        <tr><td><b>FREQ</b></td><td>20 to 20000 Hz</td><td>300 Hz</td></tr>
         <tr><td><b>GAIN</b></td><td>−24 to 24 dB</td><td>0 dB</td></tr>
         <tr><td><b>Q</b></td><td>0.1 to 10</td><td>1</td></tr>
         <tr><td><b>SLP</b></td><td>1 to 3</td><td>1</td></tr>
         <tr><td><b>3</b></td><td>0 to 5</td><td>3</td></tr>
-        <tr><td><b>FREQ</b></td><td>20 to 2e+04 Hz</td><td>1500 Hz</td></tr>
+        <tr><td><b>FREQ</b></td><td>20 to 20000 Hz</td><td>1500 Hz</td></tr>
         <tr><td><b>GAIN</b></td><td>−24 to 24 dB</td><td>0 dB</td></tr>
         <tr><td><b>Q</b></td><td>0.1 to 10</td><td>1</td></tr>
         <tr><td><b>SLP</b></td><td>1 to 3</td><td>1</td></tr>
         <tr><td><b>4</b></td><td>0 to 5</td><td>4</td></tr>
-        <tr><td><b>FREQ</b></td><td>20 to 2e+04 Hz</td><td>6000 Hz</td></tr>
+        <tr><td><b>FREQ</b></td><td>20 to 20000 Hz</td><td>6000 Hz</td></tr>
         <tr><td><b>GAIN</b></td><td>−24 to 24 dB</td><td>0 dB</td></tr>
         <tr><td><b>Q</b></td><td>0.1 to 10</td><td>0.7</td></tr>
         <tr><td><b>SLP</b></td><td>1 to 3</td><td>1</td></tr>
@@ -1668,7 +1668,7 @@
         <tr><td><b>DRIVE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-GLIDE">
@@ -1715,7 +1715,7 @@
         <tr><td><b>CURVE</b></td><td>0 to 100 %</td><td>30 %</td></tr>
         <tr><td><b>MODE</b></td><td>0 to 2</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CONTROL">
@@ -1772,7 +1772,7 @@
         <tr><td><b>SUM</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-DYNAMICS">
@@ -1810,13 +1810,13 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>SIDE</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>THR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>THR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>ENV</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>GR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>GR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -1832,7 +1832,7 @@
         <tr><td><b>BRTH</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ELASTIC">
@@ -1882,7 +1882,7 @@
         <tr><td><b>PICK</b></td><td>0 to 100 %</td><td>30 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>80 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TAPE">
@@ -1915,8 +1915,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>WEAR</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>DRV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>WEAR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>DRV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -1932,7 +1932,7 @@
         <tr><td><b>HISS</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>WEAR</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -1977,7 +1977,7 @@
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>ENV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>EOC</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -1992,7 +1992,7 @@
         <tr><td><b>LVL</b></td><td>0 to 100 %</td><td>100 %</td></tr>
         <tr><td><b>LOOP</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-FUNCTION">
@@ -2023,7 +2023,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>RATE</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>SLOPE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SLOPE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>SYNC</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -2033,12 +2033,12 @@
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
-        <tr><td><b>RATE</b></td><td>0.01 to 1.2e+04 Hz</td><td>2 Hz</td></tr>
+        <tr><td><b>RATE</b></td><td>0.01 to 12000 Hz</td><td>2 Hz</td></tr>
         <tr><td><b>SLOPE</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>SYNC</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-STAGES">
@@ -2074,11 +2074,11 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GATE</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>RTM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RTM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>OUT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>OUT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>EOC</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>STEP</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -2093,7 +2093,7 @@
         <tr><td><b>JITR</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LOOP</b></td><td>on / off</td><td>on</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-DRIFT">
@@ -2128,17 +2128,17 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>ADV</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>RATE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RATE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CAPT</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>A</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>B</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>C</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>D</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FLD</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>EVT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>A</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>B</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>C</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>D</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FLD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>EVT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2151,7 +2151,7 @@
         <tr><td><b>RESID</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>ELAST</b></td><td>0 to 2</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CHAOS">
@@ -2183,7 +2183,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>RSD</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>RTM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RTM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -2199,7 +2199,7 @@
         <tr><td><b>FRZ</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>MODO</b></td><td>0 to 2</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SH">
@@ -2231,15 +2231,15 @@
       <p>Panel width: 12 HP (61 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>IN1</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IN1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>T1</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>IN2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IN2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>T2</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>O1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>O2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>O1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>O2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2252,7 +2252,7 @@
         <tr><td><b>SPRD</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>CORR</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-BOUNCE">
@@ -2285,15 +2285,15 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>DROP</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>GRAV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>GRAV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>ACC</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>H1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>H2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>H3</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ACC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>H1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>H2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>H3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2304,7 +2304,7 @@
         <tr><td><b>WIND</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>AUTO</b></td><td>on / off</td><td>on</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MOUSSE">
@@ -2338,12 +2338,12 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>HIT</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>PRESS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>PRESS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>DEPTH</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SPEED</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>DEPTH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SPEED</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>REST</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -2356,7 +2356,7 @@
         <tr><td><b>FATG</b></td><td>0 to 100 %</td><td>20 %</td></tr>
         <tr><td><b>RATE</b></td><td>0.05 to 4 Hz</td><td>0.5 Hz</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PENDULUM">
@@ -2389,14 +2389,14 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>KICK</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SPD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SPD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>X1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>X2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>X1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>X2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CROSS</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>FLIP</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -2409,7 +2409,7 @@
         <tr><td><b>DAMP</b></td><td>0 to 100 %</td><td>10 %</td></tr>
         <tr><td><b>AUTO</b></td><td>on / off</td><td>on</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-EPICYCLE">
@@ -2447,8 +2447,8 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>X</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>Y</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>R</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>ANG</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>R</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>ANG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>GT</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -2459,7 +2459,7 @@
         <tr><td><b>DESV</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>FASE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SUPPLY">
@@ -2490,11 +2490,11 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CARGA</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>ENERG</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENERG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>TRILHO</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TRILHO</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>D1</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>D2</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>D3</b></td><td>pitch</td><td>1 V/oct</td></tr>
@@ -2508,7 +2508,7 @@
         <tr><td><b>TEMPO</b></td><td>0.05 to 5 s</td><td>0.8 s</td></tr>
         <tr><td><b>DERIV</b></td><td>0 to 100 %</td><td>50 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MAGNET">
@@ -2542,15 +2542,15 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>QNCH</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FLD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FLD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>MAG</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>ENER</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FLIP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MAG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>ENER</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FLIP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2561,7 +2561,7 @@
         <tr><td><b>RATE</b></td><td>0.1 to 30 Hz</td><td>6 Hz</td></tr>
         <tr><td><b>GATE</b></td><td>0.05 to 0.95</td><td>0.5</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ORBIT">
@@ -2594,15 +2594,15 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>NUDGE</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SPD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SPD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>X1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>X2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>DIST</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>X1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>X2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>DIST</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CONJ</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>PERI</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -2615,7 +2615,7 @@
         <tr><td><b>SPEED</b></td><td>0.05 to 4</td><td>1</td></tr>
         <tr><td><b>LIGHT</b></td><td>0 to 100 %</td><td>30 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PRESSURE">
@@ -2647,16 +2647,16 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>HEAT</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>VOL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>VOL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>HIT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>PRES</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>X</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>PRES</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>TEMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>X</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2666,7 +2666,7 @@
         <tr><td><b>ATTR</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>GATE</b></td><td>0.002 to 0.2 s</td><td>0.03 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-REFRACT">
@@ -2696,17 +2696,17 @@
       <p>Panel width: 10 HP (50.8 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>ANG</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>IDX</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ANG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>IDX</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>A1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>A2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>A3</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>A4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>A1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>A2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>A3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>A4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>TIR</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>EXIT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>EXIT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2718,7 +2718,7 @@
         <tr><td><b>RANGE</b></td><td>0 to 89 °</td><td>75 °</td></tr>
         <tr><td><b>SHIM</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PREDATOR">
@@ -2750,15 +2750,15 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CTCH</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>RATE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RATE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>PREY</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>PRED</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>PREY</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>PRED</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CTCH</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>FLEE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>CANON</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CANON</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2768,7 +2768,7 @@
         <tr><td><b>WILD</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>DELAY</b></td><td>0.2 to 5 s</td><td>2 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-FORM">
@@ -2808,7 +2808,7 @@
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>NEXT</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>ENV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -2817,9 +2817,9 @@
         <tr><td><b>O3</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>O4</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>MIX</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>TENS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TENS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>SECT</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>ROLE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ROLE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CLMX</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>BRTH</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>END</b></td><td>gate</td><td>0–10 V</td></tr>
@@ -2836,9 +2836,9 @@
         <tr><td><b>SEG4</b></td><td>0 to 100 %</td><td>100 %</td></tr>
         <tr><td><b>MODE</b></td><td>0 to 2</td><td>0</td></tr>
         <tr><td><b>LOOP</b></td><td>on / off</td><td>on</td></tr>
-        <tr><td><b>SEED</b></td><td>1 to 6.554e+04</td><td>1</td></tr>
+        <tr><td><b>SEED</b></td><td>1 to 65535</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -2881,7 +2881,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>EXT</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>BPM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>BPM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>RATE</b></td><td>pitch</td><td>1 V/oct</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -2890,7 +2890,7 @@
         <tr><td><b>EUC</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>ACC</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>FASE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>MET</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MET</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2908,7 +2908,7 @@
         <tr><td><b>FEEL</b></td><td>0 to 6</td><td>0</td></tr>
         <tr><td><b>PHAS</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LOGIC">
@@ -2938,18 +2938,18 @@
       <p>Panel width: 10 HP (50.8 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>CLK</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>A</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>B</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>RST</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CLK</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>A</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>B</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>RST</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>DIV</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>AND</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>OR</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>XOR</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FLIP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>DIV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>AND</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>OR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>XOR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FLIP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -2959,7 +2959,7 @@
         <tr><td><b>GATE</b></td><td>0.02 to 0.98</td><td>0.5</td></tr>
         <tr><td><b>DELAY</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TURING">
@@ -2993,7 +2993,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>LOCK</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LOCK</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3011,7 +3011,7 @@
         <tr><td><b>STEPS</b></td><td>1 to 32</td><td>1</td></tr>
         <tr><td><b>OFST</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SEQUENCE">
@@ -3087,7 +3087,7 @@
         <tr><td><b>P8</b></td><td>−100 to +100 %</td><td>75 %</td></tr>
         <tr><td><b>G8</b></td><td>on / off</td><td>on</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TRIGSEQ">
@@ -3125,7 +3125,7 @@
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>FILL</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>MAP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MAP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3151,7 +3151,7 @@
         <tr><td><b>FILL</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ARP">
@@ -3187,7 +3187,7 @@
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>ROOT</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>CHD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CHD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3205,7 +3205,7 @@
         <tr><td><b>MODE</b></td><td>0 to 7</td><td>0</td></tr>
         <tr><td><b>SKIP</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CELL">
@@ -3240,13 +3240,13 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>RULE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RULE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTCH</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>DENS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>DENS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>EOS</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -3259,7 +3259,7 @@
         <tr><td><b>MUT</b></td><td>0 to 100 %</td><td>5 %</td></tr>
         <tr><td><b>GATE</b></td><td>0.05 to 0.95</td><td>0.5</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TAP">
@@ -3294,7 +3294,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>UM</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>BPM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>BPM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>TRAV</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -3302,7 +3302,7 @@
         <tr><td><b>COMP</b></td><td>1 to 16</td><td>4</td></tr>
         <tr><td><b>DISP</b></td><td>0.05 to 0.6</td><td>0.35</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-POLYGON">
@@ -3343,7 +3343,7 @@
         <tr><td><b>G4</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>COINC</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>EOS</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>FASE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>FASE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3358,7 +3358,7 @@
         <tr><td><b>CICLO</b></td><td>0.25 to 32 s</td><td>2 s</td></tr>
         <tr><td><b>PASSO</b></td><td>1 to 64</td><td>16</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-BUDGET">
@@ -3399,7 +3399,7 @@
         <tr><td><b>O2</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>O3</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>O4</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>SALDO</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SALDO</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FIM</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -3408,7 +3408,7 @@
         <tr><td><b>COOP</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>CICLO</b></td><td>0.25 to 16 s</td><td>2 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-INTERFERENCE">
@@ -3440,15 +3440,15 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>SPD</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>RATIO</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RATIO</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>INT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>INT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FRNG</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>DARK</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>MOIRE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MOIRE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3458,7 +3458,7 @@
         <tr><td><b>THR</b></td><td>0.3 to 0.98</td><td>0.8</td></tr>
         <tr><td><b>COHER</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SWARM">
@@ -3490,7 +3490,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>SCAR</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>LEAD</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>COH</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>COH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3499,7 +3499,7 @@
         <tr><td><b>G3</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>G4</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>ALL</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>SYNC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SYNC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3508,7 +3508,7 @@
         <tr><td><b>COHES</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>GATE</b></td><td>0.05 to 0.9</td><td>0.3</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ECLIPSE">
@@ -3548,18 +3548,18 @@
         <tr><td><b>MOON</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>NEW</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>NODE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>ALIGN</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>PHASE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ALIGN</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>PHASE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
         <tr><td><b>SPEED</b></td><td>0.5 to 120 dias/s</td><td>12 dias/s</td></tr>
         <tr><td><b>LIMIT</b></td><td>0.01 to 0.15</td><td>0.051</td></tr>
-        <tr><td><b>SYN</b></td><td>10 to 60 dias</td><td>29.53 dias</td></tr>
-        <tr><td><b>DRAC</b></td><td>10 to 60 dias</td><td>27.21 dias</td></tr>
+        <tr><td><b>SYN</b></td><td>10 to 60 dias</td><td>29.5306 dias</td></tr>
+        <tr><td><b>DRAC</b></td><td>10 to 60 dias</td><td>27.2122 dias</td></tr>
         <tr><td><b>GATE</b></td><td>0.01 to 1 s</td><td>0.15 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SEASON">
@@ -3590,17 +3590,17 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SPD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SPD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>SUN</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SUN</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>LIGHT</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>DAWN</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>DUSK</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>YEAR</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SCL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>TEMPO</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>YEAR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SCL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>TEMPO</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3609,7 +3609,7 @@
         <tr><td><b>LAT</b></td><td>0 to 80 °</td><td>40 °</td></tr>
         <tr><td><b>HEMI</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TEMPO">
@@ -3645,7 +3645,7 @@
       <p>Panel width: 16 HP (81.3 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>TENS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TENS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>SECT</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>CODA</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>FERM</b></td><td>trigger</td><td>0–10 V</td></tr>
@@ -3654,7 +3654,7 @@
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>RATE</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>ARCH</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ARCH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>BEAT</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>END</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -3670,9 +3670,9 @@
         <tr><td><b>MOLA</b></td><td>0.1 to 2</td><td>1</td></tr>
         <tr><td><b>FERMT</b></td><td>0.5 to 4</td><td>1</td></tr>
         <tr><td><b>MODE</b></td><td>0 to 2</td><td>2</td></tr>
-        <tr><td><b>SEED</b></td><td>1 to 6.554e+04</td><td>1</td></tr>
+        <tr><td><b>SEED</b></td><td>1 to 65535</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VOLTA">
@@ -3709,15 +3709,15 @@
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>NEW</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>MUT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>ERO</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MUT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>ERO</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>CV</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>CV2</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>PULSE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>POS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>POS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3729,9 +3729,9 @@
         <tr><td><b>RANGE</b></td><td>0 to 100 %</td><td>60 %</td></tr>
         <tr><td><b>STEPS</b></td><td>1 to 32</td><td>1</td></tr>
         <tr><td><b>OFST</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
-        <tr><td><b>SEED</b></td><td>1 to 6.554e+04</td><td>1</td></tr>
+        <tr><td><b>SEED</b></td><td>1 to 65535</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -3771,9 +3771,9 @@
         <tr><td><b>CV</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>TRSP</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>TRIG</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>ROOT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SCL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>MRPH</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ROOT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SCL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>MRPH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3797,7 +3797,7 @@
         <tr><td><b>B</b></td><td>0 to 11</td><td>2</td></tr>
         <tr><td><b>MRPH</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-HARMONY">
@@ -3838,7 +3838,7 @@
         <tr><td><b>ROOT</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>SCALE</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>CHG</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>OP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>OP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -3850,7 +3850,7 @@
         <tr><td><b>HOLD</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>CICLO</b></td><td>0 to 3</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ABACUS">
@@ -3885,16 +3885,16 @@
       <p>Panel width: 14 HP (71.1 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>A</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>B</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>A</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>B</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>MTH</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>QNT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>RCT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MTH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>QNT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>RCT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>P1</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>P2</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>CRY</b></td><td>gate</td><td>0–10 V</td></tr>
@@ -3911,7 +3911,7 @@
         <tr><td><b>SLEW</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>RATE</b></td><td>0.1 to 30 Hz</td><td>4 Hz</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-DECISION">
@@ -3946,8 +3946,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>TRIG</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>BIAS</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SPRD</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>BIAS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SPRD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -3966,7 +3966,7 @@
         <tr><td><b>DEJA</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LOOP</b></td><td>1 to 16</td><td>8</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-BOXCAR">
@@ -4002,8 +4002,8 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>TRIG</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SWP</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>THR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SWP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>THR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -4022,7 +4022,7 @@
         <tr><td><b>GEI</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>BLEND</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MARKOV">
@@ -4063,7 +4063,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTCH</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>SURP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SURP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4074,7 +4074,7 @@
         <tr><td><b>LEARN</b></td><td>on / off</td><td>on</td></tr>
         <tr><td><b>OCT</b></td><td>−2 to 2 oct</td><td>0 oct</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-COHERENCE">
@@ -4110,10 +4110,10 @@
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>ORD</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>PRES</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ORD</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>PRES</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>COL</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>SURP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SURP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4122,7 +4122,7 @@
         <tr><td><b>PAC</b></td><td>1 to 16</td><td>6</td></tr>
         <tr><td><b>CIC</b></td><td>0 to 16</td><td>4</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-KEY">
@@ -4156,9 +4156,9 @@
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>ROOT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>SCL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>CERT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ROOT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>SCL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>CERT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>MUD</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -4166,7 +4166,7 @@
         <tr><td><b>MEM</b></td><td>2 to 60 s</td><td>15 s</td></tr>
         <tr><td><b>ESTAB</b></td><td>1 to 16</td><td>4</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-ACCENT">
@@ -4205,18 +4205,18 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GATE</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>PTCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>ACC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ACC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>ENF</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>VCA</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENF</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>VCA</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FC</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>DEC</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>SWP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SWP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>NIV</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>NIV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4232,7 +4232,7 @@
         <tr><td><b>SUPR</b></td><td>0 to 100 %</td><td>30 %</td></tr>
         <tr><td><b>PROF</b></td><td>0 to 100 %</td><td>60 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-BLEFE">
@@ -4271,8 +4271,8 @@
         <tr><td><b>SIG</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>VERD</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>CONF</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>CNF</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>RESP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CNF</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>RESP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>TRAI</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -4283,7 +4283,7 @@
         <tr><td><b>LIM</b></td><td>0.1 to 0.6</td><td>0.35</td></tr>
         <tr><td><b>SEED</b></td><td>0 to 999</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-FRONTEIRA">
@@ -4319,8 +4319,8 @@
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>FRONT</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>FORCA</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>NOTAS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>FORCA</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>NOTAS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FIM</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -4330,7 +4330,7 @@
         <tr><td><b>MIN</b></td><td>2 to 8</td><td>2</td></tr>
         <tr><td><b>SIL</b></td><td>0.3 to 4 s</td><td>1.5 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VERSUS">
@@ -4362,7 +4362,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>A</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>B</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>LIM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LIM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -4379,7 +4379,7 @@
         <tr><td><b>LIM</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>HIST</b></td><td>0 to 0.5</td><td>0.05</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-INTERPRET">
@@ -4414,14 +4414,14 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>GATE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>CAR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CAR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PTCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>AMP</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>BRT</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FRASE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>AMP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>BRT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FRASE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>GT</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Controls</caption>
@@ -4434,7 +4434,7 @@
         <tr><td><b>BRILH</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>DERIV</b></td><td>0 to 100 %</td><td>30 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PHRASE">
@@ -4471,16 +4471,16 @@
         <tr><td><b>PITCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>STIM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>STIM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>RET</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>PITCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>GATE</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>ACC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ACC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>END</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>PHASE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>PHASE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4491,9 +4491,9 @@
         <tr><td><b>SPACE</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>CAD</b></td><td>0 to 100 %</td><td>80 %</td></tr>
         <tr><td><b>GATE</b></td><td>5 to 400 ms</td><td>80 ms</td></tr>
-        <tr><td><b>SEED</b></td><td>1 to 6.554e+04</td><td>1</td></tr>
+        <tr><td><b>SEED</b></td><td>1 to 65535</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -4534,12 +4534,12 @@
         <tr><td><b>D</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>CLK</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>RST</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>ADR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ADR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OA</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>STP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>STP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>OB</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>OC</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>OD</b></td><td>audio</td><td>±5 V</td></tr>
@@ -4555,7 +4555,7 @@
         <tr><td><b>FANT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>ATRAS</b></td><td>1 to 3</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MATRIX">
@@ -4625,7 +4625,7 @@
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>HIST</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MULT">
@@ -4654,15 +4654,15 @@
       <p>Panel width: 11 HP (55.9 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>IN</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>IN2</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IN</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>IN2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>O1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>O2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>O3</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>O4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>O1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>O2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>O3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>O4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4677,7 +4677,7 @@
         <tr><td><b>OFF4</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>SLEW</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PLANAR">
@@ -4712,15 +4712,15 @@
         <tr><td><b>B</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>C</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>D</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>X</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>X</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>GST</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>X'</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>Y'</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>X'</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>Y'</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4731,7 +4731,7 @@
         <tr><td><b>RATE</b></td><td>0 to 100 %</td><td>50 %</td></tr>
         <tr><td><b>DRIFT</b></td><td>0 to 100 %</td><td>0 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-VIA">
@@ -4768,12 +4768,12 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>MEM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>MEM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>CAP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>CAP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4788,7 +4788,7 @@
         <tr><td><b>CORPO</b></td><td>40 to 400 Hz</td><td>110 Hz</td></tr>
         <tr><td><b>NIVEL</b></td><td>0 to 100 %</td><td>80 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-RELATE">
@@ -4825,7 +4825,7 @@
         <tr><td><b>OA</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>OB</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>MIX</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>ENC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>ENC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4833,7 +4833,7 @@
         <tr><td><b>INT</b></td><td>0 to 100 %</td><td>80 %</td></tr>
         <tr><td><b>TEMPO</b></td><td>0 to 1 s</td><td>0.15 s</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SUM">
@@ -4861,16 +4861,16 @@
       <p>Panel width: 8 HP (40.6 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>IN1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>IN2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>IN3</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>IN4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IN1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>IN2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>IN3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>IN4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
-        <tr><td><b>SUM</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>INV</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>AVG</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SUM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>INV</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>AVG</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -4881,7 +4881,7 @@
         <tr><td><b>OFS</b></td><td>−100 to +100 %</td><td>0 %</td></tr>
         <tr><td><b>SAT</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -4919,8 +4919,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>TIME</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>FBK</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TIME</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>FBK</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -4938,7 +4938,7 @@
         <tr><td><b>MOD</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>35 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-HALL">
@@ -4971,8 +4971,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>SIZE</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>DEC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SIZE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>DEC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FRZ</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -4989,7 +4989,7 @@
         <tr><td><b>PRE</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>30 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LOOPER">
@@ -5023,7 +5023,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>TIME</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TIME</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FRZ</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>REV</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -5042,7 +5042,7 @@
         <tr><td><b>REV</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>HEADS</b></td><td>1 to 4</td><td>1</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SWIRL">
@@ -5077,8 +5077,8 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>RTM</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>MXM</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>RTM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>MXM</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -5096,7 +5096,7 @@
         <tr><td><b>AGE</b></td><td>0 to 100 %</td><td>15 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>40 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MEMORY">
@@ -5131,7 +5131,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>POS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>POS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>PTCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>FRZ</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
@@ -5150,7 +5150,7 @@
         <tr><td><b>BLEND</b></td><td>0 to 100 %</td><td>100 %</td></tr>
         <tr><td><b>HOLD</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SAMPLER">
@@ -5185,7 +5185,7 @@
         <tr><td><b>TRIG</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>REC</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>POS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>POS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>PIT</b></td><td>pitch</td><td>1 V/oct</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -5201,7 +5201,7 @@
         <tr><td><b>WEAR</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LOOP</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-TURNTABLE">
@@ -5236,7 +5236,7 @@
         <tr><td><b>TRIG</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>REC</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>SCR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>SCR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>BRK</b></td><td>gate</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -5253,7 +5253,7 @@
         <tr><td><b>WEAR</b></td><td>0 to 100 %</td><td>0 %</td></tr>
         <tr><td><b>LOOP</b></td><td>on / off</td><td>off</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SPRING">
@@ -5286,7 +5286,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>KICK</b></td><td>trigger</td><td>0–10 V</td></tr>
-        <tr><td><b>TENS</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>TENS</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -5301,7 +5301,7 @@
         <tr><td><b>DRIP</b></td><td>0 to 100 %</td><td>60 %</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>35 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-PRISM">
@@ -5333,7 +5333,7 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>DISP</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>DISP</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -5348,7 +5348,7 @@
         <tr><td><b>FDBK</b></td><td>0 to 0.85</td><td>0.3</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>50 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-APOCRIFO">
@@ -5387,7 +5387,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>ATIVO</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>IDADE</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>IDADE</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -5398,7 +5398,7 @@
         <tr><td><b>PROF</b></td><td>0 to 100 %</td><td>82 %</td></tr>
         <tr><td><b>SEED</b></td><td>0 to 999</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-CUTUP">
@@ -5447,7 +5447,7 @@
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
         <tr><td><b>SEED</b></td><td>0 to 999</td><td>0</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LENS">
@@ -5479,7 +5479,7 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>FOC</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>BLUR</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>BLUR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
@@ -5493,7 +5493,7 @@
         <tr><td><b>DEPTH</b></td><td>0.25 to 4 oct</td><td>1 oct</td></tr>
         <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>
@@ -5530,10 +5530,10 @@
         <tr><td><b>2</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>3</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>4</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>P1</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>P2</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>P3</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>P4</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>P1</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>P2</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>P3</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>P4</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>FRASE</b></td><td>trigger</td><td>0–10 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
@@ -5559,7 +5559,7 @@
         <tr><td><b>VELOC</b></td><td>0 to 100 %</td><td>40 %</td></tr>
         <tr><td><b>ABERT</b></td><td>0 to 100 %</td><td>60 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-MASTER">
@@ -5596,7 +5596,7 @@
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>VU</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>VU</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Controls</caption>
         <tr><th>Control</th><th>Range</th><th>Default</th></tr>
@@ -5608,7 +5608,7 @@
         <tr><td><b>MUTE</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>BODY</b></td><td>0 to 100 %</td><td>100 %</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-SCOPE">
@@ -5640,14 +5640,14 @@
       <table><caption>Inputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>EXT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>EXT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>THRU</b></td><td>audio</td><td>±5 V</td></tr>
         <tr><td><b>TRIG</b></td><td>gate</td><td>0–10 V</td></tr>
-        <tr><td><b>LVL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>BRT</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LVL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>BRT</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>PIT</b></td><td>pitch</td><td>1 V/oct</td></tr>
         <tr><td><b>ONS</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>CONF</b></td><td>gate</td><td>0–10 V</td></tr>
@@ -5663,7 +5663,7 @@
         <tr><td><b>KEEP</b></td><td>on / off</td><td>off</td></tr>
         <tr><td><b>OCT</b></td><td>−2 to 2 oct</td><td>0 oct</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-NOTE-OUT">
@@ -5688,15 +5688,15 @@
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GATE</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>PITCH</b></td><td>pitch</td><td>1 V/oct</td></tr>
-        <tr><td><b>VEL</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>ACC</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>VEL</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>ACC</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
       </table>
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>GTHR</b></td><td>trigger</td><td>0–10 V</td></tr>
         <tr><td><b>PTHR</b></td><td>pitch</td><td>1 V/oct</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
   <article class="modulo" id="mod-LISTEN">
@@ -5733,9 +5733,9 @@
       <table><caption>Outputs</caption>
         <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
         <tr><td><b>THRU</b></td><td>audio</td><td>±5 V</td></tr>
-        <tr><td><b>LOW</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>MID</b></td><td>control (CV)</td><td>±5 V</td></tr>
-        <tr><td><b>HIGH</b></td><td>control (CV)</td><td>±5 V</td></tr>
+        <tr><td><b>LOW</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>MID</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+        <tr><td><b>HIGH</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
         <tr><td><b>L-HIT</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>M-HIT</b></td><td>gate</td><td>0–10 V</td></tr>
         <tr><td><b>H-HIT</b></td><td>gate</td><td>0–10 V</td></tr>
@@ -5749,7 +5749,7 @@
         <tr><td><b>FLOOR</b></td><td>−72 to −18 dBFS</td><td>−54 dBFS</td></tr>
         <tr><td><b>REARM</b></td><td>20 to 250 ms</td><td>70 ms</td></tr>
       </table>
-      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
     </details>
   </article>
 </section>

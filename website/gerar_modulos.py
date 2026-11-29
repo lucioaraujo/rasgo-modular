@@ -346,7 +346,7 @@ TEC = {
                mono="mono (memória longa)", so_app="só no aplicativo e no navegador",
                nota="No aplicativo e no navegador os sinais correm na escala interna do Rasgo. "
                     "As tensões são as do plugin do VCV Rack, nas convenções do Eurorack: "
-                    "áudio e CV em ±5 V (1,0 do Rasgo = 5 V), gate e trigger de 0 a 10 V, afinação em 1 V/oct.",
+                    "áudio em ±5 V e CV na escala 1 = 5 V (cada saída tem a sua faixa), gate e trigger de 0 a 10 V, afinação em 1 V/oct.",
                a=" a ", chave="liga / desliga", ligado="ligado", desligado="desligado"),
     "en": dict(titulo="Technical data", largura="Panel width", hp="%d HP (%s mm)",
                entradas="Inputs", saidas="Outputs", controles="Controls",
@@ -357,7 +357,7 @@ TEC = {
                mono="mono (long memory)", so_app="application and browser only",
                nota="In the application and the browser, signals run on Rasgo's internal scale. "
                     "The voltages are those of the VCV Rack plugin, following Eurorack conventions: "
-                    "audio and CV at ±5 V (Rasgo 1.0 = 5 V), gate and trigger from 0 to 10 V, pitch at 1 V/oct.",
+                    "audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.",
                a=" to ", chave="on / off", ligado="on", desligado="off"),
     "fr": dict(titulo="Données techniques", largura="Largeur du panneau", hp="%d HP (%s mm)",
                entradas="Entrées", saidas="Sorties", controles="Commandes",
@@ -368,7 +368,7 @@ TEC = {
                mono="mono (mémoire longue)", so_app="seulement dans l’application et le navigateur",
                nota="Dans l’application et le navigateur, les signaux circulent à l’échelle interne de Rasgo. "
                     "Les tensions sont celles du plugin VCV Rack, selon les conventions Eurorack : "
-                    "audio et CV à ±5 V (1,0 de Rasgo = 5 V), gate et trigger de 0 à 10 V, hauteur en 1 V/oct.",
+                    "audio à ±5 V et CV à l’échelle 1 = 5 V (chaque sortie a sa plage), gate et trigger de 0 à 10 V, hauteur en 1 V/oct.",
                a=" à ", chave="marche / arrêt", ligado="marche", desligado="arrêt"),
     "es": dict(titulo="Datos técnicos", largura="Ancho del panel", hp="%d HP (%s mm)",
                entradas="Entradas", saidas="Salidas", controles="Controles",
@@ -379,14 +379,15 @@ TEC = {
                mono="mono (memoria larga)", so_app="solo en la aplicación y el navegador",
                nota="En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. "
                     "Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: "
-                    "audio y CV a ±5 V (1,0 de Rasgo = 5 V), gate y trigger de 0 a 10 V, afinación en 1 V/oct.",
+                    "audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.",
                a=" a ", chave="encendido / apagado", ligado="encendido", desligado="apagado"),
 }
 FORA_DO_RACK = {"SIGNAL-IN", "POLY-IN", "NOTE-OUT", "MIXER", "MASTER"}
 
 
 def numero(codigo, v):
-    t = ("%.4g" % v).replace("-", "−")
+    t = ("%.4f" % v).rstrip("0").rstrip(".") if abs(v) >= 0.001 or v == 0 else "%.6f" % v
+    t = t.replace("-", "−")   # nunca "2e+04" (28/11: 13 fichas saíram assim)
     return t if codigo == "en" else t.replace(".", ",")
 
 
@@ -395,7 +396,10 @@ def tipo_porta(t, kind, unit):
         return t["voct"], "1 V/oct"
     if unit in ("gate", "trig"):
         return t["gate" if unit == "gate" else "trig"], "0–10 V"
-    return t.get(kind, kind), "±5 V"
+    # áudio: ±5 V de nominal. Controle: o que se sabe do motor é a ESCALA
+    # (1,0 = 5 V); metade das saídas de controle nunca fica negativa e algumas
+    # passam de 5 V, então "±5 V" não era verdade (corrigido em 29/11/2026)
+    return t.get(kind, kind), ("±5 V" if kind == "audio" else "1 = 5 V")
 
 
 def faixa_param(codigo, t, mn, mx, padrao, unit):

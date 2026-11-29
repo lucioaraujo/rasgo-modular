@@ -147,6 +147,12 @@ pelo `git log` e pela conversa.
   **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
   saídas cobria jacks e nomes; corrigido em `c6ea50d`, falta a v0.1.15. O
   autor pediu mais inovações antes do push.
+  **Manual por módulo (29/11): prova de 3 páginas** (FILTER, SPRING, TURING)
+  em `.local-build/scratch/manual/` (8800), cada uma com patch que toca.
+  Erros achados no que está publicado: ficha técnica com "2e+04" (13) e
+  "±5 V" em CV (corrigidos, sem push); guia do FILTER manda ouvir ALL, onde
+  o corte quase não se ouve, e o envelope em FC precisa de ganho ~4; 9 guias
+  citam um módulo LFO que não existe; FILTER e ENVELOPE citam a 0.1.7.
   **Decisões do autor sobre plataformas (28/11, noite):** Cardinal NÃO
   ("cardinal não faremos já que recusaram"). Hardware MOD, Raspberry Pi e
   Zynthian: pode fazer, mas o autor não tem os aparelhos para testar —
