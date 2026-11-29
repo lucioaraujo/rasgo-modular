@@ -16,8 +16,8 @@ pronto.
 - **Duplo clique** num knob ou slider volta ao valor padrão, com DESFAZ, e
   **Shift no arrasto** é ajuste fino, quatro vezes mais lento (29/11,
   aprovado). App e página; o VCV já fazia. Texto no tutorial, nas quatro
-  línguas. Teste na página: `apps/web/testes/teste_gestos.mjs`. No app os
-  gestos compilam, sem teste automático e ainda sem o teste do autor.
+  línguas. Teste na página: `apps/web/testes/teste_gestos.mjs`. No app, o
+  duplo clique foi testado e aprovado pelo autor (29/11).
 - VIA e SUPPLY mais espaçados (para o VCV). Cabeçalho da página numa linha.
 
 ## v0.1.14 — 2026-11-28

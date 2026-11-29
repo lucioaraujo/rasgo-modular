@@ -137,8 +137,8 @@ pelo `git log` e pela conversa.
   **29/11:** grafismo de painel (linha entre controles e jacks) provado e
   **recusado** ("sem linha fina"). Caixa de valor ao girar provada (embaixo do
   knob e no vazio) e **recusada**: "vamos deixar sem essas caixas".
-  Duplo clique e Shift fino aprovados e feitos (`8e9199d`; no app falta o
-  teste do autor). Tipografia (três níveis) provada e **recusada**: "não
+  Duplo clique e Shift fino aprovados e feitos (`8e9199d`; duplo clique testado e
+  aprovado pelo autor no app em 29/11). Tipografia (três níveis) provada e **recusada**: "não
   precisa mexer nas fontes". Atenuverters aprovados e no app, na
   página e no VCV (commits locais; o VCV ainda sem conferência de imagem).
   **DEFEITO na v0.1.14 publicada (app e plugins de DAW):** a placa das
