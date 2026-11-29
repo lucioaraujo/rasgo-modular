@@ -114,6 +114,7 @@ export class Rack {
     // o botão do meio é do rack (arrastar), não da rolagem automática do navegador
     canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
     canvas.addEventListener('wheel', (e) => this.roda(e), { passive: false });
+    canvas.addEventListener('dblclick', (e) => this.duplo(e));
   }
 
   mmpx(mm) { return Math.round(mm * this.escala); }
@@ -234,6 +235,7 @@ export class Rack {
     const ponteiros = new Path2D(), escuros = new Path2D(), ligados = new Path2D(), desligados = new Path2D();
     const bordas = new Path2D(), brilhos = new Path2D(), pegas = [];
     const cheios = new Map();   // cor da família → retângulos dos sliders
+    const arcos = new Map();    // cor da família → arcos dos atenuverters
     for (const m of this.vistos) {
       if (m.by + m.bh < topo || m.by > topo + vh) continue;
       if (!m.cromo) m.cromo = this.cromo(m);
@@ -249,6 +251,15 @@ export class Rack {
           const pp = w.pr ? escuros : ponteiros;   // no principal (claro), ponteiro escuro
           pp.moveTo(cx, cy);
           pp.lineTo(cx + Math.sin(a) * r * 0.8, cy - Math.cos(a) * r * 0.8);
+          if (w.bi) {   // o arco do zero até o ponteiro, na cor da família
+            const ra = r + this.mmpx(0.35), a0 = -Math.PI / 2, a1 = a - Math.PI / 2;
+            if (Math.abs(a1 - a0) > 0.02) {
+              if (!arcos.has(m.familia)) arcos.set(m.familia, new Path2D());
+              const pa = arcos.get(m.familia);
+              pa.moveTo(cx + Math.cos(a0) * ra, cy + Math.sin(a0) * ra);
+              pa.arc(cx, cy, ra, a0, a1, a1 < a0);
+            }
+          }
         } else if (w.k === K.Slider) {
           const bw = this.mmpx(6), bh = this.mmpx(30), fundo = wy + bh;
           const fill = Math.round(bh * this.norma(m, w));
@@ -276,6 +287,8 @@ export class Rack {
     g.strokeStyle = 'rgba(216, 221, 230, 0.56)'; g.stroke(brilhos);
     g.strokeStyle = T.prata; g.lineWidth = 2; g.lineCap = 'butt'; g.stroke(ponteiros);
     g.strokeStyle = T.bg; g.stroke(escuros);
+    g.lineWidth = Math.max(1.3, this.mmpx(0.45));
+    for (const [fam, p] of arcos) { g.strokeStyle = corFamilia(fam); g.stroke(p); }
     this.visiveis(topo, vh);
     const agora = performance.now();
     for (const m of this.vistos) {
@@ -360,6 +373,7 @@ export class Rack {
     }
     this.desenharDestaques(g, topo, vh);
     if (this.gesto?.tipo === 'cabo') this.desenharPuxada(g);
+    if (this.gesto?.tipo === 'controle') this.desenharValor(g, topo, vw, vh);
     if (this.fantasma) {   // o módulo vindo da paleta
       g.fillStyle = T.accent; g.font = fonte(11); g.textAlign = 'left'; g.textBaseline = 'middle';
       g.fillText('+ ' + this.fantasma.tipo, this.fantasma.x + 8, this.fantasma.y);
@@ -826,6 +840,20 @@ export class Rack {
           this.rotulo(g, m, w.l, wx - this.mmpx(2), wy - this.mmpx(4.6), 2 * r + this.mmpx(4), this.mmpx(3.5));
           break;
         }
+        if (w.bi) {
+          // o atenuverter (`ui/Attenuverter.hpp`): "−" / "+" nas pontas do
+          // curso, por fora do knob (o zero é onde o arco começa, às 12 h;
+          // uma marca ali riscava o nome do knob)
+          g.strokeStyle = T.textSecondary; g.lineWidth = 1;
+          g.beginPath();
+          const sz = this.mmpx(0.9), rs = r + this.mmpx(1.6);
+          for (const [ang, mais] of [[-135, false], [135, true]]) {
+            const a = ang * Math.PI / 180, sx = cx + Math.sin(a) * rs, sy = cy - Math.cos(a) * rs;
+            g.moveTo(sx - sz, sy); g.lineTo(sx + sz, sy);
+            if (mais) { g.moveTo(sx, sy - sz); g.lineTo(sx, sy + sz); }
+          }
+          g.stroke();
+        }
         const gr = g.createLinearGradient(0, wy, 0, wy + 2 * r);
         gr.addColorStop(0, '#2c303a');   // recessed.brighter(0.35)
         gr.addColorStop(1, T.recessed);
@@ -1140,7 +1168,8 @@ export class Rack {
       return;
     }
     this.cv.setPointerCapture(e.pointerId);
-    this.gesto = { tipo: 'controle', w, no: m.id, y0: e.clientY };
+    this.arrastouAntes = this.arrastou; this.arrastou = false;
+    this.gesto = { tipo: 'controle', w, no: m.id, y0: e.clientY, y: e.clientY, curso: 0 };
     this.enviar({ tipo: 'pega', i: w.v });
   }
 
@@ -1149,7 +1178,11 @@ export class Rack {
     this.mouse = p;
     const gs = this.gesto;
     if (gs?.tipo === 'controle') {
-      this.enviar({ tipo: 'arrasto', i: gs.w.v, dy: (gs.y0 - e.clientY) / 220, lo: gs.w.min, hi: gs.w.max });
+      // somado aos poucos: Shift (ajuste fino, 4x mais lento) não faz o valor saltar
+      gs.curso += (gs.y - e.clientY) / 220 * (e.shiftKey ? 0.25 : 1);
+      gs.y = e.clientY;
+      if (Math.abs(gs.y0 - gs.y) > 3) this.arrastou = true;
+      this.enviar({ tipo: 'arrasto', i: gs.w.v, dy: gs.curso, lo: gs.w.min, hi: gs.w.max });
       return;
     }
     if (this.panorama) { this.rolagem.scrollTop = this.panorama.topo0 + (this.panorama.y0 - e.clientY); return; }
@@ -1225,6 +1258,34 @@ export class Rack {
     else if (this.gesto) this.enviar({ tipo: 'mao', ativa: false });
     this.gesto = null;
     this.redesenhar();
+  }
+
+  // a caixa do valor, embaixo do controle que o músico está girando
+  // (`paintValueTip` do app); por cima se não couber embaixo
+  desenharValor(g, topo, vw, vh) {
+    const gs = this.gesto, w = gs.w, m = this.mods.find((x) => x.id === gs.no);
+    if (!m || this.valorMao == null) return;
+    const t = this.textoValor?.(w, this.valorMao);
+    if (!t) return;
+    g.font = fonte(11); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const lw = Math.ceil(g.measureText(t).width) + 12, lh = 17;
+    const x0 = m.bx + this.mmpx(w.x), y0 = m.by + this.mmpx(w.y);
+    const diam = this.mmpx(w.k === K.Knob ? diamKnob(w) : 6), alto = w.k === K.Knob ? diam : this.mmpx(33.5);
+    const x = clamp(x0 + diam / 2 - lw / 2, 2, vw - lw - 2);
+    let y = y0 + alto + 4;
+    if (y + lh > topo + vh - 2) y = y0 - 4 - lh;
+    g.fillStyle = T.recessed; g.fillRect(x, y, lw, lh);
+    g.strokeStyle = corFamilia(m.familia); g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, lw - 1, lh - 1);
+    g.fillStyle = T.textPrimary; g.fillText(t, x + lw / 2, y + lh / 2 + 0.5);
+  }
+
+  // duplo clique num knob/slider: o valor padrão (`mouseDoubleClick` do app);
+  // dois puxões rápidos no mesmo knob não contam
+  duplo(e) {
+    if (e.button !== 0 || this.arrastou || this.arrastouAntes) return;
+    const p = this.ponto(e), m = this.moduloEm(p), w = m && this.controleEm(m, p);
+    if (!w || w.k === K.Toggle || w.def === undefined) return;
+    this.enviar({ tipo: 'padrao', i: w.v, v: w.def });
   }
 
   // a roda sobre um knob/slider gira o controle; fora dele, rola o rack

@@ -119,6 +119,10 @@ class RasgoProcessor extends AudioWorkletProcessor {
       const de = this.e.rw_param_usuario(m.i), para = de >= 0.5 ? 0 : 1;
       this.e.rw_param(m.i, para);
       this.e.rw_rec_param(m.i, de, para);
+    } else if (m.tipo === 'padrao' && this.e) {
+      // duplo clique: o valor padrão, com foto para o DESFAZ
+      const de = this.e.rw_param_usuario(m.i);
+      if (de !== m.v) { this.e.rw_foto(); this.e.rw_param(m.i, m.v); this.e.rw_rec_param(m.i, de, m.v); }
     } else if (m.tipo === 'roda' && this.e) {
       const de = this.e.rw_param_usuario(m.i), para = valorRoda(de, m.dir, m.fino, m.lo, m.hi);
       this.e.rw_param(m.i, para);
@@ -311,7 +315,7 @@ class RasgoProcessor extends AudioWorkletProcessor {
         let f = p; while (u[f]) f++;
         learnValor = deUtf8(u.slice(p, f));
       }
-      this.port.postMessage({ tipo: 'quadro', valores: v, cabos: c, ids, visores: vis, escalas, vu: this.e.rw_vu(), learnValor, entrada: this.e.rw_entrada_necessaria(), rec: this.gravando ? this.recQuadros / sampleRate : -1,
+      this.port.postMessage({ tipo: 'quadro', valores: v, cabos: c, ids, visores: vis, escalas, vu: this.e.rw_vu(), learnValor, mao: this.arrasto ? this.e.rw_param_usuario(this.arrasto.i) : null, entrada: this.e.rw_entrada_necessaria(), rec: this.gravando ? this.recQuadros / sampleRate : -1,
                               lufs: Array.from(new Float32Array(this.mem.buffer, this.e.rw_lufs(), 4)), luzes },
                             [v.buffer, c.buffer, vis.buffer, luzes.buffer]);
     }
