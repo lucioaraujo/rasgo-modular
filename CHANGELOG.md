@@ -7,7 +7,13 @@ pronto.
 
 ---
 
-## Não publicado (desde a v0.1.14)
+## v0.1.15 — 2026-11-29
+
+> **English summary.** Fixes a v0.1.14 defect in the application and the DAW
+> plugins: the output plate covered the output jacks and their names. New:
+> attenuverter marks on bipolar knobs, double-click returns a control to its
+> default (with UNDO), Shift while dragging is a fine adjustment, and a small
+> box under the control shows its value while you turn it.
 
 - **Corrigido (app e plugins de DAW):** a placa das saídas, na v0.1.14,
   cobria os jacks e os nomes das saídas; volta para trás deles.

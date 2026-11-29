@@ -1,5 +1,12 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.15 — preparação (29 nov. 2026)
+
+Autor: "ok pode fazer o push e lançar". Motivo principal: na v0.1.14 a placa
+das saídas cobria jacks e nomes (app e plugins). O autor testou o duplo
+clique e a caixa do valor no app e viu o VCV no Rack. O site fica na 0.1.14
+até os pacotes serem baixados e conferidos por dentro.
+
 ## Release v0.1.14 — 28 nov. 2026 (publicada)
 
 A [release v0.1.14](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.14)
