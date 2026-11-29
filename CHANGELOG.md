@@ -7,6 +7,19 @@ pronto.
 
 ---
 
+## Não publicado (desde a v0.1.14)
+
+- **Corrigido (app e plugins de DAW):** a placa das saídas, na v0.1.14,
+  cobria os jacks e os nomes das saídas; volta para trás deles.
+- **Atenuverters** (28/11, aprovado): nos 93 knobs de faixa simétrica em
+  torno de zero, "−" e "+" nas pontas e o arco do zero ao ponteiro.
+- **Duplo clique** num knob ou slider volta ao valor padrão, com DESFAZ, e
+  **Shift no arrasto** é ajuste fino, quatro vezes mais lento (29/11,
+  aprovado). App e página; o VCV já fazia. Texto no tutorial, nas quatro
+  línguas. Teste na página: `apps/web/testes/teste_gestos.mjs`. No app os
+  gestos compilam, sem teste automático e ainda sem o teste do autor.
+- VIA e SUPPLY mais espaçados (para o VCV). Cabeçalho da página numa linha.
+
 ## v0.1.14 — 2026-11-28
 
 > **English summary.** The panels were reviewed one by one: each module now

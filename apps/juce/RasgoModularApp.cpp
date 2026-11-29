@@ -2431,6 +2431,7 @@ public:
     }
 
     void mouseDown(const juce::MouseEvent& e) override {
+        arrastouAntes_ = arrastou_; arrastou_ = false;
         mouse_ = e.getPosition();
         if (onFocusWanted) onFocusWanted();
 
@@ -2877,7 +2878,12 @@ public:
         if (!drag_.active) return;
         // MESMA matemática do painel X11: 220 px = curso inteiro; faixa
         // larga (razão > 30, tipo frequência) é exponencial, senão linear.
-        const float dy = static_cast<float>(drag_.startY - e.getPosition().y) / 220.0f;
+        // Shift: ajuste fino, quatro vezes mais lento (como na roda)
+        drag_.curso += static_cast<float>(drag_.lastY - e.getPosition().y) / 220.0f
+                     * (e.mods.isShiftDown() ? 0.25f : 1.0f);
+        drag_.lastY = e.getPosition().y;
+        if (std::abs(drag_.startY - drag_.lastY) > 3) arrastou_ = true;
+        const float dy = drag_.curso;
         float v;
         if (drag_.lo > 0.0f && drag_.hi / drag_.lo > 30.0f) {
             const float k = std::log(drag_.hi / drag_.lo);
@@ -3122,7 +3128,11 @@ private:
                     juce::Image chrome; };
     enum class Pass { Static, Dynamic };
     struct Drag { bool active = false; std::size_t node = 0; std::string bind;
-        float startVal = 0, lo = 0, hi = 1; int startY = 0; };
+        float startVal = 0, lo = 0, hi = 1; int startY = 0;
+        // o movimento somado aos poucos: ligar ou soltar o Shift (ajuste
+        // fino) no meio do gesto não faz o valor saltar (29/11/2026)
+        int lastY = startY; float curso = 0.0f; };
+    bool arrastou_ = false, arrastouAntes_ = false;   // dois puxões não são um duplo clique
     struct JackScreen { std::size_t node; int port; bool isOut;
         PortKind kind; int x, y; };
     // `moved`: o módulo só se desloca depois de `kDragSlopPx` de arrasto
@@ -3208,6 +3218,30 @@ private:
             if (d < bestD) { bestD = d; best = &w; }
         }
         return best;
+    }
+
+    // DUPLO CLIQUE num knob ou slider: o valor padrão do módulo (29/11/2026,
+    // aprovado). Entra no DESFAZ, porque apaga um ajuste de uma vez. As
+    // chaves ficam de fora: nelas cada clique já liga e desliga.
+    void mouseDoubleClick(const juce::MouseEvent& e) override {
+        if (!e.mods.isLeftButtonDown() || arrastou_ || arrastouAntes_) return;
+        if (jackAt(e.getPosition()) >= 0) return;
+        for (const auto& m : mods_) {
+            if (!m.bounds.contains(e.getPosition())) continue;
+            const Widget* w = nearestControl(m, e.getPosition(), 0.0f);
+            if (!w) return;
+            const ParameterDescriptor* d = paramDesc(rack_.graph.node(m.id), w->bind);
+            if (!d) return;
+            const float from = rack_.graph.parameterUserValue(m.id, w->bind), to = d->defaultValue;
+            if (from == to) return;
+            const std::size_t id = m.id;
+            const std::string bind = w->bind;
+            rack_.pushUndo();
+            rack_.graph.setParameterBase(id, bind, to);
+            if (onParamGesture) onParamGesture(id, bind, from, to);
+            repaint();
+            return;
+        }
     }
 
     // RODA DO MOUSE sobre um knob ou slider (11/11/2026, aprovado): ~2 % da

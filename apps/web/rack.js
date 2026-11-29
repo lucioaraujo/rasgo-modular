@@ -114,6 +114,7 @@ export class Rack {
     // o botão do meio é do rack (arrastar), não da rolagem automática do navegador
     canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
     canvas.addEventListener('wheel', (e) => this.roda(e), { passive: false });
+    canvas.addEventListener('dblclick', (e) => this.duplo(e));
   }
 
   mmpx(mm) { return Math.round(mm * this.escala); }
@@ -1166,7 +1167,8 @@ export class Rack {
       return;
     }
     this.cv.setPointerCapture(e.pointerId);
-    this.gesto = { tipo: 'controle', w, no: m.id, y0: e.clientY };
+    this.arrastouAntes = this.arrastou; this.arrastou = false;
+    this.gesto = { tipo: 'controle', w, no: m.id, y0: e.clientY, y: e.clientY, curso: 0 };
     this.enviar({ tipo: 'pega', i: w.v });
   }
 
@@ -1175,7 +1177,11 @@ export class Rack {
     this.mouse = p;
     const gs = this.gesto;
     if (gs?.tipo === 'controle') {
-      this.enviar({ tipo: 'arrasto', i: gs.w.v, dy: (gs.y0 - e.clientY) / 220, lo: gs.w.min, hi: gs.w.max });
+      // somado aos poucos: Shift (ajuste fino, 4x mais lento) não faz o valor saltar
+      gs.curso += (gs.y - e.clientY) / 220 * (e.shiftKey ? 0.25 : 1);
+      gs.y = e.clientY;
+      if (Math.abs(gs.y0 - gs.y) > 3) this.arrastou = true;
+      this.enviar({ tipo: 'arrasto', i: gs.w.v, dy: gs.curso, lo: gs.w.min, hi: gs.w.max });
       return;
     }
     if (this.panorama) { this.rolagem.scrollTop = this.panorama.topo0 + (this.panorama.y0 - e.clientY); return; }
@@ -1251,6 +1257,15 @@ export class Rack {
     else if (this.gesto) this.enviar({ tipo: 'mao', ativa: false });
     this.gesto = null;
     this.redesenhar();
+  }
+
+  // duplo clique num knob/slider: o valor padrão (`mouseDoubleClick` do app);
+  // dois puxões rápidos no mesmo knob não contam
+  duplo(e) {
+    if (e.button !== 0 || this.arrastou || this.arrastouAntes) return;
+    const p = this.ponto(e), m = this.moduloEm(p), w = m && this.controleEm(m, p);
+    if (!w || w.k === K.Toggle || w.def === undefined) return;
+    this.enviar({ tipo: 'padrao', i: w.v, v: w.def });
   }
 
   // a roda sobre um knob/slider gira o controle; fora dele, rola o rack

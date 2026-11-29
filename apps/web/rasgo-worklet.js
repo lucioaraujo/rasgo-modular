@@ -119,6 +119,10 @@ class RasgoProcessor extends AudioWorkletProcessor {
       const de = this.e.rw_param_usuario(m.i), para = de >= 0.5 ? 0 : 1;
       this.e.rw_param(m.i, para);
       this.e.rw_rec_param(m.i, de, para);
+    } else if (m.tipo === 'padrao' && this.e) {
+      // duplo clique: o valor padrão, com foto para o DESFAZ
+      const de = this.e.rw_param_usuario(m.i);
+      if (de !== m.v) { this.e.rw_foto(); this.e.rw_param(m.i, m.v); this.e.rw_rec_param(m.i, de, m.v); }
     } else if (m.tipo === 'roda' && this.e) {
       const de = this.e.rw_param_usuario(m.i), para = valorRoda(de, m.dir, m.fino, m.lo, m.hi);
       this.e.rw_param(m.i, para);
