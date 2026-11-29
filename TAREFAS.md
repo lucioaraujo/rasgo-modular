@@ -148,6 +148,12 @@ pelo `git log` e pela conversa.
   saídas cobria jacks e nomes; corrigido na **v0.1.15, publicada em 29/11** com o
   VCV 2.1.1 e a página. Formato do manual aprovado: lotes de 10, o autor
   escuta cada lote antes do site.
+  **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
+  FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
+  `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por
+  cabo e confere os exercícios). Depois da escuta: en/fr/es e `website/`.
+  **Celular (medido no ar, 390×844):** cabeçalho 196 px, paleta fixa de
+  186 px, sobram 204 px para o rack: uma coluna. Sem `touch-action` no rack.
   **Manual por módulo (29/11): prova de 3 páginas** (FILTER, SPRING, TURING)
   em `.local-build/scratch/manual/` (8800), cada uma com patch que toca.
   Erros achados no que está publicado: ficha técnica com "2e+04" (13) e
