@@ -422,7 +422,7 @@ async function instanciar() {
 
 async function ligar() {
   if (ctx) return;
-  ctx = new AudioContext();
+  ctx = new AudioContext(window.__taxaSom ? { sampleRate: window.__taxaSom } : undefined);
   await ctx.audioWorklet.addModule('rasgo-worklet.js');
   const n = new AudioWorkletNode(ctx, 'rasgo', { numberOfInputs: 1, outputChannelCount: [2] });
   n.connect(ctx.destination);

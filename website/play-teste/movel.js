@@ -35,6 +35,7 @@ export default function movel(rack, contexto, estado) {
   const barra = document.createElement('div'); barra.id = 'm-barra';
   const faixa = document.createElement('div'); faixa.id = 'm-cabos'; document.body.append(faixa, barra);
 
+  let g = null;   // o toque em curso
   let modo = 'geral', atual = -1, pend = null, z = 1;   // z: ampliação do módulo aberto (as letras crescem junto)
   const ponto0 = rack.ponto.bind(rack); rack.ponto = (e) => { const p = ponto0(e); return z === 1 ? p : { x: p.x / z, y: p.y / z }; };
   const telefone = () => innerWidth < 600;
@@ -104,11 +105,15 @@ export default function movel(rack, contexto, estado) {
     faixa.classList.toggle('tem', itens.length > 0); faixa.scrollLeft = 0;
     rack.layoutN++; chaveCabos = m.id + '/' + rack.layoutN + '/' + k.split('/').slice(2).join('/');
   }
-  const desenhar0 = rack.desenhar.bind(rack); rack.desenhar = () => { cabosDoModulo(); desenhar0(); };
+  // ~15 desenhos por segundo parado; todos, com o dedo na tela (bateria)
+  let ult = 0, espera = 0; const desenhar0 = rack.desenhar.bind(rack); rack.desenhar = () => { ult = performance.now(); cabosDoModulo(); desenhar0(); };
+  const redesenhar0 = rack.redesenhar.bind(rack);
+  rack.redesenhar = () => { if (rack.pedido) return; const falta = 60 - (performance.now() - ult);
+    if (g || falta <= 0) return redesenhar0();
+    espera ||= setTimeout(() => { espera = 0; redesenhar0(); }, falta); };
   // o dedo: alvo maior
   rack.jackEm = (p) => { let mj = null, md = 24 / z; for (const j of rack.jacks.values()) { if (j.fora) continue; const d = Math.hypot(p.x - j.x, p.y - j.y); if (d < md) { md = d; mj = j; } } return mj; };
   const baixa0 = rack.baixa.bind(rack), move0 = rack.move.bind(rack), sobe0 = rack.sobe.bind(rack);
-  let g = null;
   rack.baixa = (e) => {
     if (e.pointerType === 'mouse') return baixa0(e);
     if (!e.isPrimary) return;
@@ -164,6 +169,11 @@ export default function movel(rack, contexto, estado) {
   const motor = () => { const c = contexto(), e = estado(); if (!c) return; const parar = (e.espera || document.hidden) && !(e.rec >= 0);
     if (parar && c.state === 'running') setTimeout(() => { const k = estado(); if ((k.espera || document.hidden) && !(k.rec >= 0)) c.suspend(); }, 150); else if (!parar && c.state === 'suspended') c.resume(); };
   document.addEventListener('visibilitychange', motor); setInterval(motor, 400);
+  // TESTE: a taxa do som (48 kHz é a de sempre). Vale ao reabrir a página
+  const CH = 'rasgoModularTeste.taxa', le = () => { try { return +localStorage.getItem(CH) || 48; } catch { return 48; } }, T = [48, 32, 24];
+  if (le() !== 48) window.__taxaSom = le() * 1000;
+  const som = bt('m-som', `SOM ${le()} kHz`, 'Taxa do som (teste)'); gr[gr.length - 1].append(som);
+  som.onclick = () => { try { localStorage.setItem(CH, T[(T.indexOf(le()) + 1) % 3]); } catch { /* sem armazenamento */ } location.reload(); };
   window.__movel = { estado: () => ({ modo, atual: rack.porId?.get(atual)?.tipo, pend: pend && nomeJack(pend), z, n: visiveis().length, escala: rack.escala }), rack };
   rack.layout();
 }
