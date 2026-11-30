@@ -267,7 +267,7 @@
 </div>
 <script type="module">
 import { Rack, corFamilia } from './rack.js';
-import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js';
+import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js?v=2';
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 let ctx = null, no = null, bytes = null, modulo = null, local = null;   // local: o motor na página (marca, catálogo, banco)
@@ -275,7 +275,7 @@ const rack = new Rack($('rack'), $('rolagem'));
 // CELULAR E TABLET: toque como entrada principal E tela pequena. No computador
 // o movel.js nem é baixado (autor: o layout do computador fica como está)
 const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
-if (MOVEL) import('./movel.js').then((m) => m.default(rack, () => ctx, () => est, W));
+if (MOVEL) import('./movel.js?v=2').then((m) => m.default(rack, () => ctx, () => est, W));
 // o texto da caixa do valor, do motor da página (a mesma regra do app)
 rack.textoValor = (w, v) => {
   if (!local) return '';
@@ -428,7 +428,7 @@ async function instanciar() {
 async function ligar() {
   if (no) return;
   ctx ||= new AudioContext();
-  await ctx.audioWorklet.addModule('rasgo-worklet.js');
+  await ctx.audioWorklet.addModule('rasgo-worklet.js?v=2');
   const n = new AudioWorkletNode(ctx, 'rasgo', { numberOfInputs: 1, outputChannelCount: [2] });
   n.connect(ctx.destination);
   await new Promise(ok => {

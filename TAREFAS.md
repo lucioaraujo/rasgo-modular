@@ -176,6 +176,11 @@ pelo `git log` e pela conversa.
   roda, o motor não responde. Autor: "não invente muito, faça o essencial".
   TESTE 8: motor compilado uma vez (o módulo vai ao worklet), toque durante a
   carga tratado, memória de teste nova. Diagnóstico e recomeço retirados.
+  **Celular PUBLICADO em /play (30/11):** autor, no Android: "tocou pode
+  publicar". Computador: 11 capturas idênticas, gestos e REC conferidos.
+  Arquivos novos com `?v=2` (cache). Pendente: calor e taxa do som a escolher;
+  apagar /play-teste depois que ele confirmar /play no aparelho; iPhone nunca
+  testado.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
   `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por

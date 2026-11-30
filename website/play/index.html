@@ -267,11 +267,15 @@
 </div>
 <script type="module">
 import { Rack, corFamilia } from './rack.js';
-import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js';
+import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js?v=2';
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
+let ctx = null, no = null, bytes = null, modulo = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
+// CELULAR E TABLET: toque como entrada principal E tela pequena. No computador
+// o movel.js nem é baixado (autor: o layout do computador fica como está)
+const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
+if (MOVEL) import('./movel.js?v=2').then((m) => m.default(rack, () => ctx, () => est, W));
 // o texto da caixa do valor, do motor da página (a mesma regra do app)
 rack.textoValor = (w, v) => {
   if (!local) return '';
@@ -395,8 +399,8 @@ fetch('rasgo.wasm').then(r => r.arrayBuffer()).then(async (b) => {
   if (q.has('abrir')) sobrepor(q.get('abrir'));
   const wp = e.rw_wordmark(), u8 = new Uint8Array(e.memory.buffer); let fim = wp; while (u8[fim]) fim++;
   $('logo').innerHTML = `<path fill="#d8dde6" d="${new TextDecoder().decode(u8.slice(wp, fim))}"/>`;
-  aviso(W('pronto'), 1e9);
-  if (!q.has('previa')) mostrarAntes();
+  if (!partida) aviso(W('pronto'), 1e9);   // quem tocou durante a carga já deu a partida
+  if (!q.has('previa') && !no) mostrarAntes();
   if (q.has('auto')) tocar();
   if (q.has('previa')) previa().catch((x) => aviso('Erro na prévia: ' + x + ' ' + (x.stack || '').split('\n')[1], 1e9));
 }).catch(() => aviso(W('semWasm'), 1e9));
@@ -413,21 +417,25 @@ async function instanciar() {
     if (n === 'fd_write') { const v = new DataView(mem.buffer); let s = 0;
       for (let k = 0; k < a[2]; k++) s += v.getUint32(a[1] + 8 * k + 4, true); v.setUint32(a[3], s, true); }
     return 0; } });
-  const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: stub, env: stub });
+  // compilado uma vez só: o som recebe o mesmo módulo (no celular, compilar
+  // 4,8 MB duas vezes ao mesmo tempo é pesado)
+  modulo ||= await WebAssembly.compile(bytes);
+  const instance = await WebAssembly.instantiate(modulo, { wasi_snapshot_preview1: stub, env: stub });
   const e = instance.exports; mem = e.memory; if (e._initialize) e._initialize();
   return e;
 }
 
 async function ligar() {
-  if (ctx) return;
-  ctx = new AudioContext();
-  await ctx.audioWorklet.addModule('rasgo-worklet.js');
+  if (no) return;
+  ctx ||= new AudioContext();
+  await ctx.audioWorklet.addModule('rasgo-worklet.js?v=2');
   const n = new AudioWorkletNode(ctx, 'rasgo', { numberOfInputs: 1, outputChannelCount: [2] });
   n.connect(ctx.destination);
   await new Promise(ok => {
     n.port.onmessage = (ev) => {
       const m = ev.data;
       if (m.tipo === 'pronto') ok();
+      if (m.tipo === 'erro') aviso('SOM: ' + m.texto, 1e9);
       // seed nova, DESFAZ, REPOR, ABRIR: patch novo; 'rack': os cabos mudaram;
       // 'redesenho': o mesmo patch com outra vista (o COMPACTO)
       if (m.tipo === 'seed' || m.tipo === 'patch' || m.tipo === 'rack' || m.tipo === 'redesenho') {
@@ -458,7 +466,7 @@ async function ligar() {
       if (m.tipo === 'nada' && m.acao === 'desfazer') aviso(W('nadaDesfazer'));
       if (m.tipo === 'nada' && m.acao === 'abrir') aviso(W('abrirFalhou'));
     };
-    n.port.postMessage({ tipo: 'wasm', bytes });
+    n.port.postMessage({ tipo: 'wasm', modulo });
   });
   no = n;
   // (rack.enviar continua na fila até a seed ser montada: ver tocar1)
@@ -477,6 +485,10 @@ async function ligar() {
 // está aberta e desmarca ao fechar normalmente; se a marca já estava lá, a
 // sessão anterior caiu — e o patch dela (ÚLTIMA, MEU PATCH) pode ser a
 // causa: abre sem cabos, com aviso
+// no celular o sistema fecha abas em segundo plano, e isso não é queda:
+// escondida, a aba conta como fechada. Queda com a aba à vista abre a SEED,
+// com cabos (o patch guardado pode ser a causa; autor, 30/11/2026)
+if (MOVEL) document.addEventListener('visibilitychange', () => guardar('aberta', document.hidden ? '0' : '1'));
 const caiu = ler('aberta') === '1';
 guardar('aberta', '1');
 addEventListener('pagehide', () => guardar('aberta', '0'));
@@ -484,7 +496,7 @@ function mostrarAntes() {
   const e = local;
   e.rw_iniciar(48000);
   e.rw_compacto(compacto ? 1 : 0);
-  const modo = caiu ? 'uncabled' : (ler('abre') || 'seed');
+  const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');
   const guardado = modo === 'init' ? ler('init') : modo === 'last' ? ler('sessao') : null;
   let aberto = false;
   if (guardado) {
@@ -516,9 +528,11 @@ function tocar() {
 async function tocar1() {
   const s = seedValida() || '4303935450909092226';
   aviso(W('montando'), 1e9);
+  ctx ||= new AudioContext();   // dentro do gesto
+  for (let k = 0; !local && k < 600; k++) await new Promise((r) => setTimeout(r, 100));   // o toque veio antes do motor
   await ligar();
   await ctx.resume();
-  const modo = caiu ? 'uncabled' : (ler('abre') || 'seed');
+  const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');
   const guardado = modo === 'init' ? ler('init') : modo === 'last' ? ler('sessao') : null;
   if (guardado) no.port.postMessage({ tipo: 'abrir', texto: guardado });
   else {
@@ -529,7 +543,7 @@ async function tocar1() {
   for (const msg of fila.splice(0)) no.port.postMessage(msg);
   rack.enviar = (msg) => no.port.postMessage(msg);
   est.avisoAte = 0; mostrarLearn();
-  if (caiu && (ler('abre') === 'init' || ler('abre') === 'last')) aviso(tx('startNoteSafe'), 12000);
+  if (caiu && !MOVEL && (ler('abre') === 'init' || ler('abre') === 'last')) aviso(tx('startNoteSafe'), 12000);
   syncCabecalho();
 }
 
@@ -813,6 +827,8 @@ $('paleta').addEventListener('pointerup', async (ev) => {
   if (!no) await tocar();
   no.port.postMessage({ tipo: 'adicionar', modulo: t });
 });
+// rolar a lista com o dedo cancela o gesto: nada fica pendurado
+$('paleta').addEventListener('pointercancel', () => { puxando = null; rack.fantasma = null; rack.redesenhar(); });
 // o módulo arrastado pelo título acende a paleta quando passa sobre ela
 addEventListener('pointermove', (ev) => {
   $('paleta').classList.toggle('alvo', rack.gesto?.tipo === 'modulo' && rack.gesto.movido && sobre($('paleta'), ev));

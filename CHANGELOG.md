@@ -9,6 +9,9 @@ pronto.
 
 ## Não publicado (desde a v0.1.15)
 
+- **Página de tocar no celular e no tablet** (`apps/web/movel.js`): vista
+  geral, um módulo por vez, cabos por toque, lista em gaveta, motor que para
+  em ESPERA. No computador, o layout é o mesmo.
 - **ESPERA no navegador**: as caudas do MASTER terminam em zero
   (`OutputStage::flushTails`). Sem FTZ, em silêncio, o custo do patch ia de
   19% a 54% de um núcleo. O som é o mesmo.
