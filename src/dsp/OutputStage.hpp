@@ -283,6 +283,17 @@ public:
         r = orr;
     }
 
+    // As caudas dos filtros terminam em zero: uma vez por bloco, o que ficou
+    // abaixo de 1e-20 (−400 dB) vira 0. No navegador não há FTZ
+    // (`Denormals.hpp`): em silêncio estes estados entravam nos números
+    // desnormalizados e o MASTER ia de 2% a 39% de um núcleo (30/11/2026).
+    void flushTails() noexcept {
+        const auto z = [](float& v) { if (std::fabs(v) < 1e-20f) v = 0.0f; };
+        for (float* v : {&dcXl_, &dcYl_, &dcXr_, &dcYr_, &env_, &bandEnv_, &totalEnv_,
+                         &bodyCut_, &shelfLpL_, &shelfLpR_}) z(*v);
+        for (TptSvf2* f : {&ultraL_, &ultraR_, &bandLo_, &bandMid_, &bandHi_}) { z(f->ic1_); z(f->ic2_); }
+    }
+
     // telemetria — leia e zere no intervalo do bloco/UI (não RT-crítico)
     float gainReductionDb() const noexcept { return grDb_; }
     // quanto o governador de corpo está atenuando o agudo (dB de shelf)

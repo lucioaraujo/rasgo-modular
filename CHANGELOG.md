@@ -7,6 +7,12 @@ pronto.
 
 ---
 
+## Não publicado (desde a v0.1.15)
+
+- **ESPERA no navegador**: as caudas do MASTER terminam em zero
+  (`OutputStage::flushTails`). Sem FTZ, em silêncio, o custo do patch ia de
+  19% a 54% de um núcleo. O som é o mesmo.
+
 ## v0.1.15 — 2026-11-29
 
 > **English summary.** Fixes a v0.1.14 defect in the application and the DAW

@@ -136,6 +136,8 @@ public:
 
             // MUTE — rampa suave no fader, antes da proteção de saída
             muteGain_ += (muteTarget - muteGain_) * (1.0f - muteCoef_);
+            // a rampa chega a zero de verdade, a −180 dB (ver `flushTails`)
+            if (muteTarget == 0.0f && muteGain_ < 1e-9f) muteGain_ = 0.0f;
             l *= muteGain_;
             r *= muteGain_;
 
@@ -158,6 +160,7 @@ public:
             const float mag = std::fabs(l) > std::fabs(r)
                 ? std::fabs(l) : std::fabs(r);
             peak_ = mag > peak_ ? mag : peak_ * peakDecay_;
+            if (peak_ < 1e-20f) peak_ = 0.0f;
 
             if (channels >= 2) {
                 out.at(0, frame) = l;
@@ -170,6 +173,7 @@ public:
             for (std::size_t ch = 0; ch < level.channels(); ++ch)
                 level.at(ch, frame) = peak_ > 1.0f ? 1.0f : peak_;
         }
+        out_.flushTails();
     }
 
     // ---- tap `pre-safety` ------------------------------------------
