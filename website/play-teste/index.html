@@ -273,7 +273,7 @@ const q = new URLSearchParams(location.search);
 let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
 // celular e tablet: toque como entrada principal E tela pequena; no computador nem é baixado
-if (matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024) import('./movel.js').then((m) => m.default(rack));
+if (matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024) import('./movel.js').then((m) => m.default(rack, () => ctx, () => est));
 // o texto da caixa do valor, do motor da página (a mesma regra do app)
 rack.textoValor = (w, v) => {
   if (!local) return '';

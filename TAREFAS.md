@@ -148,6 +148,14 @@ pelo `git log` e pela conversa.
   saídas cobria jacks e nomes; corrigido na **v0.1.15, publicada em 29/11** com o
   VCV 2.1.1 e a página. Formato do manual aprovado: lotes de 10, o autor
   escuta cada lote antes do site.
+  **Celular, /play-teste (30/11, Android + Chrome do autor):** cabos no módulo
+  aberto e faixa de ligações feitos. Relatos dele: DESCABEIA e ESPERA não
+  respondem (NÃO reproduzido em telefone simulado; causa desconhecida) e o
+  aparelho esquenta. **Achado no motor web, vale também no computador:** em
+  ESPERA o custo sobe de 29% para até 75% de um núcleo (i5-6500; mediana 66%,
+  12 medidas intercaladas). Hipótese: denormais (o wasm não os zera); falta
+  confirmar no DSP. A 24 kHz o custo cai a 16%. Na prova, ESPERA e aba
+  escondida suspendem o áudio. Botões de zoom não fazem efeito no celular.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
   `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por
