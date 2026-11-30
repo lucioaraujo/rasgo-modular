@@ -160,8 +160,9 @@ pelo `git log` e pela conversa.
   aquecer" e depois "esquenta ainda". Hipótese dos denormais CONFIRMADA fora do
   navegador (sem FTZ: 19% → 54% em ESPERA, 37 pontos no MASTER) e corrigida em
   `OutputStage::flushTails` + rampa do mute (30 s em ESPERA perto de 20%).
-  Cinco seeds idênticas byte a byte, suíte 139/139; sem push do motor. Falta
-  recompilar o wasm e medir lá. Custo por taxa (PC): 48 kHz 29%, 32 20%,
+  Cinco seeds idênticas byte a byte, suíte 139/139. Autor: "ok pode publicar".
+  No wasm publicado: ESPERA 63% → 30% (mediana), som idêntico em 5 seeds.
+  Queda no celular: autor "ok" para abrir com cabos (só no /play-teste). Custo por taxa (PC): 48 kHz 29%, 32 20%,
   24 15%; -O3/SIMD só 28 → 26. O /play-teste tem o botão SOM 48/32/24 e
   desenha a ~15/s sem o dedo na tela. Espera: o autor comparar no aparelho.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,

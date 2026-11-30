@@ -479,6 +479,11 @@ async function ligar() {
 // está aberta e desmarca ao fechar normalmente; se a marca já estava lá, a
 // sessão anterior caiu — e o patch dela (ÚLTIMA, MEU PATCH) pode ser a
 // causa: abre sem cabos, com aviso
+// no celular (autor, 30/11: "ok"): o sistema fecha abas em segundo plano, e
+// isso não é queda; escondida, a aba conta como fechada. Queda com a aba à
+// vista abre a SEED, com cabos (o patch guardado pode ser a causa)
+const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
+if (MOVEL) document.addEventListener('visibilitychange', () => guardar('aberta', document.hidden ? '0' : '1'));
 const caiu = ler('aberta') === '1';
 guardar('aberta', '1');
 addEventListener('pagehide', () => guardar('aberta', '0'));
@@ -486,7 +491,7 @@ function mostrarAntes() {
   const e = local;
   e.rw_iniciar(48000);
   e.rw_compacto(compacto ? 1 : 0);
-  const modo = caiu ? 'uncabled' : (ler('abre') || 'seed');
+  const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');
   const guardado = modo === 'init' ? ler('init') : modo === 'last' ? ler('sessao') : null;
   let aberto = false;
   if (guardado) {
@@ -520,7 +525,7 @@ async function tocar1() {
   aviso(W('montando'), 1e9);
   await ligar();
   await ctx.resume();
-  const modo = caiu ? 'uncabled' : (ler('abre') || 'seed');
+  const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');
   const guardado = modo === 'init' ? ler('init') : modo === 'last' ? ler('sessao') : null;
   if (guardado) no.port.postMessage({ tipo: 'abrir', texto: guardado });
   else {
@@ -531,7 +536,7 @@ async function tocar1() {
   for (const msg of fila.splice(0)) no.port.postMessage(msg);
   rack.enviar = (msg) => no.port.postMessage(msg);
   est.avisoAte = 0; mostrarLearn();
-  if (caiu && (ler('abre') === 'init' || ler('abre') === 'last')) aviso(tx('startNoteSafe'), 12000);
+  if (caiu && !MOVEL && (ler('abre') === 'init' || ler('abre') === 'last')) aviso(tx('startNoteSafe'), 12000);
   syncCabecalho();
 }
 
