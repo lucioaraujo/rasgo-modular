@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TESTE celular — Rasgo Modular</title>
+<title>TESTE 8 — Rasgo Modular</title>
 <meta name="description" content="O Rasgo Modular inteiro no navegador: um patch de seed já montado, 105 módulos, cabos, VARIA, LEARN e gravação. Clique e toque." />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="../assets/identity/favicon.svg" type="image/svg+xml" />
@@ -265,33 +265,17 @@
       <span id="b-dica"></span></div>
   </div>
 </div>
-<script>
-// DIAGNÓSTICO (só na página de teste): nada sai do aparelho
-(() => { const D = window.__D = { err: [], ctx: [], msg: {}, res: '-' }, A = window.AudioContext, N = window.AudioWorkletNode, t0 = performance.now();
-  const er = (x) => { if (D.err.length < 4) D.err.push(String(x && (x.message || x)).slice(0, 110)); };
-  addEventListener('error', (e) => er(e.message || ('arquivo ' + (e.target && (e.target.src || e.target.href)))), true); addEventListener('unhandledrejection', (e) => er(e.reason));
-  let antes = '-'; try { antes = localStorage.getItem('rasgoModularTeste.taxa') || '48'; } catch (e) { er(e); }
-  let ver = '?'; const m = /Chrome\/(\d+)/.exec(navigator.userAgent); if (m) ver = m[1];
-  if (A) window.AudioContext = class extends A { constructor(...a) { super(...a); D.ctx.push(this); const r = this.resume.bind(this); this.resume = () => { D.res = 'pedido'; return r().then((x) => { D.res = 'ok'; return x; }, (e) => { D.res = 'recusado ' + e.name; throw e; }); }; } };
-  if (N) window.AudioWorkletNode = class extends N { constructor(...a) { super(...a); this.onprocessorerror = () => er('o motor de som caiu (processorerror)'); this.port.addEventListener('message', (e) => { const k = e.data && e.data.tipo; D.msg[k] = (D.msg[k] || 0) + 1; if (k === 'quadro') { D.vu = e.data.vu; } }); } };
-  addEventListener('DOMContentLoaded', () => { const d = document.createElement('pre'); d.id = 'diag'; d.style.cssText = 'position:fixed;left:6px;right:6px;bottom:112px;z-index:40;margin:0;padding:6px 8px;background:#000c;color:#fff;font:12px/1.35 monospace;white-space:pre-wrap;pointer-events:none;border:1px solid #888'; document.body.append(d);
-    let q0 = 0, c0 = 0, pico = 0; setInterval(() => { const c = D.ctx[D.ctx.length - 1], q = D.msg.quadro || 0, dq = q - q0; q0 = q; const t = c ? c.currentTime : 0, dt = t - c0; c0 = t; pico = Math.max(D.vu || 0, pico * 0.7); const at = navigator.userActivation;
-      d.textContent = 'TESTE 7 · Chrome ' + ver + ' · taxa guardada ' + antes + '\n' + (c ? 'som ' + c.state + ' · ' + c.sampleRate + ' Hz · relógio +' + dt.toFixed(1) + 's · retomar ' + D.res + ' · contextos ' + D.ctx.length : 'som NÃO criado · toque ' + (at ? (at.hasBeenActive ? 'sim' : 'não') : '?')) + '\nmotor ' + dq + '/s · pronto ' + (D.msg.pronto || 0) + ' · patch ' + ((D.msg.seed || 0) + (D.msg.patch || 0) + (D.msg.rack || 0)) + ' · nível ' + pico.toFixed(3) + ' · worklet ' + (N ? 'sim' : 'NÃO') + (window.__D.extra ? ' · ' + window.__D.extra() : '') + (D.err.length ? '\nERRO ' + D.err.join(' | ') : ''); }, 1000); });
-})();
-</script>
 <script type="module">
-import { Rack, corFamilia } from './rack.js?v=7';
-import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js?v=7';
+import { Rack, corFamilia } from './rack.js?v=8';
+import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js?v=8';
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
-// TESTE: joga fora o som e começa outro, dentro do toque
-window.__reinicia = () => { try { ctx?.close(); } catch { /* já fechado */ } ctx = null; no = null; partida = null; return tocar(); };
+let ctx = null, no = null, bytes = null, modulo = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
 // CELULAR E TABLET: toque como entrada principal E tela pequena. No computador
 // o movel.js nem é baixado (autor: o layout do computador fica como está)
 const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
-if (MOVEL) import('./movel.js?v=7').then((m) => m.default(rack, () => ctx, () => est, W));
+if (MOVEL) import('./movel.js?v=8').then((m) => m.default(rack, () => ctx, () => est, W));
 // o texto da caixa do valor, do motor da página (a mesma regra do app)
 rack.textoValor = (w, v) => {
   if (!local) return '';
@@ -317,8 +301,8 @@ rack.layout();
 // ---- estado do cabeçalho ------------------------------------------------
 const est = { seed: $('seed').value, cabos: 0, espera: false, variaOn: true, variaAmt: 1,
               volume: 0.7, avisoAte: 0, aviso: '' };
-const guardar = (k, v) => { try { localStorage.setItem('rasgoModularTeste.' + k, v); } catch { /* sem armazenamento */ } };
-const ler = (k) => { try { return localStorage.getItem('rasgoModularTeste.' + k); } catch { return null; } };
+const guardar = (k, v) => { try { localStorage.setItem('rasgoModularT8.' + k, v); } catch { /* sem armazenamento */ } };
+const ler = (k) => { try { return localStorage.getItem('rasgoModularT8.' + k); } catch { return null; } };
 
 // ---- os idiomas ----------------------------------------------------------
 // Os textos do app vêm do motor (`rw_textos`, UiLanguage.hpp); os da página,
@@ -404,7 +388,7 @@ function syncCabecalho() {
 }
 
 // ---- o motor ------------------------------------------------------------
-fetch('../play/rasgo.wasm?v=7').then(r => r.arrayBuffer()).then(async (b) => {
+fetch('../play/rasgo.wasm').then(r => r.arrayBuffer()).then(async (b) => {
   bytes = b;
   // a marca RASGO do cabeçalho vem do motor (o mesmo vetor dos painéis)
   const e = local = await instanciar();
@@ -415,8 +399,8 @@ fetch('../play/rasgo.wasm?v=7').then(r => r.arrayBuffer()).then(async (b) => {
   if (q.has('abrir')) sobrepor(q.get('abrir'));
   const wp = e.rw_wordmark(), u8 = new Uint8Array(e.memory.buffer); let fim = wp; while (u8[fim]) fim++;
   $('logo').innerHTML = `<path fill="#d8dde6" d="${new TextDecoder().decode(u8.slice(wp, fim))}"/>`;
-  aviso(W('pronto'), 1e9);
-  if (!q.has('previa')) mostrarAntes();
+  if (!partida) aviso(W('pronto'), 1e9);   // quem tocou durante a carga já deu a partida
+  if (!q.has('previa') && !no) mostrarAntes();
   if (q.has('auto')) tocar();
   if (q.has('previa')) previa().catch((x) => aviso('Erro na prévia: ' + x + ' ' + (x.stack || '').split('\n')[1], 1e9));
 }).catch(() => aviso(W('semWasm'), 1e9));
@@ -433,22 +417,25 @@ async function instanciar() {
     if (n === 'fd_write') { const v = new DataView(mem.buffer); let s = 0;
       for (let k = 0; k < a[2]; k++) s += v.getUint32(a[1] + 8 * k + 4, true); v.setUint32(a[3], s, true); }
     return 0; } });
-  const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: stub, env: stub });
+  // compilado uma vez só: o som recebe o mesmo módulo (no celular, compilar
+  // 4,8 MB duas vezes ao mesmo tempo é pesado)
+  modulo ||= await WebAssembly.compile(bytes);
+  const instance = await WebAssembly.instantiate(modulo, { wasi_snapshot_preview1: stub, env: stub });
   const e = instance.exports; mem = e.memory; if (e._initialize) e._initialize();
   return e;
 }
 
 async function ligar() {
-  if (ctx) return;
-  window.__D.extra = () => 'espera ' + (est.espera ? 'LIGADA' : 'não') + ' · volume ' + (est.volume ?? '?');
-  ctx = new AudioContext();
-  await ctx.audioWorklet.addModule('rasgo-worklet.js?v=7');
+  if (no) return;
+  ctx ||= new AudioContext();
+  await ctx.audioWorklet.addModule('rasgo-worklet.js?v=8');
   const n = new AudioWorkletNode(ctx, 'rasgo', { numberOfInputs: 1, outputChannelCount: [2] });
   n.connect(ctx.destination);
   await new Promise(ok => {
     n.port.onmessage = (ev) => {
       const m = ev.data;
       if (m.tipo === 'pronto') ok();
+      if (m.tipo === 'erro') aviso('SOM: ' + m.texto, 1e9);
       // seed nova, DESFAZ, REPOR, ABRIR: patch novo; 'rack': os cabos mudaram;
       // 'redesenho': o mesmo patch com outra vista (o COMPACTO)
       if (m.tipo === 'seed' || m.tipo === 'patch' || m.tipo === 'rack' || m.tipo === 'redesenho') {
@@ -479,7 +466,7 @@ async function ligar() {
       if (m.tipo === 'nada' && m.acao === 'desfazer') aviso(W('nadaDesfazer'));
       if (m.tipo === 'nada' && m.acao === 'abrir') aviso(W('abrirFalhou'));
     };
-    n.port.postMessage({ tipo: 'wasm', bytes });
+    n.port.postMessage({ tipo: 'wasm', modulo });
   });
   no = n;
   // (rack.enviar continua na fila até a seed ser montada: ver tocar1)
@@ -541,6 +528,8 @@ function tocar() {
 async function tocar1() {
   const s = seedValida() || '4303935450909092226';
   aviso(W('montando'), 1e9);
+  ctx ||= new AudioContext();   // dentro do gesto
+  for (let k = 0; !local && k < 600; k++) await new Promise((r) => setTimeout(r, 100));   // o toque veio antes do motor
   await ligar();
   await ctx.resume();
   const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');

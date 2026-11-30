@@ -172,6 +172,10 @@ pelo `git log` e pela conversa.
   no Android ANTES de publicar em /play. Também: ✕, lista, zoom, 4 línguas.
   Computador idêntico em 11 capturas (4 línguas) e não baixa o movel.js.
   Manual: "3) ok" (lote 1 aprovado; fazer en/fr/es e o lote 2).
+  **Som no Android (30/11):** faixa dele: "Sem som (running 48000)": o contexto
+  roda, o motor não responde. Autor: "não invente muito, faça o essencial".
+  TESTE 8: motor compilado uma vez (o módulo vai ao worklet), toque durante a
+  carga tratado, memória de teste nova. Diagnóstico e recomeço retirados.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
   `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por

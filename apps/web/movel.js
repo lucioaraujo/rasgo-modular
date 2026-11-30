@@ -184,7 +184,7 @@ export default function movel(rack, contexto, estado, W) {
     if (parar) { rodaDesde = 0; if (c.state === 'running') setTimeout(() => { const k = estado(); if ((document.hidden || (k.espera && performance.now() > acordado)) && !(k.rec >= 0)) c.suspend(); }, 150); }
     else { rodaDesde ||= t; if (c.state !== 'running' && c.state !== 'closed') c.resume().catch(() => {}); }
     const mudo = !parar && !e.espera && t - Math.max(rodaDesde, quadroEm) > 2500;
-    const diz = e.espera ? W('mEspera') : mudo ? `${W('mSemSom')}  (${c.state} ${c.sampleRate})` : '';
+    const diz = e.espera ? W('mEspera') : mudo && !quadroEm ? (/^SOM:/.test(e.aviso) ? e.aviso : W('montando')) : mudo ? `${W('mSemSom')}  (${c.state} ${c.sampleRate})` : '';
     if (som.textContent !== diz) { som.textContent = diz; som.classList.toggle('tem', !!diz); } };
   som.onclick = () => { if (estado().espera) $('[data-acao=espera]').click(); motor(); };
   $('header').addEventListener('click', (e) => { if (e.target.closest('button[data-acao]') && estado().espera) { acordado = performance.now() + 1500; motor(); } });

@@ -74,7 +74,8 @@ class RasgoProcessor extends AudioWorkletProcessor {
     this.nc = 0;
     this.quadro = 0;   // blocos desde o último quadro mandado à página
     this.visiveis = [];   // ids dos visores na tela (a página diz quais)
-    this.port.onmessage = (ev) => this.mensagem(ev.data);
+    this.port.onmessage = (ev) => this.mensagem(ev.data).catch((x) => this.port.postMessage({ tipo: 'erro', texto: ev.data?.tipo + ': ' + (x?.message || x) }));
+    this.port.onmessageerror = () => this.port.postMessage({ tipo: 'erro', texto: 'messageerror' });
   }
 
   async mensagem(m) {
@@ -88,7 +89,8 @@ class RasgoProcessor extends AudioWorkletProcessor {
         }
         return 0;
       } });
-      const { instance } = await WebAssembly.instantiate(m.bytes, { wasi_snapshot_preview1: stub, env: stub });
+      const r = await WebAssembly.instantiate(m.modulo || m.bytes, { wasi_snapshot_preview1: stub, env: stub });
+      const instance = r.instance || r;
       this.e = instance.exports;
       this.mem = this.e.memory;
       if (this.e._initialize) this.e._initialize();

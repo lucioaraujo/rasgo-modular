@@ -270,7 +270,7 @@ import { Rack, corFamilia } from './rack.js';
 import { web, temWeb, linguaInicial, ROTULO_LINGUA as ROTULO_L } from './textos.js';
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
-let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
+let ctx = null, no = null, bytes = null, modulo = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
 // CELULAR E TABLET: toque como entrada principal E tela pequena. No computador
 // o movel.js nem é baixado (autor: o layout do computador fica como está)
@@ -399,8 +399,8 @@ fetch('rasgo.wasm').then(r => r.arrayBuffer()).then(async (b) => {
   if (q.has('abrir')) sobrepor(q.get('abrir'));
   const wp = e.rw_wordmark(), u8 = new Uint8Array(e.memory.buffer); let fim = wp; while (u8[fim]) fim++;
   $('logo').innerHTML = `<path fill="#d8dde6" d="${new TextDecoder().decode(u8.slice(wp, fim))}"/>`;
-  aviso(W('pronto'), 1e9);
-  if (!q.has('previa')) mostrarAntes();
+  if (!partida) aviso(W('pronto'), 1e9);   // quem tocou durante a carga já deu a partida
+  if (!q.has('previa') && !no) mostrarAntes();
   if (q.has('auto')) tocar();
   if (q.has('previa')) previa().catch((x) => aviso('Erro na prévia: ' + x + ' ' + (x.stack || '').split('\n')[1], 1e9));
 }).catch(() => aviso(W('semWasm'), 1e9));
@@ -417,14 +417,17 @@ async function instanciar() {
     if (n === 'fd_write') { const v = new DataView(mem.buffer); let s = 0;
       for (let k = 0; k < a[2]; k++) s += v.getUint32(a[1] + 8 * k + 4, true); v.setUint32(a[3], s, true); }
     return 0; } });
-  const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: stub, env: stub });
+  // compilado uma vez só: o som recebe o mesmo módulo (no celular, compilar
+  // 4,8 MB duas vezes ao mesmo tempo é pesado)
+  modulo ||= await WebAssembly.compile(bytes);
+  const instance = await WebAssembly.instantiate(modulo, { wasi_snapshot_preview1: stub, env: stub });
   const e = instance.exports; mem = e.memory; if (e._initialize) e._initialize();
   return e;
 }
 
 async function ligar() {
-  if (ctx) return;
-  ctx = new AudioContext();
+  if (no) return;
+  ctx ||= new AudioContext();
   await ctx.audioWorklet.addModule('rasgo-worklet.js');
   const n = new AudioWorkletNode(ctx, 'rasgo', { numberOfInputs: 1, outputChannelCount: [2] });
   n.connect(ctx.destination);
@@ -432,6 +435,7 @@ async function ligar() {
     n.port.onmessage = (ev) => {
       const m = ev.data;
       if (m.tipo === 'pronto') ok();
+      if (m.tipo === 'erro') aviso('SOM: ' + m.texto, 1e9);
       // seed nova, DESFAZ, REPOR, ABRIR: patch novo; 'rack': os cabos mudaram;
       // 'redesenho': o mesmo patch com outra vista (o COMPACTO)
       if (m.tipo === 'seed' || m.tipo === 'patch' || m.tipo === 'rack' || m.tipo === 'redesenho') {
@@ -462,7 +466,7 @@ async function ligar() {
       if (m.tipo === 'nada' && m.acao === 'desfazer') aviso(W('nadaDesfazer'));
       if (m.tipo === 'nada' && m.acao === 'abrir') aviso(W('abrirFalhou'));
     };
-    n.port.postMessage({ tipo: 'wasm', bytes });
+    n.port.postMessage({ tipo: 'wasm', modulo });
   });
   no = n;
   // (rack.enviar continua na fila até a seed ser montada: ver tocar1)
@@ -524,6 +528,8 @@ function tocar() {
 async function tocar1() {
   const s = seedValida() || '4303935450909092226';
   aviso(W('montando'), 1e9);
+  ctx ||= new AudioContext();   // dentro do gesto
+  for (let k = 0; !local && k < 600; k++) await new Promise((r) => setTimeout(r, 100));   // o toque veio antes do motor
   await ligar();
   await ctx.resume();
   const modo = caiu ? (MOVEL ? 'seed' : 'uncabled') : (ler('abre') || 'seed');
