@@ -16,4 +16,4 @@ Entrées : IN reçoit le son, FC déplace la coupure à un volt par octave, Q d�
 1. Branchez la sortie SAW d'un OSC dans IN, LP4 dans un VCA et le VCA dans le MIXER. Réglez CUT vers 200 Hz.
 2. Montez RESO avec COMP à 1 : le pic chante et les basses restent. Baissez COMP et écoutez les basses s'effondrer.
 3. Mettez DIODO à 1, RESO à 0,85 et DRIVE à 0,6, avec une enveloppe courte sur FC : la basse acide.
-4. Débranchez IN, mettez RESO à 1 et branchez la hauteur d'un QUANTIZER dans FC : l'échelle joue la mélodie comme un oscillateur.
+4. Pendant que le son passe encore, mettez RESO à 1 ; débranchez seulement alors IN et branchez la hauteur d'un QUANTIZER dans FC : l'échelle joue la mélodie comme un oscillateur.

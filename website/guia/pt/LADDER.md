@@ -16,4 +16,4 @@ Entradas: IN recebe o som, FC move o corte em 1 volt por oitava, Q move a resson
 1. Ligue a saída SAW de um OSC em IN, LP4 num VCA e o VCA no MIXER. Ponha CUT perto de 200 Hz.
 2. Suba RESO com COMP em 1: o pico canta e o grave fica. Baixe COMP e ouça o grave afundar.
 3. Ponha DIODO em 1, RESO em 0,85 e DRIVE em 0,6, com um envelope curto em FC: o baixo ácido.
-4. Tire o cabo de IN, ponha RESO em 1 e ligue a altura de um QUANTIZER em FC: a escada toca a melodia como um oscilador.
+4. Com o som ainda passando, ponha RESO em 1; só então tire o cabo de IN e ligue a altura de um QUANTIZER em FC: a escada toca a melodia como um oscilador.

@@ -181,6 +181,14 @@ pelo `git log` e pela conversa.
   Arquivos novos com `?v=2` (cache). Pendente: calor e taxa do som a escolher;
   apagar /play-teste depois que ele confirmar /play no aparelho; iPhone nunca
   testado.
+  **Manual, lote 2 (1/12), pt, à espera da escuta:** STRING, DRUM, WAVETABLE,
+  LPG, LADDER, VCA4, FUNCTION, LOGIC, TURING, SPRING em `.local-build/lote2/`
+  (8840); gerador `scratch/manual/lote2.py`. Textos novos só na cópia.
+  **STRING, defeito do DSP (decisão do autor):** `excite()` usa a amostra
+  anterior em vez da atrasada por POS; o POS quase não age. Conserto proposto:
+  pente circular no laço, sem mexer na saturação. Medido: com golpe fraco os
+  vales vão a −24…−42 dB, com o golpe padrão a −8 (o tanh do laço os reenche);
+  nível igual, pico +2 dB; 2 de 10 seeds mudam. A/B em 8840/string/.
   **Manual, lote 1 PUBLICADO (1/12), 4 línguas:** `website/gerar_manual.py`,
   `manual_textos.py`, `patches/*.rmp`, `play/?patch=TIPO`. Ordem de geração:
   gerar_modulos, gerar_manual, seo, verificar. GAIN do cabo vai só até 2: o

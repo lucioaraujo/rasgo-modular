@@ -16,4 +16,4 @@ Inputs: IN takes the sound, FC moves the cutoff at one volt per octave, Q moves 
 1. Patch the SAW output of an OSC into IN, LP4 into a VCA and the VCA into the MIXER. Set CUT near 200 Hz.
 2. Raise RESO with COMP at 1: the peak sings and the bass stays. Lower COMP and hear the bass sink.
 3. Set DIODO to 1, RESO to 0.85 and DRIVE to 0.6, with a short envelope on FC: the acid bass.
-4. Unpatch IN, set RESO to 1 and patch the pitch of a QUANTIZER into FC: the ladder plays the melody like an oscillator.
+4. With the sound still passing, set RESO to 1; only then unpatch IN and patch the pitch of a QUANTIZER into FC: the ladder plays the melody like an oscillator.
