@@ -357,3 +357,22 @@ table.ref th { color: var(--ink); font-weight: 400; width: 30%; }
 .modulo details.tecnico td b { font-family: "DejaVu Sans Mono", monospace; font-size: .9em; }
 .modulo details.tecnico .nota { color: var(--muted); font-size: .85rem; }
 @media (max-width: 40rem) { .modulo details.tecnico table { min-width: 0; width: 100%; } }
+
+/* ---- a página de cada módulo (gerar_manual.py) ---- */
+.manual h1 { margin: .8rem 0 1rem; }
+.manual h1 small { font-size: .45em; color: var(--muted); letter-spacing: .06em; }
+.manual .vizinhos { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0 .8rem; border-bottom: 1px solid var(--line); }
+.manual .modulo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 2.4rem; border: 0; }
+.manual .modulo .texto { grid-column: 1; grid-row: 1; min-width: 0; }
+.manual .modulo .painel { grid-column: 2; grid-row: 1; margin: 0; align-self: start; }
+.manual .modulo figure.painel { float: none; max-width: none; width: auto; }
+.manual .modulo figure.painel img { height: 520px; width: auto; max-width: none; max-height: none; display: block; }
+.manual .exemplo { border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.manual .exemplo h4 { margin-top: 0; }
+.manual .cta-tocar a.segundo { background: none; border: 1px solid var(--line); color: inherit; }
+.manual .ligacoes td { padding: .3rem .8rem .3rem 0; }
+.pagina-modulo { margin: .2rem 0 .7rem; }
+@media (max-width: 60rem) {
+  .manual .modulo { display: block; }
+  .manual .modulo figure.painel img { height: auto; max-height: 420px; max-width: 100%; margin: 0 auto 1rem; }
+}

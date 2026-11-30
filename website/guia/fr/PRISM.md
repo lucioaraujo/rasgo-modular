@@ -16,4 +16,4 @@ Entrées : IN reçoit le son, DISP déplace la dispersion par CV. Sorties : OUT 
 1. Passez un DRUM dans le PRISM avec CURVE à 1, DISP à 200 ms et SPRD au maximum : chaque coup s'écoule du grave à l'aigu, d'un côté à l'autre.
 2. Mettez CURVE à −1 et comparez.
 3. Montez FDBK à 0,7, avec DISP à 80 ms et MIX à 0,6 : des échos colorés.
-4. Branchez un LFO lent dans DISP : l'arc-en-ciel respire.
+4. Branchez un FUNCTION lent dans DISP : l'arc-en-ciel respire.

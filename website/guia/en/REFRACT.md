@@ -15,4 +15,4 @@ Inputs: ANG gives the angle by CV, instead of the sweep, IDX adds to all the ind
 1. Patch TIR into a DRUM: the sweep passes the critical angle twice per cycle, and the DRUM marks each pass.
 2. Patch A2 and A4 into two FILTER cutoffs: the same ray gives two similar but different movements.
 3. Raise SHIM with RANGE near the critical angle: TIR becomes a mirage rhythm.
-4. Patch an LFO into IDX: the glass heats and cools, and the point of total reflection moves.
+4. Patch a FUNCTION into IDX: the glass heats and cools, and the point of total reflection moves.

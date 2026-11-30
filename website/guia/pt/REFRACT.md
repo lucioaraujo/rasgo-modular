@@ -15,4 +15,4 @@ Entradas: ANG dá o ângulo por CV, no lugar da varredura, IDX soma em todos os 
 1. Ligue TIR num DRUM: a varredura passa pelo ângulo crítico duas vezes por ciclo, e o DRUM marca cada passagem.
 2. Ligue A2 e A4 em dois cortes de FILTER: o mesmo raio dá dois movimentos parecidos e diferentes.
 3. Suba SHIM com RANGE perto do ângulo crítico: o TIR vira um ritmo de miragem.
-4. Ligue um LFO em IDX: o vidro esquenta e esfria, e o ponto da reflexão total anda.
+4. Ligue um FUNCTION em IDX: o vidro esquenta e esfria, e o ponto da reflexão total anda.

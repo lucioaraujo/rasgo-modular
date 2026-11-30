@@ -21,4 +21,4 @@ Entradas: IN recebe o sinal, MEM move o tempo do capacitor. Saídas: OUT é o si
 1. Passe uma voz pela VIA só com RES aberto: o som passa igual.
 2. Abra FALAN e gire CORPO: a voz ganha o corpo de uma caixa pequena ou grande.
 3. Feche tudo e abra só DIODO e CAP: um timbre roído, com memória.
-4. Ligue um LFO em IN e use a saída CAP para mover um filtro: a VIA também trata sinais de controle.
+4. Ligue um FUNCTION em IN e use a saída CAP para mover um filtro: a VIA também trata sinais de controle.

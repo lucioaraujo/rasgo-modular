@@ -14,5 +14,5 @@ Entradas: IN es el sonido, FOC mueve el foco en voltios por octava, BLUR se suma
 ## Experimente
 1. Conecte un DRUM a IN, FOCUS en 2000 y DEPTH pequeño: el chasquido queda nítido y el cuerpo se desenfoca.
 2. Ponga FOCUS en el grave: ahora el cuerpo queda nítido y el brillo se vuelve niebla.
-3. Conecte un LFO lento a FOC: la lente busca el foco, como una cámara.
+3. Conecte un FUNCTION lento a FOC: la lente busca el foco, como una cámara.
 4. Ponga una voz en IN y suba DEPTH despacio: el desenfoque retrocede hasta desaparecer.

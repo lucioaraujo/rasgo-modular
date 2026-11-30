@@ -14,5 +14,5 @@ Entrées : IN est le son, FOC bouge la mise au point en volts par octave, BLUR s
 ## Experimente
 1. Branchez un DRUM sur IN, FOCUS à 2000 et DEPTH petit : le claquement reste net et le corps se brouille.
 2. Mettez FOCUS dans le grave : maintenant le corps est net et la brillance devient brume.
-3. Branchez un LFO lent sur FOC : l’objectif cherche la mise au point, comme un appareil photo.
+3. Branchez un FUNCTION lent sur FOC : l’objectif cherche la mise au point, comme un appareil photo.
 4. Mettez une voix sur IN et montez DEPTH lentement : le flou recule jusqu’à disparaître.

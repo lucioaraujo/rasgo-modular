@@ -15,5 +15,5 @@ Entradas: IN recibe el sonido, KICK sacude el tanque, TENS mueve la tensión por
 ## Experimente
 1. Pase una voz por el SPRING con MIX en 0,4, DRIP alto y DAMP bajo: el sonido surf.
 2. Conecte un CLOCK lento a KICK: el tanque restalla solo.
-3. Conecte un LFO lento a TENS: el eco se desafina y gime.
+3. Conecte un FUNCTION lento a TENS: el eco se desafina y gime.
 4. Envíe WET a un canal propio del MIXER: el muelle se vuelve instrumento.

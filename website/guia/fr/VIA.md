@@ -21,4 +21,4 @@ Entrées : IN reçoit le signal, MEM déplace le temps du condensateur. Sorties 
 1. Passez une voix dans la VIA avec seulement RES ouvert : le son passe tel quel.
 2. Ouvrez FALAN et tournez CORPO : la voix prend le corps d'un petit ou d'un grand baffle.
 3. Fermez tout et n'ouvrez que DIODO et CAP : un timbre rongé, avec mémoire.
-4. Branchez un LFO dans IN et utilisez la sortie CAP pour déplacer un filtre : la VIA traite aussi les signaux de contrôle.
+4. Branchez un FUNCTION dans IN et utilisez la sortie CAP pour déplacer un filtre : la VIA traite aussi les signaux de contrôle.

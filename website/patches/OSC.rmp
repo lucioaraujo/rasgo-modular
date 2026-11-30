@@ -1,0 +1,11 @@
+rasgo-modular-patch 1
+node 0 OSC freq=110 drift=0 pw=0.3
+node 1 FUNCTION rate=0.15
+node 2 MIXER gain1=-6
+node 3 MASTER gain=-3 limit=1
+node 4 OUT
+cable 1:1 -> 0:2 gain=1 conductance=1 feedback=0 state=intact
+cable 0:3 -> 2:0 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3

@@ -14,6 +14,6 @@ Entradas: HEAT da un golpe de calor a todas, VOL y TEMP mueven volumen y tempera
 
 ## Experimente
 1. Conecte HIT a un DRUM con N en 3: un ritmo escaso e irregular. Suba N hasta 20: se vuelve un chisporroteo de choques.
-2. Conecte un LFO lento a VOL: cuando el pistón comprime, el ritmo se acelera y PRES sube.
+2. Conecte un FUNCTION lento a VOL: cuando el pistón comprime, el ritmo se acelera y PRES sube.
 3. Conecte X e Y al PAN y al corte de un FILTER: la partícula dibuja el timbre.
 4. Suba ATTR despacio: el gas se condensa, los choques escasean y la presión baja.

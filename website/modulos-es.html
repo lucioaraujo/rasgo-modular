@@ -121,6 +121,7 @@
   <article class="modulo" id="mod-OSC">
     <h3>OSC</h3>
     <figure class="painel"><img src="assets/modulos/OSC.webp" alt="Panel del módulo OSC" width="142" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/OSC-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>OSC es un oscilador: produce una nota continua y estable, la materia prima de casi todos los sonidos de sintetizador. Entrega cinco formas de onda a la vez, cada una en su propia salida: senoidal, triangular, diente de sierra, pulso y una voz más grave trabada en la fase (el sub, desde una octava abajo hasta un dieciseisavo de la frecuencia). Usted elige cuál usar, o usa varias.</p>
     <h4>Cómo pensarlo</h4>
@@ -570,6 +571,7 @@
   <article class="modulo" id="mod-NOISE">
     <h3>NOISE</h3>
     <figure class="painel"><img src="assets/modulos/NOISE.webp" alt="Panel del módulo NOISE" width="119" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/NOISE-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>NOISE produce ruido, el sonido de todas las frecuencias mezcladas al azar, en varios colores a la vez, cada uno en su salida: del blanco, siseante y brillante, al marrón, grave como el mar. También produce valores aleatorios lentos, que sirven para que otros módulos cambien solos.</p>
     <h4>Cómo pensarlo</h4>
@@ -982,12 +984,12 @@
   <article class="modulo" id="mod-FILTER">
     <h3>FILTER</h3>
     <figure class="painel"><img src="assets/modulos/FILTER.webp" alt="Panel del módulo FILTER" width="119" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/FILTER-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>FILTER deja pasar parte de las frecuencias de un sonido y corta el resto. Tiene tres salidas que funcionan a la vez: LO, que deja pasar los graves; CTR, la banda del medio; y HI, los agudos. Al girar el corte, oye el sonido oscurecerse o aclararse, como cuando uno se tapa la boca al hablar.</p>
     <h4>Cómo pensarlo</h4>
     <p>Es el segundo módulo de casi todos los patches: después de una fuente rica en armónicos, como la sierra de un OSC, el filtro esculpe el timbre. Lo que lo distingue es SPRD: en cero, las tres salidas comparten el mismo corte; al subirlo, se separan y se vuelven tres filtros distintos, cada uno en una región del sonido. Con la resonancia al máximo, el filtro empieza a sonar solo, como un oscilador senoidal.</p>
     <h4>Controles</h4>
-    <p>En la versión 0.1.7, CUT tiene un mando mayor que RESO para distinguir el gesto principal de abrir y cerrar el timbre. La diferencia es visual; los rangos y la respuesta sonora permanecen iguales.</p>
     <ul class="controles">
       <li><b>CUT</b>: la frecuencia de corte, de 20 a 20000 Hz. Es el control principal: gírelo y escuche el timbre abrirse y cerrarse.</li>
       <li><b>RESO</b>: realza las frecuencias cercanas al corte, dando un timbre más nasal. Al máximo, el filtro empieza a sonar solo.</li>
@@ -997,10 +999,10 @@
     <p>Entradas: IN, el sonido a filtrar; FC, para mover el corte (1 V por octava); Q, para mover la resonancia; SPR, para mover la separación. Salidas: LO, CTR, HI y ALL, que suma las tres.</p>
     <h4>Pruebe esto</h4>
     <ol class="passos">
-      <li>Conecte la salida SAW de un OSC a la entrada IN, y la salida ALL a una entrada del MIXER.</li>
+      <li>Conecte la salida SAW de un OSC a la entrada IN, y la salida LO a una entrada del MIXER.</li>
       <li>Gire CUT despacio de un lado al otro y escuche el brillo entrar y salir.</li>
       <li>Suba RESO hasta la mitad y repita: el corte se marca, casi como una voz.</li>
-      <li>Conecte la salida ENV de un ENVELOPE a la entrada FC, con el CLOCK en la entrada GATE de la envolvente. El filtro se abre con cada pulso, un sonido presente en muchísima música electrónica.</li>
+      <li>Conecte la salida ENV de un ENVELOPE a la entrada FC, con el CLOCK en la entrada GATE de la envolvente, y suba el GAIN de ese cable al máximo (haga clic en el cable para ver GAIN). El filtro se abre con cada pulso, un sonido presente en muchísima música electrónica.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>
@@ -1336,6 +1338,7 @@
   <article class="modulo" id="mod-VCA">
     <h3>VCA</h3>
     <figure class="painel"><img src="assets/modulos/VCA.webp" alt="Panel del módulo VCA" width="119" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/VCA-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>VCA controla el volumen de un sonido mediante otra señal. Tiene dos canales iguales: el sonido entra en IN, una señal de control entra en CV, y el volumen de salida sube y baja según ese control. Es el módulo más usado de cualquier modular.</p>
     <h4>Cómo pensarlo</h4>
@@ -1941,12 +1944,13 @@
   <article class="modulo" id="mod-ENVELOPE">
     <h3>ENVELOPE</h3>
     <figure class="painel"><img src="assets/modulos/ENVELOPE.webp" alt="Panel del módulo ENVELOPE" width="142" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/ENVELOPE-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>ENVELOPE da forma a una nota en el tiempo: cómo empieza, cómo cae, cuánto se sostiene y cómo se apaga. Recibe un pulso en la entrada GATE y dibuja una curva con cada pulso. Ya trae un control de volumen incorporado, así que basta con hacer pasar un sonido por él para oír notas en lugar de un sonido continuo.</p>
     <h4>Cómo pensarlo</h4>
     <p>Las fuentes suenan todo el tiempo; ENVELOPE convierte ese flujo en frases. Tiene dos usos que pueden darse a la vez. Por la entrada IN y la salida OUT, articula el sonido que pasa. Por la salida ENV, entrega la curva misma, que usted puede enviar a abrir un filtro, cambiar un timbre o dosificar un efecto. Las cuatro etapas de la curva tienen nombres en inglés que aparecen en todos los sintetizadores: attack, decay, sustain y release, de ahí ADSR.</p>
     <h4>Controles</h4>
-    <p>En la versión 0.1.7, ATK, DEC, SUS y REL son deslizadores verticales: arrastre hacia arriba para aumentar. Los tres tiempos usan una escala logarítmica de 1 ms a 10 s; SUS sigue siendo un nivel lineal. CURVE, VCA y LVL quedan debajo. Los parámetros y los patches guardados conservan los valores de la interfaz anterior.</p>
+    <p>ATK, DEC, SUS y REL son deslizadores verticales: arrastre hacia arriba para aumentar. Los tres tiempos usan una escala logarítmica de 1 ms a 10 s; SUS es un nivel lineal. CURVE, VCA y LVL quedan debajo.</p>
     <ul class="controles">
       <li><b>ATK</b>: el ataque, el tiempo que tarda la nota en llegar al máximo después del pulso. Corto suena percusivo; largo, como un arco que entra despacio.</li>
       <li><b>DEC</b>: el decaimiento, el tiempo de la caída después del máximo hasta el nivel de SUS.</li>
@@ -1963,7 +1967,7 @@
     <ol class="passos">
       <li>Conecte la salida SAW de un OSC a la entrada IN, OUT a una entrada del MIXER, y la salida EUC del CLOCK a GATE. Oye notas.</li>
       <li>Suba ATK y escuche cada nota entrar despacio. Vuelva y juegue con DEC para hacer las notas cortas o largas.</li>
-      <li>Ponga un FILTER entre el OSC y el ENVELOPE, con CUT bajo, y conecte ENV a la entrada FC del filtro. Ahora cada nota también abre el timbre.</li>
+      <li>Ponga un FILTER entre el OSC y el ENVELOPE, con CUT bajo, saliendo por LO, y conecte ENV a la entrada FC del filtro, con el GAIN del cable al máximo. Ahora cada nota también abre el timbre.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>
@@ -2637,7 +2641,7 @@
     <h4>Pruebe esto</h4>
     <ol class="passos">
       <li>Conecte HIT a un DRUM con N en 3: un ritmo escaso e irregular. Suba N hasta 20: se vuelve un chisporroteo de choques.</li>
-      <li>Conecte un LFO lento a VOL: cuando el pistón comprime, el ritmo se acelera y PRES sube.</li>
+      <li>Conecte un FUNCTION lento a VOL: cuando el pistón comprime, el ritmo se acelera y PRES sube.</li>
       <li>Conecte X e Y al PAN y al corte de un FILTER: la partícula dibuja el timbre.</li>
       <li>Suba ATTR despacio: el gas se condensa, los choques escasean y la presión baja.</li>
     </ol>
@@ -2689,7 +2693,7 @@
       <li>Conecte TIR a un DRUM: el barrido pasa por el ángulo crítico dos veces por ciclo, y el DRUM marca cada paso.</li>
       <li>Conecte A2 y A4 a dos cortes de FILTER: el mismo rayo da dos movimientos parecidos y distintos.</li>
       <li>Suba SHIM con RANGE cerca del ángulo crítico: TIR se vuelve un ritmo de espejismo.</li>
-      <li>Conecte un LFO a IDX: el vidrio se calienta y se enfría, y el punto de reflexión total se mueve.</li>
+      <li>Conecte un FUNCTION a IDX: el vidrio se calienta y se enfría, y el punto de reflexión total se mueve.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>
@@ -2847,6 +2851,7 @@
   <article class="modulo" id="mod-CLOCK">
     <h3>CLOCK</h3>
     <figure class="painel"><img src="assets/modulos/CLOCK.webp" alt="Panel del módulo CLOCK" width="189" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/CLOCK-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>CLOCK es el reloj del patch. Emite pulsos regulares al tempo que usted elija y, a partir de ellos, crea ritmos y acentos. Casi todos los patches empiezan por él: sus pulsos hacen avanzar la secuencia, disparan las envolventes y tocan la percusión.</p>
     <h4>Cómo pensarlo</h4>
@@ -3017,6 +3022,7 @@
   <article class="modulo" id="mod-SEQUENCE">
     <h3>SEQUENCE</h3>
     <figure class="painel"><img src="assets/modulos/SEQUENCE.webp" alt="Panel del módulo SEQUENCE" width="237" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/SEQUENCE-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>SEQUENCE toca una frase corta que usted escribe: hasta ocho notas, cada una con su altura, cada una encendida o en silencio. Con cada pulso en la entrada CLK avanza un paso, entregando la altura en la salida PTCH y el pulso de la nota en la salida GATE. Sirve para una línea de bajo, un riff, una figura que se repite.</p>
     <h4>Cómo pensarlo</h4>
@@ -3740,6 +3746,7 @@
   <article class="modulo" id="mod-QUANTIZER">
     <h3>QUANTIZER</h3>
     <figure class="painel"><img src="assets/modulos/QUANTIZER.webp" alt="Panel del módulo QUANTIZER" width="166" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/QUANTIZER-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>QUANTIZER ata una señal continua a las notas de una escala. Un valor que sube y baja libremente, venido de un TURING, de un SH o de un CHAOS, sale de él como una sucesión de notas afinadas. En la mayoría de los patches, es él quien convierte el azar en melodía.</p>
     <h4>Cómo pensarlo</h4>
@@ -4760,7 +4767,7 @@
       <li>Pase una voz por la VIA solo con RES abierto: el sonido pasa igual.</li>
       <li>Abra FALAN y gire CORPO: la voz toma el cuerpo de una caja pequeña o grande.</li>
       <li>Cierre todo y abra solo DIODO y CAP: un timbre roído, con memoria.</li>
-      <li>Conecte un LFO a IN y use la salida CAP para mover un filtro: la VIA también trata señales de control.</li>
+      <li>Conecte un FUNCTION a IN y use la salida CAP para mover un filtro: la VIA también trata señales de control.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>
@@ -5276,7 +5283,7 @@
     <ol class="passos">
       <li>Pase una voz por el SPRING con MIX en 0,4, DRIP alto y DAMP bajo: el sonido surf.</li>
       <li>Conecte un CLOCK lento a KICK: el tanque restalla solo.</li>
-      <li>Conecte un LFO lento a TENS: el eco se desafina y gime.</li>
+      <li>Conecte un FUNCTION lento a TENS: el eco se desafina y gime.</li>
       <li>Envíe WET a un canal propio del MIXER: el muelle se vuelve instrumento.</li>
     </ol>
     <details class="tecnico">
@@ -5325,7 +5332,7 @@
       <li>Pase un DRUM por el PRISM con CURVE en 1, DISP en 200 ms y SPRD al máximo: cada golpe se escurre del grave al agudo, de un lado al otro.</li>
       <li>Ponga CURVE en −1 y compare.</li>
       <li>Suba FDBK a 0,7, con DISP en 80 ms y MIX en 0,6: ecos de colores.</li>
-      <li>Conecte un LFO lento a DISP: el arcoíris respira.</li>
+      <li>Conecte un FUNCTION lento a DISP: el arcoíris respira.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>
@@ -5469,7 +5476,7 @@
     <ol class="passos">
       <li>Conecte un DRUM a IN, FOCUS en 2000 y DEPTH pequeño: el chasquido queda nítido y el cuerpo se desenfoca.</li>
       <li>Ponga FOCUS en el grave: ahora el cuerpo queda nítido y el brillo se vuelve niebla.</li>
-      <li>Conecte un LFO lento a FOC: la lente busca el foco, como una cámara.</li>
+      <li>Conecte un FUNCTION lento a FOC: la lente busca el foco, como una cámara.</li>
       <li>Ponga una voz en IN y suba DEPTH despacio: el desenfoque retrocede hasta desaparecer.</li>
     </ol>
     <details class="tecnico">
@@ -5502,6 +5509,7 @@
   <article class="modulo" id="mod-MIXER">
     <h3>MIXER</h3>
     <figure class="painel"><img src="assets/modulos/MIXER.webp" alt="Panel del módulo MIXER" width="214" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/MIXER-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>MIXER junta hasta cuatro sonidos en una salida estéreo. Cada canal tiene su volumen, su posición entre los altavoces izquierdo y derecho, y un interruptor para silenciarlo. Es por él que las voces del patch llegan al MASTER y de ahí a sus oídos.</p>
     <h4>Cómo pensarlo</h4>
@@ -5565,6 +5573,7 @@
   <article class="modulo" id="mod-MASTER">
     <h3>MASTER</h3>
     <figure class="painel"><img src="assets/modulos/MASTER.webp" alt="Panel del módulo MASTER" width="95" height="300" loading="lazy" /></figure>
+    <p class="pagina-modulo"><a href="manual/MASTER-es.html">Página del módulo, con un patch para escuchar →</a></p>
     <h4>Qué es</h4>
     <p>MASTER es la última etapa antes de la tarjeta de sonido. Fija el volumen final, ajusta el ancho del estéreo y protege la salida contra los picos, para que nada llegue distorsionado o demasiado fuerte a los altavoces. Su salida ya está conectada al sonido del ordenador: no hay dónde cablearla.</p>
     <h4>Cómo pensarlo</h4>
@@ -5583,8 +5592,8 @@
     <h4>Pruebe esto</h4>
     <ol class="passos">
       <li>Toque una semilla cualquiera y observe el medidor del MASTER.</li>
-      <li>Mueva WIDTH de cero al máximo y escuche el sonido abrirse.</li>
-      <li>Conecte VU a la entrada IN1 de un CONTROL con SCALE en −1, y O1 al CV1 de un VCA que controle una voz de fondo. Cuando el resto del patch suena fuerte, esa voz se retira.</li>
+      <li>Con un sonido estéreo, mueva WIDTH de cero al máximo y escúchelo abrirse.</li>
+      <li>Conecte VU a la entrada IN1 de un CONTROL con SCALE en −1, y O1 al CV1 de un VCA que controle una voz de fondo, con LVL1 a la mitad. Cuando el resto del patch suena fuerte, esa voz se retira.</li>
     </ol>
     <details class="tecnico">
       <summary>Datos técnicos</summary>

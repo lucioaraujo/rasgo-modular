@@ -16,4 +16,4 @@ Inputs: IN takes the sound, DISP moves the dispersion by CV. Outputs: OUT is the
 1. Run a DRUM through PRISM with CURVE at 1, DISP at 200 ms and SPRD at maximum: each hit runs from low to high, from one side to the other.
 2. Set CURVE to −1 and compare.
 3. Raise FDBK to 0.7, with DISP at 80 ms and MIX at 0.6: coloured echoes.
-4. Patch a slow LFO into DISP: the rainbow breathes.
+4. Patch a slow FUNCTION into DISP: the rainbow breathes.

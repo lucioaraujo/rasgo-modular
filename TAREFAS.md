@@ -181,6 +181,13 @@ pelo `git log` e pela conversa.
   Arquivos novos com `?v=2` (cache). Pendente: calor e taxa do som a escolher;
   apagar /play-teste depois que ele confirmar /play no aparelho; iPhone nunca
   testado.
+  **Manual, lote 1 PUBLICADO (1/12), 4 línguas:** `website/gerar_manual.py`,
+  `manual_textos.py`, `patches/*.rmp`, `play/?patch=TIPO`. Ordem de geração:
+  gerar_modulos, gerar_manual, seo, verificar. GAIN do cabo vai só até 2: o
+  patch e o texto do FILTER usam 2 (o que o autor escutou tinha 4). Guias
+  corrigidos em 4 línguas (FILTER, ENVELOPE, MASTER; LFO → FUNCTION em 6).
+  Próximo: lote 2, com patches medidos, para a escuta do autor. O autor
+  confirmou /play no celular ("tocou no celular"); /play-teste apagado.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
   `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por

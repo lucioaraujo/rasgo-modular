@@ -71,8 +71,9 @@ class Marcacao(html.parser.HTMLParser):
 
 def conferir_estrutura():
     print("estrutura das páginas")
-    for arq in sorted(glob.glob(str(AQUI / "*.html"))):
-        nome = os.path.basename(arq)
+    for arq in sorted(glob.glob(str(AQUI / "*.html"))) + sorted(glob.glob(str(AQUI / "manual" / "*.html"))):
+        nome = os.path.relpath(arq, AQUI)
+        base = pathlib.Path(arq).parent
         s = open(arq, encoding="utf-8").read()
         m = Marcacao()
         m.feed(s)
@@ -83,13 +84,13 @@ def conferir_estrutura():
             alvo = href.split("#")[0].split("?")[0]
             if alvo.endswith("/"):
                 alvo += "index.html"
-            if alvo and not (AQUI / alvo).exists():
+            if alvo and not (base / alvo).exists():
                 m.erros.append("link quebrado: %s" % alvo)
         for atr in re.findall(r'(?:src|srcset)="([^"]*)"', s):
             for parte in atr.split(","):
                 alvo = parte.strip().split(" ")[0]
                 if alvo and not alvo.startswith("http") \
-                        and not (AQUI / alvo).exists():
+                        and not (base / alvo).exists():
                     m.erros.append("recurso ausente: %s" % alvo)
         for url in re.findall(r'(?:src|href)="(https?://[^"]*)"', s):
             if not any(ok in url for ok in EXTERNOS_OK):

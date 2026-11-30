@@ -5,7 +5,7 @@ O ENVELOPE dá forma a uma nota no tempo: como ela começa, como cai, quanto se 
 As fontes soam o tempo todo; o ENVELOPE transforma esse fluxo em frases. Ele tem dois usos que podem acontecer ao mesmo tempo. Pela entrada IN e saída OUT, ele articula o som que passa. Pela saída ENV, ele entrega a curva em si, que você pode mandar para abrir um filtro, mudar um timbre ou dosar um efeito. As quatro etapas da curva têm nomes em inglês que aparecem em todo sintetizador: attack, decay, sustain e release, por isso ADSR.
 
 ## Controles
-Na interface 0.1.7, ATK, DEC, SUS e REL são sliders verticais: arraste para cima para aumentar. Os três tempos usam uma escala logarítmica de 1 ms a 10 s; SUS continua sendo um nível linear. CURVE, VCA e LVL ficam abaixo. Os parâmetros e os patches salvos mantêm os mesmos valores da interface anterior.
+ATK, DEC, SUS e REL são sliders verticais: arraste para cima para aumentar. Os três tempos usam uma escala logarítmica de 1 ms a 10 s; SUS é um nível linear. CURVE, VCA e LVL ficam abaixo.
 
 - ATK: o ataque, o tempo que a nota leva para chegar ao máximo depois do pulso. Curto soa percussivo; longo, como um arco que entra devagar.
 - DEC: o decaimento, o tempo da queda depois do máximo até o nível de SUS.
@@ -22,4 +22,4 @@ A saída EOC dá um pulso curto no fim de cada envelope, ou de cada ciclo em LOO
 ## Experimente
 1. Ligue a saída SAW de um OSC na entrada IN, OUT numa entrada do MIXER, e a saída EUC do CLOCK em GATE. Você ouve notas.
 2. Suba ATK e ouça cada nota entrar devagar. Volte e mexa em DEC para deixá-las curtas ou longas.
-3. Ponha um FILTER entre o OSC e o ENVELOPE, com CUT baixo, e ligue ENV na entrada FC do filtro. Agora cada nota também abre o timbre.
+3. Ponha um FILTER entre o OSC e o ENVELOPE, com CUT baixo, saindo por LO, e ligue ENV na entrada FC do filtro, com o GAIN do cabo no máximo. Agora cada nota também abre o timbre.

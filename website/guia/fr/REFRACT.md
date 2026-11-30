@@ -15,4 +15,4 @@ Entrées : ANG donne l’angle par CV, à la place du balayage, IDX s’ajoute �
 1. Branchez TIR sur un DRUM : le balayage passe par l’angle critique deux fois par cycle, et le DRUM marque chaque passage.
 2. Branchez A2 et A4 sur deux coupures de FILTER : le même rayon donne deux mouvements semblables et différents.
 3. Montez SHIM avec RANGE près de l’angle critique : TIR devient un rythme de mirage.
-4. Branchez un LFO sur IDX : le verre chauffe et refroidit, et le point de réflexion totale se déplace.
+4. Branchez un FUNCTION sur IDX : le verre chauffe et refroidit, et le point de réflexion totale se déplace.

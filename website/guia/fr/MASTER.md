@@ -16,5 +16,5 @@ Entrée : IN. Sorties : OUT, déjà reliée à la carte son ; VU, le niveau en s
 
 ## Experimente
 1. Jouez une graine quelconque et observez l'indicateur du MASTER.
-2. Faites aller WIDTH de zéro au maximum et écoutez le son s'ouvrir.
-3. Branchez VU sur l'entrée IN1 d'un CONTROL avec SCALE à −1, et O1 sur le CV1 d'un VCA qui règle une voix de fond. Quand le reste du patch devient fort, cette voix recule.
+2. Avec un son stéréo, faites aller WIDTH de zéro au maximum et écoutez-le s'ouvrir.
+3. Branchez VU sur l'entrée IN1 d'un CONTROL avec SCALE à −1, et O1 sur le CV1 d'un VCA qui règle une voix de fond, avec LVL1 à mi-course. Quand le reste du patch devient fort, cette voix recule.

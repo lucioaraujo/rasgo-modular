@@ -15,5 +15,5 @@ Inputs: IN takes the sound, KICK shakes the tank, TENS moves the tension by CV. 
 ## Experimente
 1. Run a voice through SPRING with MIX at 0.4, DRIP high and DAMP low: the surf sound.
 2. Patch a slow CLOCK into KICK: the tank crashes by itself.
-3. Patch a slow LFO into TENS: the echo detunes and groans.
+3. Patch a slow FUNCTION into TENS: the echo detunes and groans.
 4. Send WET to its own MIXER channel: the spring becomes an instrument.

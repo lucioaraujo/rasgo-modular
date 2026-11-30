@@ -52,6 +52,12 @@ GRUPOS = [
     ],
 ]
 
+# a página de cada módulo (gerar_manual.py), no endereço manual/
+from manual_textos import TEXTOS as _MANUAL  # noqa: E402
+for _t in _MANUAL:
+    GRUPOS.append([{"arquivo": "manual/%s%s.html" % (_t, s), "url": "manual/%s%s.html" % (_t, s), "lang": l}
+                   for s, l in (("", "pt-BR"), ("-en", "en"), ("-fr", "fr"), ("-es", "es"))])
+
 
 def dados_estruturados(pagina, descricao):
     repo = "https://github.com/lucioaraujo/rasgo-modular"

@@ -15,5 +15,5 @@ Entrées : IN reçoit le son, KICK secoue la cuve, TENS déplace la tension par 
 ## Experimente
 1. Passez une voix dans le SPRING avec MIX à 0,4, DRIP haut et DAMP bas : le son surf.
 2. Branchez un CLOCK lent dans KICK : la cuve claque toute seule.
-3. Branchez un LFO lent dans TENS : l'écho se désaccorde et gémit.
+3. Branchez un FUNCTION lent dans TENS : l'écho se désaccorde et gémit.
 4. Envoyez WET sur une voie à part du MIXER : le ressort devient un instrument.

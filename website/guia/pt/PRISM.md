@@ -16,4 +16,4 @@ Entradas: IN recebe o som, DISP move a dispersão por CV. Saídas: OUT é a mist
 1. Passe um DRUM pelo PRISM com CURVE em 1, DISP em 200 ms e SPRD no máximo: cada batida escorre do grave ao agudo, de um lado ao outro.
 2. Ponha CURVE em −1 e compare.
 3. Suba FDBK para 0,7, com DISP em 80 ms e MIX em 0,6: ecos coloridos.
-4. Ligue um LFO lento em DISP: o arco-íris respira.
+4. Ligue um FUNCTION lento em DISP: o arco-íris respira.

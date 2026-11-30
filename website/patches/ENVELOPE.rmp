@@ -1,0 +1,13 @@
+rasgo-modular-patch 1
+node 0 CLOCK bpm=100 mult=2 drift=0 fill=5 length=8
+node 1 OSC freq=110 drift=0
+node 2 ENVELOPE attack=0.005 decay=0.3 sustain=0 release=0.2
+node 3 MIXER gain1=0
+node 4 MASTER gain=-3 limit=1
+node 5 OUT
+cable 1:2 -> 2:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:1 -> 2:1 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+cable 4:0 -> 5:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4

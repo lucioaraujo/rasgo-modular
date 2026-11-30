@@ -16,5 +16,5 @@ Input: IN. Outputs: OUT, already connected to the sound card; VU, the level as a
 
 ## Experimente
 1. Play any seed and watch MASTER's meter.
-2. Move WIDTH from zero to maximum and hear the sound open up.
-3. Connect VU to the IN1 input of a CONTROL with SCALE at −1, and O1 to the CV1 of a VCA that controls a background voice. When the rest of the patch gets loud, that voice steps back.
+2. With a stereo sound, move WIDTH from zero to maximum and hear it open up.
+3. Connect VU to the IN1 input of a CONTROL with SCALE at −1, and O1 to the CV1 of a VCA that controls a background voice, with LVL1 halfway. When the rest of the patch gets loud, that voice steps back.

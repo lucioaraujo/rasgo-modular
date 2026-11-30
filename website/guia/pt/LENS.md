@@ -14,5 +14,5 @@ Entradas: IN é o som, FOC move o foco em volts por oitava, BLUR soma no BLUR. S
 ## Experimente
 1. Ligue um DRUM em IN, FOCUS em 2000 e DEPTH pequeno: o estalo fica nítido e o corpo borra.
 2. Ponha FOCUS no grave: agora o corpo fica nítido e o brilho vira névoa.
-3. Ligue um LFO lento em FOC: a lente procura o foco, como uma câmera.
+3. Ligue um FUNCTION lento em FOC: a lente procura o foco, como uma câmera.
 4. Ponha uma voz em IN e suba DEPTH devagar: o desfoque recua até sumir.

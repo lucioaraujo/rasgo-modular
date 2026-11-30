@@ -15,5 +15,5 @@ Entradas: IN recebe o som, KICK sacode o tanque, TENS move a tensão por CV. Sa�
 ## Experimente
 1. Passe uma voz pelo SPRING com MIX em 0,4, DRIP alto e DAMP baixo: o som de surf.
 2. Ligue um CLOCK lento em KICK: o tanque estala sozinho.
-3. Ligue um LFO lento em TENS: o eco desafina e geme.
+3. Ligue um FUNCTION lento em TENS: o eco desafina e geme.
 4. Mande WET para um canal próprio do MIXER: a mola vira instrumento.

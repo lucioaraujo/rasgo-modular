@@ -14,5 +14,5 @@ Inputs: IN is the sound, FOC moves the focus in volts per octave, BLUR adds to B
 ## Experimente
 1. Patch a DRUM into IN, FOCUS at 2000 and a small DEPTH: the snap stays sharp and the body blurs.
 2. Set FOCUS low: now the body is sharp and the brightness turns to haze.
-3. Patch a slow LFO into FOC: the lens hunts for focus, like a camera.
+3. Patch a slow FUNCTION into FOC: the lens hunts for focus, like a camera.
 4. Put a voice into IN and raise DEPTH slowly: the blur recedes until it disappears.

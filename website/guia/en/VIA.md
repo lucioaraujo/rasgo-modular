@@ -21,4 +21,4 @@ Inputs: IN takes the signal, MEM moves the capacitor's time. Outputs: OUT is the
 1. Run a voice through VIA with only RES open: the sound passes unchanged.
 2. Open FALAN and turn CORPO: the voice takes on the body of a small or a large cabinet.
 3. Close everything and open only DIODO and CAP: an eaten-away tone with memory.
-4. Patch an LFO into IN and use the CAP output to move a filter: VIA also treats control signals.
+4. Patch a FUNCTION into IN and use the CAP output to move a filter: VIA also treats control signals.

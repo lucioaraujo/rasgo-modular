@@ -24,6 +24,8 @@ import sys
 
 AQUI = pathlib.Path(__file__).parent
 
+from manual_textos import ROTULOS as ROTULOS_MANUAL, TEXTOS as MANUAL  # noqa: E402
+
 # --- textos de moldura, por idioma ------------------------------------
 # Os que já existiam nas páginas principais foram copiados de lá para
 # manter uma voz só no site.
@@ -513,6 +515,9 @@ def pagina(codigo, dados, familias, marca):
             L.append('  <article class="modulo" id="mod-%s">' % mod["tipo"])
             L.append("    <h3>%s</h3>" % e(mod["tipo"]))
             L.extend(figura_painel(codigo, mod["tipo"]))
+            if mod["tipo"] in MANUAL:   # a página própria (gerar_manual.py)
+                L.append('    <p class="pagina-modulo"><a href="manual/%s%s.html">%s</a></p>'
+                         % (mod["tipo"], "" if codigo == "pt" else "-" + codigo, e(ROTULOS_MANUAL[codigo]["pagina"])))
             didatico = ler_verbete(codigo, mod["tipo"])
             tecnico = html_tecnico(codigo, mod["tipo"], fam["familia"], mod.get("tec"))
             if didatico is not None:

@@ -15,4 +15,4 @@ Entradas: ANG da el ángulo por CV, en lugar del barrido, IDX se suma a todos lo
 1. Conecte TIR a un DRUM: el barrido pasa por el ángulo crítico dos veces por ciclo, y el DRUM marca cada paso.
 2. Conecte A2 y A4 a dos cortes de FILTER: el mismo rayo da dos movimientos parecidos y distintos.
 3. Suba SHIM con RANGE cerca del ángulo crítico: TIR se vuelve un ritmo de espejismo.
-4. Conecte un LFO a IDX: el vidrio se calienta y se enfría, y el punto de reflexión total se mueve.
+4. Conecte un FUNCTION a IDX: el vidrio se calienta y se enfría, y el punto de reflexión total se mueve.

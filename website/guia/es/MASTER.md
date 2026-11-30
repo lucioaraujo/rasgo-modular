@@ -16,5 +16,5 @@ Entrada: IN. Salidas: OUT, ya conectada a la tarjeta de sonido; VU, el nivel com
 
 ## Experimente
 1. Toque una semilla cualquiera y observe el medidor del MASTER.
-2. Mueva WIDTH de cero al máximo y escuche el sonido abrirse.
-3. Conecte VU a la entrada IN1 de un CONTROL con SCALE en −1, y O1 al CV1 de un VCA que controle una voz de fondo. Cuando el resto del patch suena fuerte, esa voz se retira.
+2. Con un sonido estéreo, mueva WIDTH de cero al máximo y escúchelo abrirse.
+3. Conecte VU a la entrada IN1 de un CONTROL con SCALE en −1, y O1 al CV1 de un VCA que controle una voz de fondo, con LVL1 a la mitad. Cuando el resto del patch suena fuerte, esa voz se retira.

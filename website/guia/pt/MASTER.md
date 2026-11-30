@@ -16,5 +16,5 @@ Entrada: IN. Saídas: OUT, já ligada à placa de som; VU, o nível como sinal d
 
 ## Experimente
 1. Toque uma semente qualquer e observe o medidor do MASTER.
-2. Mova WIDTH de zero até o máximo e ouça o som se abrir.
-3. Ligue VU numa entrada IN1 de um CONTROL com SCALE em −1, e O1 no CV1 de um VCA que controle uma voz de fundo. Quando o resto do patch fica forte, essa voz recua.
+2. Com um som estéreo, mova WIDTH de zero até o máximo e ouça-o se abrir.
+3. Ligue VU numa entrada IN1 de um CONTROL com SCALE em −1, e O1 no CV1 de um VCA que controle uma voz de fundo, com LVL1 pela metade. Quando o resto do patch fica forte, essa voz recua.
