@@ -186,17 +186,12 @@ export default function movel(rack, contexto, estado, W) {
     const mudo = !parar && !e.espera && t - Math.max(rodaDesde, quadroEm) > 2500;
     const diz = e.espera ? W('mEspera') : mudo ? `${W('mSemSom')}  (${c.state} ${c.sampleRate})` : '';
     if (som.textContent !== diz) { som.textContent = diz; som.classList.toggle('tem', !!diz); } };
-  som.onclick = () => { if (estado().espera) $('[data-acao=espera]').click(); motor(); };
+  som.onclick = () => { if (estado().espera) { $('[data-acao=espera]').click(); return motor(); } rodaDesde = 0; quadroEm = 0; window.__reinicia(); };
   $('header').addEventListener('click', (e) => { if (e.target.closest('button[data-acao]') && estado().espera) { acordado = performance.now() + 1500; motor(); } });
   addEventListener('pointerup', () => motor(), true); addEventListener('click', () => motor(), true);
   document.addEventListener('visibilitychange', () => motor()); setInterval(() => { motor(); avisos(); }, 400);
   // a língua troca no ⋯
   new MutationObserver(rotulos).observe(html, { attributes: true, attributeFilter: ['lang'] });
   if (new URLSearchParams(location.search).has('teste')) window.__movel = { estado: () => ({ modo, atual: rack.porId?.get(atual)?.tipo, pend: pend && nomeJack(pend), z, n: visiveis().length, escala: rack.escala }), rack };
-  // TESTE: a taxa do som (48 kHz é a de sempre). Vale ao reabrir a página
-  const CH = 'rasgoModularTeste.taxa', le = () => { try { return +localStorage.getItem(CH) || 48; } catch { return 48; } }, T = [48, 32, 24];
-  if (le() !== 48) window.__taxaSom = le() * 1000;
-  const taxa = bt('m-taxa', `SOM ${le()} kHz`, 'Taxa do som (teste)'); gr[gr.length - 1].append(taxa);
-  taxa.onclick = () => { try { localStorage.setItem(CH, T[(T.indexOf(le()) + 1) % 3]); } catch { /* sem armazenamento */ } location.reload(); };
   rotulos(); rack.layout();
 }
