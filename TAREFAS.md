@@ -165,6 +165,13 @@ pelo `git log` e pela conversa.
   Queda no celular: autor "ok" para abrir com cabos (só no /play-teste). Custo por taxa (PC): 48 kHz 29%, 32 20%,
   24 15%; -O3/SIMD só 28 → 26. O /play-teste tem o botão SOM 48/32/24 e
   desenha a ~15/s sem o dedo na tela. Espera: o autor comparar no aparelho.
+  **Celular, versão final em `apps/web/movel.js` (30/11), ainda fora de /play:**
+  autor: "ok avance" e depois, no /play-teste, "motor sem resposta; não escuto
+  o áudio". Reproduzido: botão com ESPERA ligada, e contexto `interrupted`.
+  Os dois corrigidos (faixa que diz por que não há som). Falta ele confirmar
+  no Android ANTES de publicar em /play. Também: ✕, lista, zoom, 4 línguas.
+  Computador idêntico em 11 capturas (4 línguas) e não baixa o movel.js.
+  Manual: "3) ok" (lote 1 aprovado; fazer en/fr/es e o lote 2).
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
   `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por

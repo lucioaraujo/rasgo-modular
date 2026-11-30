@@ -272,8 +272,10 @@ const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 let ctx = null, no = null, bytes = null, local = null;   // local: o motor na página (marca, catálogo, banco)
 const rack = new Rack($('rack'), $('rolagem'));
-// celular e tablet: toque como entrada principal E tela pequena; no computador nem é baixado
-if (matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024) import('./movel.js').then((m) => m.default(rack, () => ctx, () => est));
+// CELULAR E TABLET: toque como entrada principal E tela pequena. No computador
+// o movel.js nem é baixado (autor: o layout do computador fica como está)
+const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
+if (MOVEL) import('./movel.js').then((m) => m.default(rack, () => ctx, () => est, W));
 // o texto da caixa do valor, do motor da página (a mesma regra do app)
 rack.textoValor = (w, v) => {
   if (!local) return '';
@@ -479,10 +481,9 @@ async function ligar() {
 // está aberta e desmarca ao fechar normalmente; se a marca já estava lá, a
 // sessão anterior caiu — e o patch dela (ÚLTIMA, MEU PATCH) pode ser a
 // causa: abre sem cabos, com aviso
-// no celular (autor, 30/11: "ok"): o sistema fecha abas em segundo plano, e
-// isso não é queda; escondida, a aba conta como fechada. Queda com a aba à
-// vista abre a SEED, com cabos (o patch guardado pode ser a causa)
-const MOVEL = matchMedia('(hover: none) and (pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 1024;
+// no celular o sistema fecha abas em segundo plano, e isso não é queda:
+// escondida, a aba conta como fechada. Queda com a aba à vista abre a SEED,
+// com cabos (o patch guardado pode ser a causa; autor, 30/11/2026)
 if (MOVEL) document.addEventListener('visibilitychange', () => guardar('aberta', document.hidden ? '0' : '1'));
 const caiu = ler('aberta') === '1';
 guardar('aberta', '1');
@@ -820,6 +821,8 @@ $('paleta').addEventListener('pointerup', async (ev) => {
   if (!no) await tocar();
   no.port.postMessage({ tipo: 'adicionar', modulo: t });
 });
+// rolar a lista com o dedo cancela o gesto: nada fica pendurado
+$('paleta').addEventListener('pointercancel', () => { puxando = null; rack.fantasma = null; rack.redesenhar(); });
 // o módulo arrastado pelo título acende a paleta quando passa sobre ela
 addEventListener('pointermove', (ev) => {
   $('paleta').classList.toggle('alvo', rack.gesto?.tipo === 'modulo' && rack.gesto.movido && sobre($('paleta'), ev));
