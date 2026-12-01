@@ -22,7 +22,8 @@ nice -n 19 em++ -std=c++17 -O2 -I"$raiz/src" -I"$raiz/apps" -fwasm-exceptions \
     -DRASGO_MODULAR_BUILD="\"$versao $(date +%Y-%m-%d)\"" \
     -c "$raiz/apps/web/rasgo_web.cpp" -o "$tmp/rasgo_web.o"
 if [ ! -f "$tmp/rasgo_learn.o" ] || [ "$raiz/apps/web/rasgo_learn.cpp" -nt "$tmp/rasgo_learn.o" ] \
-   || [ "$raiz/apps/panel/LearnCatalog.hpp" -nt "$tmp/rasgo_learn.o" ]; then
+   || [ "$raiz/apps/panel/LearnCatalog.hpp" -nt "$tmp/rasgo_learn.o" ] \
+   || [ "$raiz/apps/panel/LearnWidgetI18n.hpp" -nt "$tmp/rasgo_learn.o" ]; then
   nice -n 19 em++ -std=c++17 -O0 -I"$raiz/src" -I"$raiz/apps" -fwasm-exceptions \
       -c "$raiz/apps/web/rasgo_learn.cpp" -o "$tmp/rasgo_learn.o"
 fi
