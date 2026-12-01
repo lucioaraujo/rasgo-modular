@@ -220,7 +220,7 @@ inline const LearnTable& learnTable() {
                     "exato.", "", ""}},
             {"in:in", {
                 "A EXCITAÇÃO — bata com o que quiser (DRUM, NOISE, uma "
-                "voz). Livre → um ruído interno de −36 dB arqueia o banco "
+                "voz); o ataque do som vira um maço. Livre → um ruído interno de −36 dB arqueia o banco "
                 "(modo autônomo — canto de taça).", "", ""}},
             {"in:strike", {
                 "Exciter embutido: cada borda de subida injeta uma "
@@ -1122,7 +1122,7 @@ inline const LearnTable& learnTable() {
             {"cohesion", {"Do solto (0: cada um no seu tempo, heterofonia) ao coeso (1: todos no mesmo pulso, homorritmia).", "", ""}},
             {"gate_len", {"A duração do gate, em fração do pulso.", "", ""}},
             {"in:scare", {"O susto: espalha as fases ao acaso, e o cardume se reagrupa no tempo que COHES permite.", "", ""}},
-            {"in:lead", {"Um relógio externo é o líder: o cardume inteiro é puxado por ele.", "", ""}},
+            {"in:lead", {"Um relógio externo é o líder: com COHES alto e andamento perto do RATE, o cardume inteiro é puxado por ele.", "", ""}},
             {"in:cohesion_cv", {"CV somado ao COHES.", "", ""}},
             {"out:g1", {"O pulso do peixe 1.", "", ""}},
             {"out:g2", {"O pulso do peixe 2.", "", ""}},
@@ -1357,7 +1357,7 @@ inline const LearnTable& learnTable() {
         }},
         {"SPRING", {
             {"decay", {"Quanto a mola sustenta (realimentação do laço): mais alto, cauda mais longa.", "", ""}},
-            {"tension", {"A tensão da mola: o comprimento do laço, de 25 a 75 ms — curta e metálica ou longa e solta.", "", ""}},
+            {"tension", {"A tensão da mola: o intervalo entre as repetições, de 25 a 75 ms, e a cor — curta e clara ou longa e escura.", "", ""}},
             {"damp", {"O tom: passa-baixa no laço, de 6 kHz (brilhante) a ~1,2 kHz (escuro).", "", ""}},
             {"drip", {"Quanto \"boing\": a dispersão dos all-pass — os graves chegam depois dos agudos, o chirp típico da mola.", "", ""}},
             {"mix", {"Seco (0) ↔ molhado (1) na saída OUT.", "", ""}},
@@ -2596,9 +2596,9 @@ inline const LearnTable& learnTable() {
                 "entre travar na oitava, na quinta, em divisores bem "
                 "fundos."}},
             {"lock_gain", {
-                "Quão forte o PLL persegue a referência — baixo \"caça\" "
-                "devagar, alto trava rápido (mas mais instável se a razão "
-                "não bate exatamente).", "", ""}},
+                "Quão forte o PLL persegue a referência — baixo, só se prende a "
+                "notas próximas; alto, alcança as distantes (mas mais instável "
+                "se a razão não bate exatamente).", "", ""}},
             {"fm_amount", {"Quantidade de FM linear pela entrada FM.", "", ""}},
             {"feedback_amount", {
                 "Quanto da rede de feedback (FTYP) entra na fase lida.",
@@ -3245,7 +3245,7 @@ inline const LearnTable& learnTable() {
                 "Varra POS: em certos pontos alguns harmônicos somem — é "
                 "a física real de pinçar uma corda em lugares diferentes."}},
             {"exciter", {"Quanto ruído entra no golpe (PLK).", "", ""}},
-            {"drive", {"Satura o laço da corda — mais grão, menos limpo.",
+            {"drive", {"Um amplificador depois da corda: levanta o corpo, achata o golpe e alonga a nota. O volume sobe junto.",
                      "", ""}},
             {"mix", {"Seco ↔ ressonância da corda.", "", ""}},
             {"in:in", {

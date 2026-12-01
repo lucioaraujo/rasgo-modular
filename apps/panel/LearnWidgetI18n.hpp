@@ -1053,7 +1053,7 @@ inline void registrarLotesTraduzidos() {
         t["PLL"]["fine"] = LearnEntry{"Fine tuning in cents.", "", ""};
         t["PLL"]["shape"] = LearnEntry{"Continuous morph: sine → triangle → saw → square.", "", ""};
         t["PLL"]["ratio"] = LearnEntry{"Multiplies the reference's phase before comparing — the PLL locks onto sub/super-harmonics of REF, not only the same note.", "A low RATIO locks onto a very slow sub-multiple of the reference — almost a clock divider by way of a phase loop.", "Patch REF from a low OSC.saw and sweep RATIO: the PLL jumps between locking on the octave, the fifth, very deep dividers."};
-        t["PLL"]["lock_gain"] = LearnEntry{"How hard the PLL chases the reference — low \"hunts\" slowly, high locks fast (but it is more unstable if the ratio does not match exactly).", "", ""};
+        t["PLL"]["lock_gain"] = LearnEntry{"How hard the PLL chases the reference — low, it locks only onto nearby notes; high, it reaches distant ones (but is less stable if the ratio is not exact).", "", ""};
         t["PLL"]["fm_amount"] = LearnEntry{"Amount of linear FM from the FM input.", "", ""};
         t["PLL"]["feedback_amount"] = LearnEntry{"How much of the feedback network (FTYP) enters the phase as read.", "The network modulates the PHASE, not the frequency, and only on the READING of the shape — it never writes back into the phase accumulator (which is why it does not detune the PLL, it only creates texture).", ""};
         t["PLL"]["feedback_type"] = LearnEntry{"Type of feedback: direct / rectified / capacitive (slow memory) / pulse / \"transistor\" (asymmetric tanh) / reflux.", "", ""};
@@ -1106,7 +1106,7 @@ inline void registrarLotesTraduzidos() {
         t["STRING"]["damping"] = LearnEntry{"Brightness — high leaves the string darker, damping harmonics faster.", "", ""};
         t["STRING"]["position"] = LearnEntry{"Where the string is plucked — a comb filter on the excitation, whose node at POS is not excited.", "", "Sweep POS: at certain points some harmonics disappear — it is the real physics of plucking a string in different places."};
         t["STRING"]["exciter"] = LearnEntry{"How much noise goes into the strike (PLK).", "", ""};
-        t["STRING"]["drive"] = LearnEntry{"Saturates the string's loop — more grain, less clean.", "", ""};
+        t["STRING"]["drive"] = LearnEntry{"An amplifier after the string: it lifts the body, flattens the strike and lengthens the note. The volume rises with it.", "", ""};
         t["STRING"]["mix"] = LearnEntry{"Dry ↔ resonance of the string.", "", ""};
         t["STRING"]["in:in"] = LearnEntry{"Continuous input — it excites the string like a bow, instead of a single strike.", "The tanh in the loop guarantees stability — the bow leads to a limit cycle, not to divergence (the same principle as the self-oscillating FILTER).", ""};
         t["STRING"]["in:pluck"] = LearnEntry{"Trigger — plucks the string (a burst of noise filtered by the position).", "", ""};
@@ -1258,7 +1258,7 @@ inline void registrarLotesTraduzidos() {
         t["PLL"]["fine"] = LearnEntry{"Accord fin en cents.", "", ""};
         t["PLL"]["shape"] = LearnEntry{"Morphing continu : sinus → triangle → scie → carrée.", "", ""};
         t["PLL"]["ratio"] = LearnEntry{"Multiplie la phase de la référence avant de comparer — le PLL se verrouille sur des sous/sur-harmoniques de REF, pas seulement sur la même note.", "Un RATIO faible se verrouille sur un sous-multiple très lent de la référence — presque un diviseur d’horloge par boucle de phase.", "Branchez REF sur un OSC.saw grave et balayez RATIO : le PLL saute entre le verrouillage à l’octave, à la quinte, à des diviseurs très profonds."};
-        t["PLL"]["lock_gain"] = LearnEntry{"Avec quelle force le PLL poursuit la référence — faible il « chasse » lentement, élevé il se verrouille vite (mais plus instable si le rapport ne colle pas exactement).", "", ""};
+        t["PLL"]["lock_gain"] = LearnEntry{"La force avec laquelle le PLL poursuit la référence — basse, il ne s’accroche qu’aux notes proches ; haute, il atteint les lointaines (mais moins stable si le rapport n’est pas exact).", "", ""};
         t["PLL"]["fm_amount"] = LearnEntry{"Quantité de FM linéaire par l’entrée FM.", "", ""};
         t["PLL"]["feedback_amount"] = LearnEntry{"Quelle part du réseau de rétroaction (FTYP) entre dans la phase lue.", "Le réseau module la PHASE, pas la fréquence, et seulement sur la LECTURE de la forme — il n’écrit jamais dans l’accumulateur de phase (c’est pourquoi il ne désaccorde pas le PLL, il ne crée que de la texture).", ""};
         t["PLL"]["feedback_type"] = LearnEntry{"Type de rétroaction : direct / redressé / capacitif (mémoire lente) / impulsion / « transistor » (tanh asymétrique) / reflux.", "", ""};
@@ -1311,7 +1311,7 @@ inline void registrarLotesTraduzidos() {
         t["STRING"]["damping"] = LearnEntry{"Brillance — élevé, cela laisse la corde plus sombre, en éteignant les harmoniques plus vite.", "", ""};
         t["STRING"]["position"] = LearnEntry{"Où la corde est pincée — un filtre en peigne sur l’excitation, dont le nœud en POS n’est pas excité.", "", "Balayez POS : en certains points, des harmoniques disparaissent — c’est la physique réelle du pincement d’une corde en des endroits différents."};
         t["STRING"]["exciter"] = LearnEntry{"Quelle quantité de bruit entre dans la frappe (PLK).", "", ""};
-        t["STRING"]["drive"] = LearnEntry{"Sature la boucle de la corde — plus de grain, moins propre.", "", ""};
+        t["STRING"]["drive"] = LearnEntry{"Un amplificateur après la corde : il relève le corps, aplatit l’attaque et allonge la note. Le volume monte avec lui.", "", ""};
         t["STRING"]["mix"] = LearnEntry{"Sec ↔ résonance de la corde.", "", ""};
         t["STRING"]["in:in"] = LearnEntry{"Entrée continue — elle excite la corde comme un archet, au lieu d’une frappe unique.", "Le tanh dans la boucle garantit la stabilité — l’archet mène à un cycle limite, non à la divergence (le même principe que le FILTER en auto-oscillation).", ""};
         t["STRING"]["in:pluck"] = LearnEntry{"Trigger — pince la corde (une rafale de bruit filtrée par la position).", "", ""};
@@ -1463,7 +1463,7 @@ inline void registrarLotesTraduzidos() {
         t["PLL"]["fine"] = LearnEntry{"Afinación fina en cents.", "", ""};
         t["PLL"]["shape"] = LearnEntry{"Morfismo continuo: seno → triángulo → sierra → cuadrada.", "", ""};
         t["PLL"]["ratio"] = LearnEntry{"Multiplica la fase de la referencia antes de comparar — el PLL se traba en sub/superarmónicos de REF, no sólo en la misma nota.", "Un RATIO bajo se traba en un submúltiplo muy lento de la referencia — casi un divisor de reloj vía lazo de fase.", "Conecte REF a un OSC.saw grave y barra RATIO: el PLL salta entre trabarse en la octava, en la quinta, en divisores muy profundos."};
-        t["PLL"]["lock_gain"] = LearnEntry{"Con cuánta fuerza persigue el PLL la referencia — bajo \"caza\" despacio, alto se traba rápido (pero más inestable si la razón no encaja exactamente).", "", ""};
+        t["PLL"]["lock_gain"] = LearnEntry{"La fuerza con que el PLL persigue la referencia — baja, solo se engancha a notas cercanas; alta, alcanza las lejanas (pero menos estable si la razón no es exacta).", "", ""};
         t["PLL"]["fm_amount"] = LearnEntry{"Cantidad de FM lineal por la entrada FM.", "", ""};
         t["PLL"]["feedback_amount"] = LearnEntry{"Cuánto de la red de realimentación (FTYP) entra en la fase leída.", "La red modula la FASE, no la frecuencia, y sólo en la LECTURA de la forma — nunca escribe de vuelta en el acumulador de fase (por eso no desafina el PLL, sólo crea textura).", ""};
         t["PLL"]["feedback_type"] = LearnEntry{"Tipo de realimentación: directo / rectificado / capacitivo (memoria lenta) / pulso / \"transistor\" (tanh asimétrico) / reflujo.", "", ""};
@@ -1516,7 +1516,7 @@ inline void registrarLotesTraduzidos() {
         t["STRING"]["damping"] = LearnEntry{"Brillo — alto deja la cuerda más oscura, apagando los armónicos más rápido.", "", ""};
         t["STRING"]["position"] = LearnEntry{"Dónde se pulsa la cuerda — un filtro de peine en la excitación, cuyo nodo en POS no se excita.", "", "Barra POS: en ciertos puntos algunos armónicos desaparecen — es la física real de pulsar una cuerda en lugares distintos."};
         t["STRING"]["exciter"] = LearnEntry{"Cuánto ruido entra en el golpe (PLK).", "", ""};
-        t["STRING"]["drive"] = LearnEntry{"Satura el lazo de la cuerda — más grano, menos limpio.", "", ""};
+        t["STRING"]["drive"] = LearnEntry{"Un amplificador después de la cuerda: levanta el cuerpo, aplana el golpe y alarga la nota. El volumen sube con él.", "", ""};
         t["STRING"]["mix"] = LearnEntry{"Seco ↔ resonancia de la cuerda.", "", ""};
         t["STRING"]["in:in"] = LearnEntry{"Entrada continua — excita la cuerda como un arco, en vez de un golpe único.", "El tanh en el lazo garantiza la estabilidad — el arco lleva a un ciclo límite, no a la divergencia (el mismo principio del FILTER autooscilante).", ""};
         t["STRING"]["in:pluck"] = LearnEntry{"Trigger — pulsa la cuerda (una ráfaga de ruido filtrada por la posición).", "", ""};
@@ -2161,7 +2161,7 @@ inline void registrarLotesTraduzidos() {
         t["RESONATOR"]["tilt"] = LearnEntry{"Spectral tilt of the amplitudes: <0 strong bass (the LOW output dominates), >0 strong treble (HIGH dominates), 0 flat. **Sweeping TILT crosses LOW↔HIGH** — the relation between the outputs is the process (Three Sisters).", "", "RESONATOR.low → MIXER and .high → SWIRL; sweep TILT and hear the energy migrate between the destinations."};
         t["RESONATOR"]["position"] = LearnEntry{"Where the excitation 'hits' — a comb over the input that zeroes some partials (the pluck point of a string; 0.5 = no even harmonics).", "", ""};
         t["RESONATOR"]["mix"] = LearnEntry{"Dry (the raw excitation) ↔ resonated. 0 = exact bypass.", "", ""};
-        t["RESONATOR"]["in:in"] = LearnEntry{"The EXCITATION — hit it with whatever you like (a DRUM, NOISE, a voice). Left free → an internal noise of −36 dB bows the bank (an autonomous mode — the singing of a glass).", "", ""};
+        t["RESONATOR"]["in:in"] = LearnEntry{"The EXCITATION — hit it with whatever you like (a DRUM, NOISE, a voice); the sound's attack becomes a mallet. Left free → an internal noise of −36 dB bows the bank (an autonomous mode — the singing of a glass).", "", ""};
         t["RESONATOR"]["in:strike"] = LearnEntry{"Built-in exciter: each rising edge injects a burst of noise of ~3 ms (a mallet). TRIGSEQ → STRK = the bank plays a rhythm.", "", ""};
         t["RESONATOR"]["in:freq_mod"] = LearnEntry{"1 V/oct CV added to FREQ.", "", ""};
         t["RESONATOR"]["out:low"] = LearnEntry{"Sum of the lowest 1/3 of the partials (with MIX).", "", ""};
@@ -2614,7 +2614,7 @@ inline void registrarLotesTraduzidos() {
         t["SWARM"]["cohesion"] = LearnEntry{"From loose (0: each in its own time, heterophony) to tight (1: all on the same pulse, homorhythm).", "", ""};
         t["SWARM"]["gate_len"] = LearnEntry{"The gate length, as a fraction of the pulse.", "", ""};
         t["SWARM"]["in:scare"] = LearnEntry{"The scare: it scatters the phases at random, and the school regroups as fast as COHES allows.", "", ""};
-        t["SWARM"]["in:lead"] = LearnEntry{"An external clock is the leader: the whole school is pulled by it.", "", ""};
+        t["SWARM"]["in:lead"] = LearnEntry{"An external clock is the leader: with COHES high and a tempo close to RATE, the whole school is pulled by it.", "", ""};
         t["SWARM"]["in:cohesion_cv"] = LearnEntry{"CV added to COHES.", "", ""};
         t["SWARM"]["out:g1"] = LearnEntry{"The pulse of fish 1.", "", ""};
         t["SWARM"]["out:g2"] = LearnEntry{"The pulse of fish 2.", "", ""};
@@ -2826,7 +2826,7 @@ inline void registrarLotesTraduzidos() {
         t["BOUNCE"]["out:h2"] = LearnEntry{"The height of ball 2 (0–1).", "", ""};
         t["BOUNCE"]["out:h3"] = LearnEntry{"The height of ball 3 (0–1).", "", ""};
         t["SPRING"]["decay"] = LearnEntry{"How long the spring sustains (loop feedback): higher, longer tail.", "", ""};
-        t["SPRING"]["tension"] = LearnEntry{"The spring's tension: the loop length, from 25 to 75 ms — short and metallic or long and loose.", "", ""};
+        t["SPRING"]["tension"] = LearnEntry{"The spring's tension: the time between repeats, from 25 to 75 ms, and the colour — short and bright or long and dark.", "", ""};
         t["SPRING"]["damp"] = LearnEntry{"The tone: a low-pass in the loop, from 6 kHz (bright) to ~1.2 kHz (dark).", "", ""};
         t["SPRING"]["drip"] = LearnEntry{"How much \"boing\": the allpass dispersion — the lows arrive after the highs, the typical spring chirp.", "", ""};
         t["SPRING"]["mix"] = LearnEntry{"Dry (0) ↔ wet (1) at the OUT output.", "", ""};
@@ -2966,7 +2966,7 @@ inline void registrarLotesTraduzidos() {
         t["RESONATOR"]["tilt"] = LearnEntry{"Inclinaison spectrale des amplitudes : <0 grave fort (la sortie LOW domine), >0 aigu fort (HIGH domine), 0 plat. **Balayer TILT croise LOW↔HIGH** — la relation entre les sorties est le processus (Three Sisters).", "", "RESONATOR.low → MIXER et .high → SWIRL ; balayez TILT et écoutez l’énergie migrer entre les destinations."};
         t["RESONATOR"]["position"] = LearnEntry{"Où l’excitation « frappe » — un peigne sur l’entrée qui annule certains partiels (le point de pincement d’une corde ; 0,5 = pas d’harmoniques paires).", "", ""};
         t["RESONATOR"]["mix"] = LearnEntry{"Sec (l’excitation brute) ↔ résonné. 0 = bypass exact.", "", ""};
-        t["RESONATOR"]["in:in"] = LearnEntry{"L’EXCITATION — frappez avec ce que vous voulez (un DRUM, NOISE, une voix). Laissée libre → un bruit interne de −36 dB frotte le banc à l’archet (mode autonome — le chant d’un verre).", "", ""};
+        t["RESONATOR"]["in:in"] = LearnEntry{"L’EXCITATION — frappez avec ce que vous voulez (un DRUM, NOISE, une voix) ; l’attaque du son devient une mailloche. Laissée libre → un bruit interne de −36 dB frotte le banc à l’archet (mode autonome — le chant d’un verre).", "", ""};
         t["RESONATOR"]["in:strike"] = LearnEntry{"Exciteur intégré : chaque front montant injecte une rafale de bruit de ~3 ms (une mailloche). TRIGSEQ → STRK = le banc joue un rythme.", "", ""};
         t["RESONATOR"]["in:freq_mod"] = LearnEntry{"CV 1 V/oct ajoutée à FREQ.", "", ""};
         t["RESONATOR"]["out:low"] = LearnEntry{"Somme du tiers grave des partiels (avec MIX).", "", ""};
@@ -3419,7 +3419,7 @@ inline void registrarLotesTraduzidos() {
         t["SWARM"]["cohesion"] = LearnEntry{"Du dispersé (0 : chacun dans son temps, hétérophonie) au soudé (1 : tous sur la même pulsation, homorythmie).", "", ""};
         t["SWARM"]["gate_len"] = LearnEntry{"La durée du gate, en fraction de la pulsation.", "", ""};
         t["SWARM"]["in:scare"] = LearnEntry{"La frayeur : elle disperse les phases au hasard, et le banc se regroupe au rythme que COHES permet.", "", ""};
-        t["SWARM"]["in:lead"] = LearnEntry{"Une horloge externe est le meneur : tout le banc est tiré par elle.", "", ""};
+        t["SWARM"]["in:lead"] = LearnEntry{"Une horloge externe est le meneur : avec COHES haut et un tempo proche de RATE, tout le banc est tiré par elle.", "", ""};
         t["SWARM"]["in:cohesion_cv"] = LearnEntry{"CV ajouté à COHES.", "", ""};
         t["SWARM"]["out:g1"] = LearnEntry{"La pulsation du poisson 1.", "", ""};
         t["SWARM"]["out:g2"] = LearnEntry{"La pulsation du poisson 2.", "", ""};
@@ -3631,7 +3631,7 @@ inline void registrarLotesTraduzidos() {
         t["BOUNCE"]["out:h2"] = LearnEntry{"La hauteur de la balle 2 (0–1).", "", ""};
         t["BOUNCE"]["out:h3"] = LearnEntry{"La hauteur de la balle 3 (0–1).", "", ""};
         t["SPRING"]["decay"] = LearnEntry{"Combien le ressort soutient (réinjection de la boucle) : plus haut, queue plus longue.", "", ""};
-        t["SPRING"]["tension"] = LearnEntry{"La tension du ressort : la longueur de la boucle, de 25 à 75 ms — courte et métallique ou longue et lâche.", "", ""};
+        t["SPRING"]["tension"] = LearnEntry{"La tension du ressort : l’intervalle entre les répétitions, de 25 à 75 ms, et la couleur — court et clair ou long et sombre.", "", ""};
         t["SPRING"]["damp"] = LearnEntry{"Le timbre : un passe-bas dans la boucle, de 6 kHz (brillant) à ~1,2 kHz (sombre).", "", ""};
         t["SPRING"]["drip"] = LearnEntry{"Combien de « boing » : la dispersion des passe-tout — les graves arrivent après les aigus, le chirp typique du ressort.", "", ""};
         t["SPRING"]["mix"] = LearnEntry{"Sec (0) ↔ mouillé (1) sur la sortie OUT.", "", ""};
@@ -3771,7 +3771,7 @@ inline void registrarLotesTraduzidos() {
         t["RESONATOR"]["tilt"] = LearnEntry{"Inclinación espectral de las amplitudes: <0 grave fuerte (la salida LOW domina), >0 agudo fuerte (HIGH domina), 0 plano. **Barrer TILT cruza LOW↔HIGH** — la relación entre las salidas es el proceso (Three Sisters).", "", "RESONATOR.low → MIXER y .high → SWIRL; barra TILT y oiga la energía migrar entre los destinos."};
         t["RESONATOR"]["position"] = LearnEntry{"Dónde 'golpea' la excitación — un peine sobre la entrada que anula algunos parciales (el punto de pulsación de una cuerda; 0,5 = sin armónicos pares).", "", ""};
         t["RESONATOR"]["mix"] = LearnEntry{"Seco (la excitación cruda) ↔ resonado. 0 = bypass exacto.", "", ""};
-        t["RESONATOR"]["in:in"] = LearnEntry{"La EXCITACIÓN — golpee con lo que quiera (un DRUM, NOISE, una voz). Libre → un ruido interno de −36 dB arquea el banco (modo autónomo — canto de copa).", "", ""};
+        t["RESONATOR"]["in:in"] = LearnEntry{"La EXCITACIÓN — golpee con lo que quiera (un DRUM, NOISE, una voz); el ataque del sonido se vuelve una baqueta. Libre → un ruido interno de −36 dB arquea el banco (modo autónomo — canto de copa).", "", ""};
         t["RESONATOR"]["in:strike"] = LearnEntry{"Excitador incorporado: cada flanco de subida inyecta una ráfaga de ruido de ~3 ms (un mazo). TRIGSEQ → STRK = el banco toca un ritmo.", "", ""};
         t["RESONATOR"]["in:freq_mod"] = LearnEntry{"CV 1 V/oct sumada a FREQ.", "", ""};
         t["RESONATOR"]["out:low"] = LearnEntry{"Suma del 1/3 grave de los parciales (con MIX).", "", ""};
@@ -4224,7 +4224,7 @@ inline void registrarLotesTraduzidos() {
         t["SWARM"]["cohesion"] = LearnEntry{"De lo suelto (0: cada uno en su tiempo, heterofonía) a lo cohesionado (1: todos en el mismo pulso, homorritmia).", "", ""};
         t["SWARM"]["gate_len"] = LearnEntry{"La duración del gate, en fracción del pulso.", "", ""};
         t["SWARM"]["in:scare"] = LearnEntry{"El susto: dispersa las fases al azar, y el cardumen se reagrupa en el tiempo que COHES permite.", "", ""};
-        t["SWARM"]["in:lead"] = LearnEntry{"Un reloj externo es el líder: todo el cardumen es arrastrado por él.", "", ""};
+        t["SWARM"]["in:lead"] = LearnEntry{"Un reloj externo es el líder: con COHES alto y un tempo cercano a RATE, todo el cardumen es arrastrado por él.", "", ""};
         t["SWARM"]["in:cohesion_cv"] = LearnEntry{"CV sumado a COHES.", "", ""};
         t["SWARM"]["out:g1"] = LearnEntry{"El pulso del pez 1.", "", ""};
         t["SWARM"]["out:g2"] = LearnEntry{"El pulso del pez 2.", "", ""};
@@ -4436,7 +4436,7 @@ inline void registrarLotesTraduzidos() {
         t["BOUNCE"]["out:h2"] = LearnEntry{"La altura de la pelota 2 (0–1).", "", ""};
         t["BOUNCE"]["out:h3"] = LearnEntry{"La altura de la pelota 3 (0–1).", "", ""};
         t["SPRING"]["decay"] = LearnEntry{"Cuánto sostiene el muelle (realimentación del lazo): más alto, cola más larga.", "", ""};
-        t["SPRING"]["tension"] = LearnEntry{"La tensión del muelle: la longitud del lazo, de 25 a 75 ms — corta y metálica o larga y suelta.", "", ""};
+        t["SPRING"]["tension"] = LearnEntry{"La tensión del muelle: el intervalo entre repeticiones, de 25 a 75 ms, y el color — corto y claro o largo y oscuro.", "", ""};
         t["SPRING"]["damp"] = LearnEntry{"El tono: un pasa-bajos en el lazo, de 6 kHz (brillante) a ~1,2 kHz (oscuro).", "", ""};
         t["SPRING"]["drip"] = LearnEntry{"Cuánto «boing»: la dispersión de los pasa-todo — los graves llegan después de los agudos, el chirp típico del muelle.", "", ""};
         t["SPRING"]["mix"] = LearnEntry{"Seco (0) ↔ húmedo (1) en la salida OUT.", "", ""};

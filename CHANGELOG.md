@@ -7,7 +7,14 @@ pronto.
 
 ---
 
-## Não publicado (desde a v0.1.15)
+## v0.1.16 — 2026-12-01
+
+> **English summary.** Sound changes in three modules, so saved patches that
+> use them will sound different: STRING (POS now selects the plucking point;
+> DRIVE is an amplifier after the string, and the note dies away), SPRING (TENS
+> also changes the colour; unchanged at the middle) and RESONATOR (the attack of
+> a sound at IN becomes a mallet). Corrected LEARN texts in four languages. The
+> browser page now works on phones and tablets.
 
 - **STRING, DRIVE:** vira um amplificador depois da corda, e alonga a nota.
   Antes, qualquer DRIVE deixava a nota sem fim. Em 0, o som é o mesmo.

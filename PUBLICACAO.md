@@ -1,5 +1,11 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.16 — preparação (1 dez. 2026)
+
+Autor: "ok, pode preparar e lançar". Motivo: o guia do site já descreve STRING,
+SPRING e RESONATOR novos. Provas ouvidas e aceitas por ele na página. O site
+fica na 0.1.15 até os pacotes serem baixados e abertos.
+
 ## Release v0.1.15 — 29 nov. 2026 (publicada)
 
 Execução `46222076350`: Linux, Windows e macOS, e a abertura no Fedora,
