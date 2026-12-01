@@ -102,6 +102,56 @@ TEXTOS = {
  "en": ("A short DRUM goes through the spring, with DRIP high and DAMP low: the surf sound.", "Raise DAMP and the echo darkens. Turn TENS: the spring’s repeats move closer together or farther apart."),
  "fr": ("Un DRUM court traverse le ressort, avec DRIP haut et DAMP bas : le son surf.", "Montez DAMP et l’écho s’assombrit. Tournez TENS : les répétitions du ressort se rapprochent ou s’éloignent."),
  "es": ("Un DRUM corto pasa por el muelle, con DRIP alto y DAMP bajo: el sonido surf.", "Suba DAMP y el eco se oscurece. Gire TENS: las repeticiones del muelle se acercan o se alejan.")},
+"PLL": {
+ "pt": ("Uma SEQUENCE move o OSC, e o PLL o persegue, um de cada lado.", "Mude RATIO para 2. Baixe LOCK: nas notas distantes ele se solta e bate contra o OSC."),
+ "en": ("A SEQUENCE moves OSC, and PLL chases it, one on each side.", "Set RATIO to 2. Lower LOCK: on distant notes it lets go and beats against OSC."),
+ "fr": ("Une SEQUENCE déplace l’OSC, et le PLL le poursuit, un de chaque côté.", "Mettez RATIO à 2. Baissez LOCK : sur les notes lointaines il lâche et bat contre l’OSC."),
+ "es": ("Una SEQUENCE mueve el OSC, y el PLL lo persigue, uno a cada lado.", "Ponga RATIO en 2. Baje LOCK: en las notas lejanas se suelta y bate contra el OSC.")},
+"ADDITIVE": {
+ "pt": ("A cada pulso o ENVELOPE abre o TILT: o som começa brilhante e escurece, como uma corda tocada.", "Leve STRCH para a direita: vira sino. Mova ODD de um lado ao outro."),
+ "en": ("On every pulse ENVELOPE opens TILT: the sound starts bright and darkens, like a plucked string.", "Move STRCH to the right: it becomes a bell. Move ODD from one side to the other."),
+ "fr": ("À chaque impulsion, l’ENVELOPE ouvre TILT : le son commence brillant et s’assombrit, comme une corde jouée.", "Amenez STRCH vers la droite : il devient cloche. Faites aller ODD d’un côté à l’autre."),
+ "es": ("Con cada pulso el ENVELOPE abre TILT: el sonido empieza brillante y se oscurece, como una cuerda tocada.", "Lleve STRCH a la derecha: se vuelve campana. Mueva ODD de un lado al otro.")},
+"OPERATOR": {
+ "pt": ("O ENVELOPE abre a modulação a cada nota: brilhante no ataque, suave no fim, como um piano elétrico.", "Suba INDEX. Troque RB por um valor quebrado: vira sino. Percorra ALGO."),
+ "en": ("ENVELOPE opens the modulation on every note: bright on the attack, soft at the end, like an electric piano.", "Raise INDEX. Set RB to a fractional value: it becomes a bell. Go through ALGO."),
+ "fr": ("L’ENVELOPE ouvre la modulation à chaque note : brillante à l’attaque, douce à la fin, comme un piano électrique.", "Montez INDEX. Donnez à RB une valeur fractionnaire : il devient cloche. Parcourez ALGO."),
+ "es": ("El ENVELOPE abre la modulación en cada nota: brillante en el ataque, suave al final, como un piano eléctrico.", "Suba INDEX. Ponga en RB un valor fraccionario: se vuelve campana. Recorra ALGO.")},
+"CHORD": {
+ "pt": ("Um acorde de quatro vozes anda com uma SEQUENCE lenta, atrás de um FILTER.", "Gire CHORD e ouça os formatos. Suba DTUNE: as vozes se alargam. Mexa no VLEAD."),
+ "en": ("A four-voice chord walks with a slow SEQUENCE, behind a FILTER.", "Turn CHORD and hear the shapes. Raise DTUNE: the voices widen. Play with VLEAD."),
+ "fr": ("Un accord à quatre voix avance avec une SEQUENCE lente, derrière un FILTER.", "Tournez CHORD et écoutez les formes. Montez DTUNE : les voix s’élargissent. Jouez avec VLEAD."),
+ "es": ("Un acorde de cuatro voces anda con una SEQUENCE lenta, detrás de un FILTER.", "Gire CHORD y escuche las formas. Suba DTUNE: las voces se ensanchan. Mueva VLEAD.")},
+"PULSAR": {
+ "pt": ("Um trem de pulsos na mesma nota, com o timbre movido por um FUNCTION lento, aberto em estéreo.", "Baixe FREQ até ouvir pulso a pulso, depois suba MASK e JITR: uma chuva."),
+ "en": ("A train of pulses on one note, its tone moved by a slow FUNCTION, open in stereo.", "Lower FREQ until you hear each pulse, then raise MASK and JITR: rain."),
+ "fr": ("Un train d’impulsions sur une même note, au timbre déplacé par un FUNCTION lent, ouvert en stéréo.", "Baissez FREQ jusqu’à entendre chaque impulsion, puis montez MASK et JITR : une pluie."),
+ "es": ("Un tren de pulsos en la misma nota, con el timbre movido por un FUNCTION lento, abierto en estéreo.", "Baje FREQ hasta oír cada pulso, después suba MASK y JITR: una lluvia.")},
+"WASP": {
+ "pt": ("Um baixo ácido: o ENVELOPE abre o WASP a cada pulso, com RESO e DRIVE altos.", "Gire CUT e GRIT. Leve MODE de um extremo ao outro."),
+ "en": ("An acid bass: ENVELOPE opens WASP on every pulse, with RESO and DRIVE high.", "Turn CUT and GRIT. Take MODE from one end to the other."),
+ "fr": ("Une basse acide : l’ENVELOPE ouvre le WASP à chaque impulsion, avec RESO et DRIVE hauts.", "Tournez CUT et GRIT. Faites aller MODE d’un extrême à l’autre."),
+ "es": ("Un bajo ácido: el ENVELOPE abre el WASP con cada pulso, con RESO y DRIVE altos.", "Gire CUT y GRIT. Lleve MODE de un extremo al otro.")},
+"RESONATOR": {
+ "pt": ("O CLOCK golpeia um corpo afinado, que toca a frase de uma SEQUENCE: uma marimba.", "Gire STRC: a marimba vira sino. Suba DECAY e as notas se prolongam."),
+ "en": ("CLOCK strikes a tuned body, which plays the phrase of a SEQUENCE: a marimba.", "Turn STRC: the marimba becomes a bell. Raise DECAY and the notes ring longer."),
+ "fr": ("Le CLOCK frappe un corps accordé, qui joue la phrase d’une SEQUENCE : un marimba.", "Tournez STRC : le marimba devient cloche. Montez DECAY et les notes se prolongent."),
+ "es": ("El CLOCK golpea un cuerpo afinado, que toca la frase de una SEQUENCE: una marimba.", "Gire STRC: la marimba se vuelve campana. Suba DECAY y las notas se prolongan.")},
+"SHAPE": {
+ "pt": ("Um seno dobrado pelo SHAPE, e um FUNCTION lento abre e fecha a dobra.", "Suba FOLD. Mova SYM para um lado: fica anasalado. Suba TEAR: cada ciclo rasga diferente."),
+ "en": ("A sine folded by SHAPE, and a slow FUNCTION opens and closes the fold.", "Raise FOLD. Move SYM to one side: it turns nasal. Raise TEAR: each cycle tears differently."),
+ "fr": ("Un sinus plié par le SHAPE, et un FUNCTION lent ouvre et ferme le pli.", "Montez FOLD. Déplacez SYM d’un côté : le son devient nasal. Montez TEAR : chaque cycle se déchire autrement."),
+ "es": ("Un seno plegado por el SHAPE, y un FUNCTION lento abre y cierra el pliegue.", "Suba FOLD. Mueva SYM hacia un lado: se vuelve nasal. Suba TEAR: cada ciclo se rasga distinto.")},
+"CHAOS": {
+ "pt": ("O CHAOS move o corte do filtro: fica um tempo numa região e salta para outra.", "Baixe DRIVE ou suba DAMP: os saltos rareiam. Troque MODO."),
+ "en": ("CHAOS moves the filter’s cutoff: it stays in one region for a while and jumps to another.", "Lower DRIVE or raise DAMP: the jumps become rarer. Change MODO."),
+ "fr": ("Le CHAOS déplace la coupure du filtre : il reste un temps dans une région et saute à une autre.", "Baissez DRIVE ou montez DAMP : les sauts se raréfient. Changez MODO."),
+ "es": ("El CHAOS mueve el corte del filtro: se queda un tiempo en una región y salta a otra.", "Baje DRIVE o suba DAMP: los saltos se hacen más raros. Cambie MODO.")},
+"ARP": {
+ "pt": ("Um acorde aberto em três oitavas vira uma linha, com alguns silêncios.", "Gire MODE: o mesmo acorde, outros desenhos. Troque CHORD e suba SKIP."),
+ "en": ("A chord spread over three octaves becomes a line, with some silences.", "Turn MODE: the same chord, other shapes. Change CHORD and raise SKIP."),
+ "fr": ("Un accord ouvert sur trois octaves devient une ligne, avec quelques silences.", "Tournez MODE : le même accord, d’autres dessins. Changez CHORD et montez SKIP."),
+ "es": ("Un acorde abierto en tres octavas se vuelve una línea, con algunos silencios.", "Gire MODE: el mismo acorde, otros dibujos. Cambie CHORD y suba SKIP.")},
 }
 ROTULOS = {
  "pt": dict(exemplo="Patch de exemplo", ouvir="Ouvir no navegador →", baixar="Baixar o patch (.rmp)", abrir="O arquivo abre no aplicativo e na página, pelo botão ABRIR.", todos="Todos os módulos", pagina="Página do módulo, com patch para ouvir →", ganho="GAIN do cabo em %s", desc="O módulo %s do Rasgo Modular: o que faz, os controles, os dados técnicos e um patch de exemplo para ouvir no navegador."),
