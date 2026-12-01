@@ -6,7 +6,7 @@ It is less a space than an object: a metal tank that sounds on its own. TENS is 
 
 ## Controles
 - DECAY: how long the tail lasts.
-- TENS: the spring tension; it changes the pitch of the "boing".
+- TENS: the spring tension. Down, the repeats move closer and get brighter; up, they move apart, darken and stretch the "boing".
 - DAMP: takes brightness out of the tail.
 - DRIP: how much of the spring's characteristic dispersion comes through.
 - MIX: the balance between the original sound and the spring.

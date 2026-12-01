@@ -14,5 +14,5 @@ Entradas: SCAR es el susto que dispersa el cardumen, LEAD un líder externo que 
 ## Experimente
 1. Conecte G1 a G4 a cuatro DRUM con COHES en 0: cuatro tempos sueltos. Suba COHES despacio y escuche formarse el cardumen.
 2. Conecte un disparo raro a SCAR: el cardumen se dispersa y se reagrupa.
-3. Conecte un CLOCK a LEAD: el cardumen pasa a seguir al líder.
+3. Conecte un CLOCK a LEAD, con un tempo cercano a RATE, y suba COHES: el cardumen sigue al líder.
 4. Conecte SYNC al nivel de un VCA: el sonido crece cuando el cardumen se junta.

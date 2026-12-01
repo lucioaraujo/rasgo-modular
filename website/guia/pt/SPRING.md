@@ -6,7 +6,7 @@ O SPRING é um reverb de mola. Num amplificador, a mola de verdade leva o som de
 
 ## Controles
 - DECAY: quanto a cauda dura.
-- TENS: a tensão da mola; muda a altura do "boing".
+- TENS: a tensão da mola. Para baixo, as repetições se aproximam e clareiam; para cima, se afastam, escurecem e arrastam o "boing".
 - DAMP: tira brilho da cauda.
 - DRIP: quanto da dispersão característica da mola aparece.
 - MIX: a proporção entre o som original e o da mola.

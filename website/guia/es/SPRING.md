@@ -6,7 +6,7 @@ Es menos un espacio que un objeto: un tanque de metal que suena por sí mismo. T
 
 ## Controles
 - DECAY: cuánto dura la cola.
-- TENS: la tensión del muelle; cambia la altura del "boing".
+- TENS: la tensión del muelle. Hacia abajo, las repeticiones se acercan y se aclaran; hacia arriba, se alejan, se oscurecen y estiran el "boing".
 - DAMP: quita brillo a la cola.
 - DRIP: cuánto aparece de la dispersión característica del muelle.
 - MIX: la proporción entre el sonido original y el del muelle.

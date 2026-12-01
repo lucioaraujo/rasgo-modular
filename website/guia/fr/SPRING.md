@@ -6,7 +6,7 @@ C'est moins un espace qu'un objet : une cuve de métal qui sonne d'elle-même. T
 
 ## Controles
 - DECAY : la durée de la queue.
-- TENS : la tension du ressort ; elle change la hauteur du « boing ».
+- TENS : la tension du ressort. Vers le bas, les répétitions se rapprochent et s'éclaircissent ; vers le haut, elles s'éloignent, s'assombrissent et étirent le « boing ».
 - DAMP : retire de la brillance à la queue.
 - DRIP : la part de la dispersion caractéristique du ressort.
 - MIX : l'équilibre entre le son d'origine et celui du ressort.

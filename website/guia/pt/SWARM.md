@@ -14,5 +14,5 @@ Entradas: SCAR é o susto que espalha o cardume, LEAD é um líder externo que t
 ## Experimente
 1. Ligue G1 a G4 em quatro DRUM com COHES em 0: quatro andamentos soltos. Suba COHES devagar e ouça o cardume se formar.
 2. Ligue um gatilho raro em SCAR: o cardume se espalha e se reagrupa.
-3. Ligue um CLOCK em LEAD: o cardume passa a seguir o líder.
+3. Ligue um CLOCK em LEAD, com o andamento perto do RATE, e suba COHES: o cardume passa a seguir o líder.
 4. Ligue SYNC no nível de um VCA: o som cresce quando o cardume se junta.

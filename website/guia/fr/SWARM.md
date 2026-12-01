@@ -14,5 +14,5 @@ Entrées : SCAR est la frayeur qui disperse le banc, LEAD un meneur externe que 
 ## Experimente
 1. Branchez G1 à G4 sur quatre DRUM avec COHES à 0 : quatre tempos dispersés. Montez COHES lentement et écoutez le banc se former.
 2. Branchez un déclencheur rare sur SCAR : le banc se disperse et se regroupe.
-3. Branchez un CLOCK sur LEAD : le banc se met à suivre le meneur.
+3. Branchez un CLOCK dans LEAD, avec un tempo proche de RATE, et montez COHES : l'essaim suit le meneur.
 4. Branchez SYNC sur le niveau d’un VCA : le son grandit quand le banc se resserre.

@@ -14,5 +14,5 @@ Inputs: SCAR is the scare that scatters the school, LEAD is an external leader t
 ## Experimente
 1. Patch G1 to G4 into four DRUM with COHES at 0: four loose tempos. Raise COHES slowly and hear the school form.
 2. Patch a rare trigger into SCAR: the school scatters and regroups.
-3. Patch a CLOCK into LEAD: the school starts to follow the leader.
+3. Patch a CLOCK into LEAD, with its tempo close to RATE, and raise COHES: the swarm follows the leader.
 4. Patch SYNC into the level of a VCA: the sound grows when the school comes together.
