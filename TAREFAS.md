@@ -185,6 +185,12 @@ pelo `git log` e pela conversa.
   OPERATOR, CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP.
   **SPRING (cor no TENS) e RESONATOR (maço) aplicados e na página (1/12)**,
   autor "ok aplique"; app, plugins e VCV na próxima versão.
+  **RETOMADA (1/12, 21h): página de tocar sem recompilar.** `rasgo_learn.cpp`
+  (textos do LEARN) passou de 6 GB no clang e o teto do cgroup o matou (20h48;
+  duas tentativas antes, às 20h25 e 20h18, também não terminaram e eu não li o
+  motivo). Pelo procedimento, OOM no boot = não iniciar. Conserto sugerido:
+  partir `LearnWidgetI18n.hpp` em unidades menores. No ar, a página tem o
+  motor v0.1.15-25 (mesmo DSP) e o LEARN antigo. Não subir o teto sem o autor.
   **v0.1.16 e VCV 2.1.2 publicados (1/12)**. **Manual, lote 5 PUBLICADO, 4
   línguas** (50 de 105): RUNGLER, MATTER, GENDYN, SPECTRA, PARAMETRIC, GLIDE,
   EPICYCLE, ORBIT, PENDULUM, BOUNCE.
