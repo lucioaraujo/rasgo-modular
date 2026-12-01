@@ -10,7 +10,7 @@ MATTER es el módulo de los objetos que resuenan, como campanas y placas; STRING
 - DAMP: el brillo. Alto vuelve oscura la cuerda, como una cuerda vieja; bajo conserva el brillo de una nueva.
 - POS: el punto donde se toca la cuerda. Cerca del centro, los armónicos pares desaparecen y el sonido se vuelve hueco.
 - EXCIT: cuánto ruido entra en el golpe, como el sonido del dedo o de la púa.
-- DRIVE: satura la cuerda por dentro, llevándola del sonido acústico a uno distorsionado.
+- DRIVE: un amplificador después de la cuerda. Levanta el cuerpo, aplana el golpe y alarga la nota, de lo acústico a lo distorsionado. El volumen sube con él.
 - MIX: la mezcla entre el golpe crudo y la cuerda. Al máximo, solo la cuerda.
 Entradas: IN, un sonido que hace vibrar la cuerda; PLK, un pulso que la pulsa; 1V/O, para la afinación; DMP, para cambiar el brillo.
 

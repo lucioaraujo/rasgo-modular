@@ -152,6 +152,56 @@ TEXTOS = {
  "en": ("A chord spread over three octaves becomes a line, with some silences.", "Turn MODE: the same chord, other shapes. Change CHORD and raise SKIP."),
  "fr": ("Un accord ouvert sur trois octaves devient une ligne, avec quelques silences.", "Tournez MODE : le même accord, d’autres dessins. Changez CHORD et montez SKIP."),
  "es": ("Un acorde abierto en tres octavas se vuelve una línea, con algunos silencios.", "Gire MODE: el mismo acorde, otros dibujos. Cambie CHORD y suba SKIP.")},
+"SWARM": {
+ "pt": ("Quatro sons tocam nos pulsos do SWARM, cada um no seu andamento.", "Suba COHES devagar: o cardume se forma, e os quatro passam a bater juntos."),
+ "en": ("Four sounds play on SWARM’s pulses, each at its own tempo.", "Raise COHES slowly: the school forms, and the four begin to beat together."),
+ "fr": ("Quatre sons jouent sur les impulsions du SWARM, chacun à son tempo.", "Montez COHES lentement : le banc se forme, et les quatre se mettent à battre ensemble."),
+ "es": ("Cuatro sonidos tocan en los pulsos del SWARM, cada uno a su tempo.", "Suba COHES despacio: el cardumen se forma, y los cuatro pasan a batir juntos.")},
+"SWIRL": {
+ "pt": ("Um acorde passa pelo SWIRL em chorus e se abre no estéreo.", "Troque TYPE. Em flanger, suba FBK e baixe RATE: um varrido metálico. Leve SPRD a zero."),
+ "en": ("A chord goes through SWIRL as a chorus and opens in stereo.", "Change TYPE. As a flanger, raise FBK and lower RATE: a metallic sweep. Take SPRD to zero."),
+ "fr": ("Un accord traverse le SWIRL en chorus et s’ouvre en stéréo.", "Changez TYPE. En flanger, montez FBK et baissez RATE : un balayage métallique. Ramenez SPRD à zéro."),
+ "es": ("Un acorde pasa por el SWIRL en chorus y se abre en estéreo.", "Cambie TYPE. En flanger, suba FBK y baje RATE: un barrido metálico. Lleve SPRD a cero.")},
+"HALL": {
+ "pt": ("Um acorde curto a cada pulso, numa sala grande.", "Suba DECAY e DAMP. Gire SIZE e PRE: o espaço muda de tamanho."),
+ "en": ("A short chord on every pulse, in a large room.", "Raise DECAY and DAMP. Turn SIZE and PRE: the space changes size."),
+ "fr": ("Un accord court à chaque impulsion, dans une grande salle.", "Montez DECAY et DAMP. Tournez SIZE et PRE : l’espace change de taille."),
+ "es": ("Un acorde corto con cada pulso, en una sala grande.", "Suba DECAY y DAMP. Gire SIZE y PRE: el espacio cambia de tamaño.")},
+"TAPE": {
+ "pt": ("Uma melodia passa pela fita, lenta e gasta.", "Suba WOW e FLUT: a fita balança. Suba WEAR: as falhas aparecem. Mude SPEED."),
+ "en": ("A melody goes through the tape, slow and worn.", "Raise WOW and FLUT: the tape wavers. Raise WEAR: dropouts appear. Change SPEED."),
+ "fr": ("Une mélodie passe par la bande, lente et usée.", "Montez WOW et FLUT : la bande tangue. Montez WEAR : les pertes apparaissent. Changez SPEED."),
+ "es": ("Una melodía pasa por la cinta, lenta y gastada.", "Suba WOW y FLUT: la cinta se balancea. Suba WEAR: aparecen los fallos. Cambie SPEED.")},
+"VOCODER": {
+ "pt": ("Cada batida de um DRUM abre o acorde no seu próprio timbre.", "Suba REL: as batidas se emendam. Gire SHIFT e BANDS."),
+ "en": ("Each hit of a DRUM opens the chord in its own tone.", "Raise REL: the hits run together. Turn SHIFT and BANDS."),
+ "fr": ("Chaque frappe d’un DRUM ouvre l’accord dans son propre timbre.", "Montez REL : les frappes se fondent. Tournez SHIFT et BANDS."),
+ "es": ("Cada golpe de un DRUM abre el acorde en su propio timbre.", "Suba REL: los golpes se funden. Gire SHIFT y BANDS.")},
+"FORMANT": {
+ "pt": ("Um acorde canta vogais, movido por um FUNCTION lento.", "Tire o cabo de VOW e gire VOWEL à mão. Suba RES e gire SHIFT."),
+ "en": ("A chord sings vowels, moved by a slow FUNCTION.", "Unplug the VOW cable and turn VOWEL by hand. Raise RES and turn SHIFT."),
+ "fr": ("Un accord chante des voyelles, déplacé par un FUNCTION lent.", "Retirez le câble de VOW et tournez VOWEL à la main. Montez RES et tournez SHIFT."),
+ "es": ("Un acorde canta vocales, movido por un FUNCTION lento.", "Quite el cable de VOW y gire VOWEL a mano. Suba RES y gire SHIFT.")},
+"DYNAMICS": {
+ "pt": ("O acorde abaixa a cada bumbo e volta: a respiração do sidechain.", "Mude REL e RATIO. Suba BRTH."),
+ "en": ("The chord ducks on every kick and returns: the breathing of a sidechain.", "Change REL and RATIO. Raise BRTH."),
+ "fr": ("L’accord baisse à chaque grosse caisse et revient : la respiration du sidechain.", "Changez REL et RATIO. Montez BRTH."),
+ "es": ("El acorde baja con cada bombo y vuelve: la respiración del sidechain.", "Cambie REL y RATIO. Suba BRTH.")},
+"CRUSH": {
+ "pt": ("Uma melodia em escada e poucos degraus, com falhas.", "Baixe RATE e BITS. Suba GLTCH, depois WRAP com DRIVE alto."),
+ "en": ("A stepped melody with few levels, and glitches.", "Lower RATE and BITS. Raise GLTCH, then WRAP with DRIVE high."),
+ "fr": ("Une mélodie en escalier, avec peu de niveaux et des ratés.", "Baissez RATE et BITS. Montez GLTCH, puis WRAP avec DRIVE haut."),
+ "es": ("Una melodía en escalera, con pocos niveles y fallos.", "Baje RATE y BITS. Suba GLTCH, después WRAP con DRIVE alto.")},
+"POLYGON": {
+ "pt": ("Três contra quatro: G1 num DRUM, G2 numa STRING, e os encontros num RESONATOR.", "Ponha N2 em 5. Gire F2: os encontros somem e voltam."),
+ "en": ("Three against four: G1 on a DRUM, G2 on a STRING, and the meetings on a RESONATOR.", "Set N2 to 5. Turn F2: the meetings vanish and return."),
+ "fr": ("Trois contre quatre : G1 sur un DRUM, G2 sur une STRING, et les rencontres sur un RESONATOR.", "Mettez N2 à 5. Tournez F2 : les rencontres disparaissent et reviennent."),
+ "es": ("Tres contra cuatro: G1 en un DRUM, G2 en una STRING, y los encuentros en un RESONATOR.", "Ponga N2 en 5. Gire F2: los encuentros desaparecen y vuelven.")},
+"SH": {
+ "pt": ("Cada pulso do CLOCK sorteia uma nota e um timbre.", "Gire CORR: num lado, notas agudas vêm escuras; no outro, brilhantes. Suba SLW1."),
+ "en": ("Each CLOCK pulse draws a note and a tone.", "Turn CORR: on one side, high notes come dark; on the other, bright. Raise SLW1."),
+ "fr": ("Chaque impulsion du CLOCK tire une note et un timbre.", "Tournez CORR : d’un côté, les notes aiguës viennent sombres ; de l’autre, brillantes. Montez SLW1."),
+ "es": ("Cada pulso del CLOCK sortea una nota y un timbre.", "Gire CORR: de un lado, las notas agudas salen oscuras; del otro, brillantes. Suba SLW1.")},
 }
 ROTULOS = {
  "pt": dict(exemplo="Patch de exemplo", ouvir="Ouvir no navegador →", baixar="Baixar o patch (.rmp)", abrir="O arquivo abre no aplicativo e na página, pelo botão ABRIR.", todos="Todos os módulos", pagina="Página do módulo, com patch para ouvir →", ganho="GAIN do cabo em %s", desc="O módulo %s do Rasgo Modular: o que faz, os controles, os dados técnicos e um patch de exemplo para ouvir no navegador."),

@@ -10,7 +10,7 @@ MATTER is the module for objects that ring, like bells and plates; STRING is the
 - DAMP: brightness. High makes the string dark, like an old string; low keeps the brightness of a new one.
 - POS: the point where the string is played. Near the middle, the even harmonics vanish and the sound turns hollow.
 - EXCIT: how much noise goes into the strike, like the sound of a finger or pick.
-- DRIVE: saturates the string from inside, taking it from an acoustic sound to a distorted one.
+- DRIVE: an amplifier after the string. It lifts the body, flattens the strike and lengthens the note, from acoustic to distorted. The volume rises with it.
 - MIX: the blend between the raw strike and the string. At maximum, only the string.
 Inputs: IN, a sound that makes the string vibrate; PLK, a pulse that plucks it; 1V/O, for tuning; DMP, to change the brightness.
 

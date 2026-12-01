@@ -10,7 +10,7 @@ MATTER est le module des objets qui résonnent, comme les cloches et les plaques
 - DAMP : la brillance. Haut, la corde devient sombre, comme une vieille corde ; bas, elle garde l'éclat d'une corde neuve.
 - POS : l'endroit où la corde est jouée. Près du milieu, les harmoniques pairs disparaissent et le son devient creux.
 - EXCIT : combien de bruit entre dans le coup, comme le son du doigt ou du médiator.
-- DRIVE : sature la corde de l'intérieur, l'emmenant du son acoustique à un son distordu.
+- DRIVE : un amplificateur après la corde. Il relève le corps, aplatit l'attaque et allonge la note, de l'acoustique au distordu. Le volume monte avec lui.
 - MIX : le mélange entre le coup brut et la corde. Au maximum, seulement la corde.
 Entrées : IN, un son qui fait vibrer la corde ; PLK, une impulsion qui la pince ; 1V/O, pour l'accord ; DMP, pour changer la brillance.
 

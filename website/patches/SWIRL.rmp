@@ -1,0 +1,12 @@
+rasgo-modular-patch 1
+node 0 CHORD freq=110 chord=0.3 voices=4
+node 1 SWIRL type=0 rate=0.3 depth=0.5 spread=1 mix=0.5
+node 2 MIXER gain1=-8 gain2=-8 pan1=-1 pan2=1
+node 3 MASTER gain=-3 limit=1
+node 4 OUT
+cable 0:0 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 1:0 -> 2:0 gain=1 conductance=1 feedback=0 state=intact
+cable 1:1 -> 2:1 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3

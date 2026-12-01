@@ -10,7 +10,7 @@ O MATTER é o módulo dos objetos que ressoam, como sinos e placas; o STRING é 
 - DAMP: o brilho. Alto deixa a corda escura, como uma corda velha; baixo mantém o brilho de uma corda nova.
 - POS: o ponto onde a corda é tocada. Perto do meio, os harmônicos pares somem e o som fica oco.
 - EXCIT: quanto ruído entra no golpe, como o som do dedo ou da palheta.
-- DRIVE: satura a corda por dentro, levando-a do som acústico a um som distorcido.
+- DRIVE: um amplificador depois da corda. Levanta o corpo, achata o golpe e alonga a nota, do som acústico ao distorcido. O volume sobe junto.
 - MIX: a mistura entre o golpe cru e a corda. No máximo, só a corda.
 Entradas: IN, um som que faz a corda vibrar; PLK, um pulso que a pinça; 1V/O, para a afinação; DMP, para mudar o brilho.
 

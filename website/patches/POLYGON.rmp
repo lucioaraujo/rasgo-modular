@@ -1,0 +1,17 @@
+rasgo-modular-patch 1
+node 0 POLYGON n1=3 n2=4 cycle=2
+node 1 DRUM tone=60 decay=0.3
+node 2 STRING freq=220 decay=0.9 exciter=1
+node 3 RESONATOR freq=440 decay=0.5
+node 4 MIXER gain1=0 gain2=12 gain3=0 pan2=-0.4 pan3=0.4
+node 5 MASTER gain=-9 limit=1
+node 6 OUT
+cable 0:0 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:1 -> 2:1 gain=1 conductance=1 feedback=0 state=intact
+cable 0:4 -> 3:1 gain=1 conductance=1 feedback=0 state=intact
+cable 1:0 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 4:1 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 4:2 gain=1 conductance=1 feedback=0 state=intact
+cable 4:0 -> 5:0 gain=1 conductance=1 feedback=0 state=intact
+cable 5:0 -> 6:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4 5

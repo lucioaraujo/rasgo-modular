@@ -185,14 +185,10 @@ pelo `git log` e pela conversa.
   OPERATOR, CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP.
   **SPRING (cor no TENS) e RESONATOR (maço) aplicados e na página (1/12)**,
   autor "ok aplique"; app, plugins e VCV na próxima versão.
-  **Manual, lote 4 (1/12), pt, à espera da escuta:** SWARM, SWIRL, HALL, TAPE,
-  VOCODER, FORMANT, DYNAMICS, CRUSH, POLYGON, SH em `.local-build/lote4/` (8842).
-  **STRING, DRIVE (decisão do autor):** com DRIVE ≥ 0,05 o ganho do laço passa
-  de 1 e a nota nunca morre, ~45 dB mais alta. 1ª proposta (tanh(v·g)/g)
-  RECUSADA: o autor ouviu que as quatro eram iguais ao DRIVE 0, e a medida
-  confirmou. 2ª prova em 8842/drive2/ (código `scratch/drive/F` e `G`): laço
-  limpo e saturação DEPOIS da corda (ganho exponencial até 250×); G também
-  alonga a nota. DRIVE 0 idêntico, 5 seeds iguais. Nada aplicado.
+  **Manual, lote 4 PUBLICADO (1/12), 4 línguas** (40 de 105). **STRING, DRIVE
+  refeito** (sugestão minha, aceita: "B, aplique"): amplificador depois da corda, alonga a nota;
+  na página; app, plugins e VCV na próxima versão. Regra aprendida: antes de
+  entregar uma prova, medir se as opções soam diferentes ENTRE SI.
   SPRING: TENS alto afasta as repetições (25 a 75 ms); autor: "deixe como está".
   **Manual, lote 2 PUBLICADO (1/12), 4 línguas** (20 de 105 módulos); lote 1:
   autor aceitou o FILTER com GAIN 2. **STRING consertada** (pente circular,
