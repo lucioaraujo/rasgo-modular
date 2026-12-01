@@ -280,10 +280,38 @@ void testPluckPositionNulls() {
 
 }  // namespace
 
+// DRIVE satura sem tornar a nota infinita (defeito achado em 1/12/2026: com
+// DRIVE 0,05 o laço passava de 1 e a corda oscilava para sempre).
+void testDriveStillDecays() {
+    const auto ring = [](const float drive) {
+        StringVoice s;
+        s.setParameter("decay", 0.7f);
+        s.setParameter("drive", drive);
+        return pluckRing(s, 144000);
+    };
+    const auto level = [](const std::vector<float>& y, const std::size_t a) {
+        double e = 0.0;
+        for (std::size_t i = a; i < a + 9600; ++i) e += y[i] * static_cast<double>(y[i]);
+        return std::sqrt(e / 9600.0);
+    };
+    const auto clean = ring(0.0f);
+    double previous = level(clean, 4800);
+    for (const float d : {0.1f, 0.5f, 1.0f}) {
+        const auto y = ring(d);
+        EXPECT(level(y, 4800) > 1.2 * previous);          // cada DRIVE soa diferente do anterior
+        EXPECT(level(y, 134000) < 0.1 * level(y, 4800));  // e a nota morre
+        double mean = 0.0;
+        for (std::size_t i = 4800; i < 134000; ++i) mean += y[i];
+        EXPECT(std::fabs(mean / 129200.0) < 0.005);       // sem DC
+        previous = level(y, 4800);
+    }
+}
+
 int main() {
     testPluckPitch();
     testPluckTuningCents();
     testPluckPositionNulls();
+    testDriveStillDecays();
     testDecayControlsSustain();
     testDampingBrightness();
     testBowedStability();

@@ -9,6 +9,8 @@ pronto.
 
 ## Não publicado (desde a v0.1.15)
 
+- **STRING, DRIVE:** vira um amplificador depois da corda, e alonga a nota.
+  Antes, qualquer DRIVE deixava a nota sem fim. Em 0, o som é o mesmo.
 - **SPRING:** TENS muda também a cor da mola (esticada clareia, frouxa
   escurece); no meio, o som é o mesmo.
 - **RESONATOR:** o ataque de um som em IN vira maço e acende MID e HIGH.

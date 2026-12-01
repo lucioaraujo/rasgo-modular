@@ -92,6 +92,7 @@ public:
         apState_ = 0.0f;
         lastApOut_ = 0.0f;
         prevPluck_ = 0.0f;
+        driveDc_ = 0.0f;
         rngState_ = 0x6A09E667F3BCC909ULL;
     }
 
@@ -151,8 +152,19 @@ public:
             ? clampf(std::sin(0.5f * w0 * (1.0f - frac)) / apDen, -0.99f, 0.99f)
             : (1.0f - frac) / (1.0f + frac);
         // ganho de realimentação (sustain), sempre < 1
-        const float fbGain = 0.86f + decay * 0.139f;   // 0,86 .. 0,999
-        const float driveGain = 1.0f + drive * 5.0f;
+        // o DRIVE também alonga a nota, sem o laço passar de 1
+        const float fbBase = 0.86f + decay * 0.139f;
+        const float fbGain = fbBase + (0.9992f - fbBase) * 0.6f * drive;   // 0,86 .. 0,999
+        // DRIVE = um amplificador DEPOIS da corda (1/12/2026, sugestão da
+        // sessão de trabalho, ouvida e aceita pelo autor). Antes o ganho ia dentro do laço: com DRIVE ≥ 0,05
+        // ele passava de 1 e a nota nunca morria. Ganho exponencial até 250×
+        // (o corpo da corda fica ~46 dB abaixo do estalo do golpe), curva um
+        // pouco assimétrica e sem DC. Em 0, a corda limpa.
+        const float ampGain = std::exp(drive * std::log(250.0f));
+        const float ampLevel = std::pow(ampGain, -0.27f);
+        const float ampBias = 0.25f * drive;
+        const float ampOffset = std::tanh(ampBias);
+        const float dcCoef = 1.0f - std::exp(-33.6f / sampleRate_);
 
         for (std::size_t frame = 0; frame < frames; ++frame) {
             if (pluck) {
@@ -182,12 +194,18 @@ public:
             float v = fbGain * ap;
             if (in)
                 v += 0.35f * in->at(0, frame);
-            v = std::tanh(v * driveGain);
+            v = std::tanh(v);
             buffer_[writePos_] = v;
             writePos_ = (writePos_ + 1) % bufLen_;
 
             const float dry = in ? in->at(0, frame) : 0.0f;
-            const float outValue = mix * ap + (1.0f - mix) * dry;
+            float body = ap;
+            if (drive > 0.0f) {
+                const float q = std::tanh(ap * ampGain + ampBias) - ampOffset;
+                driveDc_ += (q - driveDc_) * dcCoef;
+                body = (q - driveDc_) * ampLevel;
+            }
+            const float outValue = mix * body + (1.0f - mix) * dry;
             for (std::size_t channel = 0; channel < channels; ++channel)
                 out.at(channel, frame) = outValue;
         }
@@ -218,7 +236,8 @@ private:
         // a excitação é um período da corda. Até 1/12/2026 subtraía-se a
         // amostra anterior em vez da atrasada por `position`, e o POS quase
         // não agia. O tanh do laço reenche parte dos vales nos golpes fortes
-        // (é o caráter da corda; decisão do autor: fica).
+        // (é o caráter da corda; sugestão da sessão, aceita
+        // pelo autor: fica).
         float prev = 0.0f;
         for (int i = 0; i < intDelay; ++i) {
             const float n = whiteNoise();
@@ -247,6 +266,7 @@ private:
     float apState_ = 0.0f;
     float lastApOut_ = 0.0f;
     float prevPluck_ = 0.0f;
+    float driveDc_ = 0.0f;
     std::uint64_t rngState_ = 0x6A09E667F3BCC909ULL;
 };
 
