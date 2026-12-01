@@ -183,10 +183,13 @@ pelo `git log` e pela conversa.
   testado.
   **Manual, lote 3 PUBLICADO (1/12), 4 línguas** (30 de 105): PLL, ADDITIVE,
   OPERATOR, CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP.
-  **Duas provas à espera da escuta** (8841/ab/, código em `scratch/ab/`, nada
-  aplicado): SPRING, o TENS muda também a cor (no meio idêntica byte a byte);
-  RESONATOR, o ataque em IN vira maço (DRUM: MID −48 → −34, HIGH −61 → −38 dB;
-  STRK idêntico). Juntas mudam 1 de 10 seeds (a 6346258716288990775).
+  **SPRING (cor no TENS) e RESONATOR (maço) aplicados e na página (1/12)**,
+  autor "ok aplique"; app, plugins e VCV na próxima versão.
+  **Manual, lote 4 (1/12), pt, à espera da escuta:** SWARM, SWIRL, HALL, TAPE,
+  VOCODER, FORMANT, DYNAMICS, CRUSH, POLYGON, SH em `.local-build/lote4/` (8842).
+  **STRING, DRIVE (decisão do autor):** com DRIVE ≥ 0,05 o ganho do laço passa
+  de 1 e a nota nunca morre, ~45 dB mais alta. Proposta: tanh(v·g)/g. Prova em
+  8842/ab/ e `scratch/drive/`; 10 seeds iguais. Nada aplicado.
   SPRING: TENS alto afasta as repetições (25 a 75 ms); autor: "deixe como está".
   **Manual, lote 2 PUBLICADO (1/12), 4 línguas** (20 de 105 módulos); lote 1:
   autor aceitou o FILTER com GAIN 2. **STRING consertada** (pente circular,
