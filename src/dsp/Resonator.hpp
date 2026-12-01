@@ -90,6 +90,8 @@ public:
         }
         prevStrike_ = 0.0f;
         strikeEnv_ = 0.0f;
+        fastEnv_ = slowEnv_ = malletEnv_ = 0.0f;
+        malletHold_ = 0;
         rng_ = 0x5E50A70DE1A1C0FFULL;
         cP_ = -1;
         coefPrimed_ = false;
@@ -144,6 +146,8 @@ public:
             static_cast<float>(std::max(1, P - miEnd)));
 
         const float burstDecay = std::exp(-1.0f / (0.003f * sr_));
+        const float fastCoef = 1.0f - std::exp(-1.0f / (0.002f * sr_));
+        const float slowCoef = 1.0f - std::exp(-1.0f / (0.06f * sr_));
         for (std::size_t f = 0; f < frames; ++f) {
             float x = inB ? inB->at(0, f)
                           : (rnd11() * 0.45f);
@@ -155,6 +159,26 @@ public:
                 strikeEnv_ *= burstDecay;
             }
 
+            // o ATAQUE de um som em IN vira maço (1/12/2026, OK do autor): um
+            // golpe grave não excitava os modos agudos, e MID e HIGH ficavam
+            // mudas com um DRUM. A energia de 2 ms dispara sobre a de 60 ms, e
+            // a força da rajada (a do STRK) acompanha o som
+            float mallet = 0.0f;
+            if (inB) {
+                const float mag = std::isfinite(x) ? std::fabs(x) : 0.0f;
+                fastEnv_ += (mag - fastEnv_) * fastCoef;
+                slowEnv_ += (mag - slowEnv_) * slowCoef;
+                if (malletHold_ > 0) --malletHold_;
+                else if (fastEnv_ > 0.01f && fastEnv_ > 4.0f * slowEnv_) {
+                    malletEnv_ = 1.0f;
+                    malletHold_ = static_cast<int>(0.06f * sr_);
+                }
+                if (malletEnv_ > 1.0e-4f) {
+                    mallet = malletEnv_ * std::min(1.0f, fastEnv_) * rnd11() * 60.0f;
+                    malletEnv_ *= burstDecay;
+                }
+            }
+
             float bl = 0.0f, bm = 0.0f, bh = 0.0f;
             for (int k = 0; k < P; ++k) {
                 a1_[k] += (ta1_[k] - a1_[k]) * cs;
@@ -162,7 +186,7 @@ public:
                 b0_[k] += (tb0_[k] - b0_[k]) * cs;
                 g_[k]  += (tg_[k]  - g_[k])  * cs;
                 const float y = a1_[k] * y1_[k] + a2_[k] * y2_[k]
-                              + b0_[k] * x;
+                              + b0_[k] * (x + mallet);
                 y2_[k] = y1_[k];
                 y1_[k] = y;
                 const float yn = y * g_[k];       // normaliza o ganho ressonante
@@ -233,6 +257,8 @@ private:
     float ta1_[kMax] = {}, ta2_[kMax] = {}, tb0_[kMax] = {}, tg_[kMax] = {};
     bool coefPrimed_ = false;
     float prevStrike_ = 0.0f;
+    float fastEnv_ = 0.0f, slowEnv_ = 0.0f, malletEnv_ = 0.0f;
+    int malletHold_ = 0;
     float strikeEnv_ = 0.0f;
     std::uint64_t rng_ = 0x5E50A70DE1A1C0FFULL;
     int cP_ = -1;

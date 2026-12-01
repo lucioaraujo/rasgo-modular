@@ -139,12 +139,40 @@ void testFractionalReadKeepsTheTreble() {
     check(lag > -0.35f && lag < 0.1f, "o Lagrange cúbico mantém 8 kHz (a poucos décimos de dB)");
 }
 
+// TENS muda também a cor (1/12/2026): esticada mais clara, frouxa mais escura.
+void testTensionColour() {
+    const auto bright = [](const float tension) {
+        Spring m;
+        m.setParameter("tension", tension);
+        m.setParameter("damp", 0.15f);
+        const auto r = run(m, static_cast<int>(1.5 * kSr / kB), impulse());
+        double d = 0.0, e = 1e-30;
+        for (std::size_t i = 1; i < r.wet.size(); ++i) {
+            const double v = r.wet[i], u = r.wet[i - 1];
+            d += (v - u) * (v - u); e += v * v;
+        }
+        return std::sqrt(d / e);
+    };
+    const double tight = bright(0.0f), middle = bright(0.5f), slack = bright(1.0f);
+    std::cout << "cor da tensão: " << tight << " / " << middle << " / " << slack << "\n";
+    EXPECT(tight > 1.15 * middle && middle > 1.15 * slack);
+    // extremos, com DECAY e DRIP no máximo e a tensão varrida: não dispara
+    Spring m;
+    m.setParameter("decay", 0.97f);
+    m.setParameter("drip", 1.0f);
+    const auto r = run(m, static_cast<int>(12 * kSr / kB), impulse(), {},
+                       [](std::size_t n) { return std::sin(0.0002f * static_cast<float>(n)); });
+    EXPECT(energy(r.wet, static_cast<std::size_t>(11 * kSr), static_cast<std::size_t>(12 * kSr))
+           < energy(r.wet, 0, static_cast<std::size_t>(kSr)));
+}
+
 int main() {
     testFractionalReadKeepsTheTreble();
     testTailAndDecay();
     testEchoAtLoopLength();
     testMixAndKick();
     testTensionCvAndRobustness();
+    testTensionColour();
     if (g_failures == 0) std::cout << "SPRING: todos os testes passaram\n";
     return g_failures == 0 ? 0 : 1;
 }

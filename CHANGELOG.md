@@ -9,6 +9,9 @@ pronto.
 
 ## Não publicado (desde a v0.1.15)
 
+- **SPRING:** TENS muda também a cor da mola (esticada clareia, frouxa
+  escurece); no meio, o som é o mesmo.
+- **RESONATOR:** o ataque de um som em IN vira maço e acende MID e HIGH.
 - **STRING: POS age de verdade.** O golpe passa pelo pente da posição, dando a
   volta no laço; antes o knob quase não mudava o som. Patches e seeds com
   STRING mudam um pouco (até +2 dB de pico).

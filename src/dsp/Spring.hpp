@@ -27,7 +27,10 @@
 //  (a) KICK — um gatilho que SACODE o tanque: um estalo de ruído (semeado)
 //      entra direto nas molas — o "crash" de quem chuta o amplificador;
 //  (b) TENS por CV — a tensão (o comprimento do laço) pode andar, e a mola
-//      inteira desafina e geme (com suavização, sem clique).
+//      inteira desafina e geme (com suavização, sem clique);
+//  (c) TENS muda também a COR (1/12/2026, OK do autor): esticada (0) clareia e
+//      afrouxada (1) escurece e arrasta mais o chirp. No meio (0,5) a mola é
+//      exatamente a de antes.
 //
 // Parâmetros: DECAY (realimentação), TENS (laço de 25 a 75 ms), DAMP (o tom:
 // passa-baixa de 6 kHz a 1,2 kHz), DRIP (quanto chirp: o coeficiente dos
@@ -113,6 +116,7 @@ public:
         const std::size_t frames = outputs[0].frames();
         const std::size_t channels = outputs[0].channels();
         const std::size_t len = springs_[0].line.size();
+        float aT = a, lpT = lpCoef;   // a cor da tensão, a cada 16 amostras
         for (std::size_t f = 0; f < frames; ++f) {
             float x = 0.0f;
             if (in) {
@@ -139,6 +143,15 @@ public:
             tensionSm_ += (target - tensionSm_) * smooth;
             const float baseDelay = (0.025f + 0.05f * tensionSm_) * sr_;
 
+            if ((f & 15u) == 0u) {
+                const float slack = 2.0f * (tensionSm_ - 0.5f);   // −1 esticada … +1 frouxa
+                if (slack == 0.0f) { aT = a; lpT = lpCoef; }
+                else {
+                    aT = std::clamp(a + 0.20f * slack, 0.1f, 0.85f);
+                    lpT = 1.0f - std::exp(-6.2831853f
+                        * std::min(0.4f * sr_, cutoff * std::exp2(-slack)) / sr_);
+                }
+            }
             std::array<float, 2> wet{};
             for (int s = 0; s < 2; ++s) {
                 auto& sp = springs_[static_cast<std::size_t>(s)];
@@ -147,8 +160,8 @@ public:
                 // linear, que abafava os agudos conforme a tensão andava —
                 // ver `DelayRead.hpp`); a tensão anda sem clique
                 float y = readDelayLagrange(sp.line.data(), len, sp.w, d);
-                for (auto& st : sp.ap) y = st.run(y, a);
-                sp.lp += (y - sp.lp) * lpCoef;
+                for (auto& st : sp.ap) y = st.run(y, aT);
+                sp.lp += (y - sp.lp) * lpT;
                 // anti-DC no laço
                 const float dc = sp.lp - sp.dcx + 0.995f * sp.dcy;
                 sp.dcx = sp.lp; sp.dcy = dc;

@@ -240,6 +240,31 @@ void testPanel() {
 
 }  // namespace
 
+// O ataque de um som em IN vira maço (1/12/2026): um golpe grave acende os modos
+// agudos, na proporção da força; um som que entra devagar, não.
+void testMalletOnAttack() {
+    const auto thump = [](const float level) {
+        return Gen([level](std::size_t n) {
+            const double t = static_cast<double>(n % 24000) / kSr;
+            return level * static_cast<float>(std::exp(-t / 0.03) * std::sin(6.283185 * 150.0 * t));
+        });
+    };
+    const auto high = [](const Gen& in, const std::size_t a, const std::size_t b) {
+        Resonator r;
+        return rms(run(r, 400, {in, {}, {}}, 2), a, b);
+    };
+    const double strong = high(thump(0.8f), 0, 96000), weak = high(thump(0.2f), 0, 96000);
+    std::cout << "maço, saída HIGH: forte " << strong << ", fraco " << weak << "\n";
+    EXPECT(strong > 0.004);
+    EXPECT(strong > 2.0 * weak && weak > 1e-5);
+    // o mesmo tom, entrando em 1 s: nada na HIGH
+    const double slow = high([](std::size_t n) {
+        const double t = static_cast<double>(n) / kSr;
+        return 0.8f * static_cast<float>(std::min(1.0, t) * std::sin(6.283185 * 150.0 * t));
+    }, 48000, 96000);
+    EXPECT(slow < 0.1 * strong);
+}
+
 int main() {
     testHarmonics();
     testDecayTime();
@@ -249,6 +274,7 @@ int main() {
     testBypass();
     testPosition();
     testStrike();
+    testMalletOnAttack();
     testAutonomous();
     testDeterminismAndStability();
     testPanel();
