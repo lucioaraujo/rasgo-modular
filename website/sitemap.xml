@@ -450,6 +450,326 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/NOISE.html"/>
   </url>
   <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/STRING-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/STRING-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/STRING-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/STRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/DRUM.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/WAVETABLE.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LPG-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LPG-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LPG-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LPG.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LADDER.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/VCA4.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/FUNCTION.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/LOGIC.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/TURING-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/TURING-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/TURING-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/TURING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+  </url>
+  <url>
+    <loc>https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING-es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/SPRING.html"/>
+  </url>
+  <url>
     <loc>https://lucioaraujo.github.io/rasgo-modular/play/</loc>
   </url>
 </urlset>

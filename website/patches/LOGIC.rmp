@@ -1,0 +1,16 @@
+rasgo-modular-patch 1
+node 0 CLOCK bpm=120 mult=2 drift=0 fill=5 length=8
+node 1 TURING length=8 lock=1
+node 2 LOGIC 
+node 3 DRUM tone=120 decay=0.25 snap=0.3
+node 4 MIXER gain1=3
+node 5 MASTER gain=-3 limit=1
+node 6 OUT
+cable 0:0 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:1 -> 2:1 gain=1 conductance=1 feedback=0 state=intact
+cable 1:2 -> 2:2 gain=1 conductance=1 feedback=0 state=intact
+cable 2:3 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+cable 4:0 -> 5:0 gain=1 conductance=1 feedback=0 state=intact
+cable 5:0 -> 6:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4 5

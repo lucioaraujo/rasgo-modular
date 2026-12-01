@@ -1,0 +1,21 @@
+rasgo-modular-patch 1
+node 0 OSC freq=110 drift=0
+node 1 RESONATOR 
+node 2 FUNCTION rate=0.3
+node 3 CHAOS rate=3
+node 4 NOISE rate=2 slew=0.8
+node 5 VCA4 level1=0 level2=0.1 level3=0.6 cv1_amt=0.5 mix_gain=1.4
+node 6 MIXER gain1=0
+node 7 MASTER gain=-3 limit=1
+node 8 OUT
+cable 0:2 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 1:0 -> 5:0 gain=1 conductance=1 feedback=0 state=intact
+cable 1:1 -> 5:2 gain=1 conductance=1 feedback=0 state=intact
+cable 1:2 -> 5:4 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 5:1 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 5:3 gain=1 conductance=1 feedback=0 state=intact
+cable 4:4 -> 5:5 gain=1 conductance=1 feedback=0 state=intact
+cable 5:4 -> 6:0 gain=1 conductance=1 feedback=0 state=intact
+cable 6:0 -> 7:0 gain=1 conductance=1 feedback=0 state=intact
+cable 7:0 -> 8:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4 5 6 7

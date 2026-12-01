@@ -17,5 +17,5 @@ Entradas: IN, um som que faz a corda vibrar; PLK, um pulso que a pinça; 1V/O, p
 ## Experimente
 1. Ligue OUT numa entrada do MIXER, e a saída EUC do CLOCK na entrada PLK. A corda é pinçada no ritmo do relógio.
 2. Gire DECAY: das notas secas às que se emendam.
-3. Mova POS devagar e ouça o timbre mudar com o ponto do toque.
+3. Com EXCIT baixo, mova POS devagar e ouça o timbre mudar com o ponto do toque.
 4. Ligue a saída PTCH de uma SEQUENCE, movida pelo mesmo CLOCK, na entrada 1V/O. Agora a corda toca uma linha melódica.

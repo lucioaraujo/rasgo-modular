@@ -17,5 +17,5 @@ Entrées : IN, un son qui fait vibrer la corde ; PLK, une impulsion qui la pince
 ## Experimente
 1. Branchez OUT sur une entrée du MIXER, et la sortie EUC du CLOCK sur l'entrée PLK. La corde est pincée au rythme de l'horloge.
 2. Tournez DECAY : des notes sèches à celles qui s'enchaînent.
-3. Déplacez POS lentement et écoutez le timbre changer avec le point de jeu.
+3. Avec EXCIT bas, déplacez POS lentement et écoutez le timbre changer avec le point de jeu.
 4. Branchez la sortie PTCH d'une SEQUENCE, menée par le même CLOCK, sur l'entrée 1V/O. La corde joue maintenant une ligne mélodique.

@@ -17,5 +17,5 @@ Entradas: IN, un sonido que hace vibrar la cuerda; PLK, un pulso que la pulsa; 1
 ## Experimente
 1. Conecte OUT a una entrada del MIXER, y la salida EUC del CLOCK a la entrada PLK. La cuerda se pulsa al ritmo del reloj.
 2. Gire DECAY: de notas secas a notas que se encadenan.
-3. Mueva POS despacio y escuche cómo cambia el timbre con el punto de toque.
+3. Con EXCIT bajo, mueva POS despacio y escuche cómo cambia el timbre con el punto de toque.
 4. Conecte la salida PTCH de una SEQUENCE, movida por el mismo CLOCK, a la entrada 1V/O. Ahora la cuerda toca una línea melódica.

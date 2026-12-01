@@ -17,5 +17,5 @@ Inputs: IN, a sound that makes the string vibrate; PLK, a pulse that plucks it; 
 ## Experimente
 1. Connect OUT to a MIXER input, and the EUC output of CLOCK to the PLK input. The string is plucked in time with the clock.
 2. Turn DECAY: from dry notes to notes that run into each other.
-3. Move POS slowly and hear the tone change with the playing point.
+3. With EXCIT low, move POS slowly and hear the tone change with the playing point.
 4. Connect the PTCH output of a SEQUENCE, driven by the same CLOCK, to the 1V/O input. Now the string plays a melodic line.
