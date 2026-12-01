@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MATTER — Rasgo Modular</title>
+<meta name="description" content="Rasgo Modular’s MATTER module: what it does, its controls, technical data and an example patch to listen to in the browser." />
+<link rel="icon" href="../assets/identity/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/identity/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="../assets/identity/favicon-256.png" />
+<link rel="stylesheet" href="../styles.css" />
+<script src="../assets/contact.js" defer></script>
+<!-- SEO:INICIO — gerado por seo.py; editar lá, não aqui -->
+<link rel="canonical" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER-en.html">
+<link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER.html">
+<link rel="alternate" hreflang="en" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER-en.html">
+<link rel="alternate" hreflang="fr" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER-fr.html">
+<link rel="alternate" hreflang="es" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER-es.html">
+<link rel="alternate" hreflang="x-default" href="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rasgo Modular">
+<meta property="og:title" content="MATTER — Rasgo Modular">
+<meta property="og:description" content="Rasgo Modular’s MATTER module: what it does, its controls, technical data and an example patch to listen to in the browser.">
+<meta property="og:url" content="https://lucioaraujo.github.io/rasgo-modular/manual/MATTER-en.html">
+<meta property="og:image" content="https://lucioaraujo.github.io/rasgo-modular/assets/images/og-rasgo-modular.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rasgo Modular running: a three-row rack of modules with gradient stripes in each family colour and silver knobs, crossed by some sixty orange and blue cables.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rasgo Modular",
+  "description": "Rasgo Modular’s MATTER module: what it does, its controls, technical data and an example patch to listen to in the browser.",
+  "url": "https://lucioaraujo.github.io/rasgo-modular/",
+  "inLanguage": "en",
+  "image": "https://lucioaraujo.github.io/rasgo-modular/assets/images/og-rasgo-modular.jpg",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Modular synthesizer",
+  "operatingSystem": "Linux, Windows, macOS",
+  "softwareVersion": "0.1.16",
+  "downloadUrl": "https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Lúcio Araújo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RASGO",
+    "url": "https://rasgoinstruments.arquiviagem.net/"
+  },
+  "sameAs": [
+    "https://github.com/lucioaraujo/rasgo-modular"
+  ]
+}
+</script>
+<script>(function(){var K='rasgo-lingua',M={pt:'index.html',en:'en.html',fr:'fr.html',es:'es.html'};function g(){try{return localStorage.getItem(K)}catch(e){return null}}function s(v){try{localStorage.setItem(K,v)}catch(e){}}var l=(document.documentElement.lang||'').slice(0,2).toLowerCase(),p=location.pathname,base=location.origin+p.replace(/[^/]*$/,''),r=document.referrer||'';if(/\/(index\.html)?$/.test(p)&&l==='pt'&&r.indexOf(base)!==0&&!/[?&]lang=pt/.test(location.search)&&!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var c=g();if(!c){var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];c='en';for(var i=0;i<L.length;i++){var x=String(L[i]).slice(0,2).toLowerCase();if(M[x]){c=x;break}}}if(c!=='pt'&&M[c]){location.replace(M[c]+location.hash);return}}if(M[l])s(l);})();</script>
+<!-- SEO:FIM -->
+</head>
+<body>
+<div class="rasgo-strip"><a href="https://rasgoinstruments.arquiviagem.net/">RASGO — family of instruments and sound research</a></div>
+<a class="skip-link" href="#conteudo">Skip to content</a>
+
+<div class="site-header">
+  <a class="brand" href="#top" aria-label="Rasgo Modular">
+<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="6.63 12.62 258.74 30.75" role="img" aria-label="RASGO">
+  <path fill="currentColor" d="M 8.0120798,40.29824 C 7.252945,38.879784 6.6318348,33.822641 6.6318348,29.060145 c 0,-12.794058 0.1058025,-12.84956 24.4952382,-12.84956 21.305108,0 23.504762,0.5615 23.504762,6 0,5.270564 -2.382823,6 -19.6,6 -16.4,0 -16.4,0 -16.4,5.733334 0,8.456585 -7.191687,12.759725 -10.6197552,6.354321 z M 59.932167,39.457119 c -2.019723,-5.312274 -1.575796,-16.926571 0.775273,-20.283192 2.732511,-3.901206 41.38639,-4.644203 45.16249,-0.868103 4.465,4.464996 2.37351,22.782804 -2.74806,24.068236 -4.507357,1.131273 -6.948629,-1.479657 -7.418446,-7.933987 -0.404923,-5.562821 -0.404923,-5.562821 -12.071589,-5.948065 -7.427558,-0.245264 -11.666667,0.118093 -11.666667,1 0,0.808165 3.47158,1.393749 8.333333,1.405661 10.934075,0.02679 14.911842,3.249251 11.614974,9.409506 -2.44559,4.569626 -30.201236,3.831888 -31.981308,-0.850056 z m 51.985153,0.664056 c -3.7693,-7.042995 0.91607,-9.243923 19.67859,-9.243923 18.03411,0 21.83006,-2.210131 5.03593,-2.932099 -9.33334,-0.401234 -9.33334,-0.401234 -9.73629,-6.650398 -0.50041,-7.760671 3.00717,-10.742235 8.44545,-7.178932 2.1369,1.400149 6.2919,2.094762 12.53034,2.094762 11.15111,0 12.09383,1.039334 12.09383,13.333334 0,13.713936 0.70412,13.333333 -24.66667,13.333333 -20.77845,0 -21.98211,-0.141881 -23.38118,-2.756077 z m 53.67874,1.186966 c -2.00722,-2.007228 -2.19509,-18.885312 -0.25065,-22.518544 1.66447,-3.110065 27.39221,-3.93989 30.35309,-0.979012 5.55622,5.556218 0.58824,10.4 -10.66666,10.4 -5.15556,0 -9.06667,0.575164 -9.06667,1.333334 0,3.356278 23.56097,1.535309 25.87739,-2 4.81344,-7.346239 10.46766,-3.013046 9.8627,7.558432 -0.40676,7.108234 -0.40676,7.108234 -22.44253,7.472457 -16.01251,0.264667 -22.48157,-0.08156 -23.66667,-1.266667 z m 51.74935,-1.009901 c -2.15009,-4.017484 -1.69952,-17.705129 0.69536,-21.124313 2.73252,-3.901206 41.3864,-4.644203 45.16249,-0.868103 2.59203,2.592028 2.97787,20.488804 0.49524,22.971428 -3.04696,3.046963 -44.66892,2.167876 -46.35309,-0.979012 z m 35.28643,-10.754321 c -1.08719,-1.759108 -23.33334,-1.759108 -23.33334,0 0,0.790766 4.91512,1.333333 12.0787,1.333333 7.71293,0 11.78084,-0.481924 11.25464,-1.333333 z"/>
+</svg>
+    <span>MODULAR</span>
+  </a>
+  <div class="header-nav">
+    <nav class="page-nav" aria-label="Sections">
+      <a href="../en.html">Concept</a>
+      <a href="../play/?lang=en">In the browser</a>
+      <a href="../tutorial-en.html">Tutorial</a>
+      <a href="../modulos-en.html" aria-current="page">Modules</a>
+      <a href="../instalacao-en.html">Installation</a>
+      <a href="../en.html#baixar">Download</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language">
+      <a href="../manual/MATTER.html">PT</a>
+      <a href="../manual/MATTER-en.html" aria-current="true">EN</a>
+      <a href="../manual/MATTER-fr.html">FR</a>
+      <a href="../manual/MATTER-es.html">ES</a>
+    </nav>
+  </div>
+</div>
+
+<main id="conteudo" class="manual">
+  <nav class="vizinhos">
+    <a href="../manual/RUNGLER-en.html">← RUNGLER</a>
+    <a href="../modulos-en.html#mod-MATTER">All modules</a>
+    <a href="../manual/GENDYN-en.html">GENDYN →</a>
+  </nav>
+  <h1 id="top">MATTER <small>SOURCE</small></h1>
+  <article class="modulo">
+    <figure class="painel"><img src="../assets/modulos/MATTER.webp" alt="MATTER module panel" width="130" height="300" loading="lazy" /></figure>
+  <div class="texto">
+    <h4>What it is</h4>
+    <p>MATTER simulates an object that vibrates when struck: a string, a bell, a metal plate, a tube. Inside it has 24 resonances that ring together, like those of a real object. You strike it and hear the object answer, with the tuning and material you choose.</p>
+    <h4>How to think about it</h4>
+    <p>A filtered oscillator sounds electronic; MATTER sounds like something being played. You don't build the tone harmonic by harmonic: you choose the material with STRC and where the object is struck with POS, and then you excite it. The strike can come from inside, through the HIT input, or from outside, from any sound connected to IN. A CLOCK hitting HIT is already tuned percussion.</p>
+    <h4>Controls</h4>
+    <ul class="controles">
+      <li><b>FREQ</b>: the tuning of the object, from 20 to 8000 Hz.</li>
+      <li><b>STRC</b>: the material. At the start, a string, sweet and in tune; at the end, bell or metal, with scattered resonances.</li>
+      <li><b>BRITE</b>: how many high resonances ring. Low is muffled; high is bright.</li>
+      <li><b>DAMP</b>: how long the object keeps ringing after the strike. Low is a short tap; high is a long ring.</li>
+      <li><b>POS</b>: the point where the object is struck. As the point moves, some resonances disappear and others appear, as on a real instrument.</li>
+      <li><b>EXCIT</b>: how much noise goes into the strike. Low is a clean tap; high has more air in the attack.</li>
+      <li><b>MIX</b>: the blend between the raw strike and the object's resonance. At maximum, only the body of the object.</li>
+    </ul>
+    <p>Inputs: IN, to make an outside sound resonate; HIT, a pulse that strikes; 1V/O, for tuning; STR, to change the material.</p>
+    <section class="exemplo">
+      <h4>Example patch</h4>
+      <p>CLOCK strikes a tuned object, which plays the phrase of a SEQUENCE.</p>
+      <p class="cta-tocar"><a href="../play/?lang=en&amp;patch=MATTER">Listen in the browser →</a> <a class="segundo" href="../patches/MATTER.rmp" download>Download the patch (.rmp)</a></p>
+      <table class="ligacoes">
+        <tr><td><b>CLOCK</b> EUC</td><td>→</td><td><b>MATTER</b> HIT</td><td></td></tr>
+        <tr><td><b>CLOCK</b> CLK</td><td>→</td><td><b>SEQUENCE</b> CLK</td><td></td></tr>
+        <tr><td><b>SEQUENCE</b> PTCH</td><td>→</td><td><b>QUANTIZER</b> CV</td><td></td></tr>
+        <tr><td><b>QUANTIZER</b> PTCH</td><td>→</td><td><b>MATTER</b> 1V/O</td><td></td></tr>
+        <tr><td><b>MATTER</b> OUT</td><td>→</td><td><b>MIXER</b> 1</td><td></td></tr>
+        <tr><td><b>MIXER</b> L+R</td><td>→</td><td><b>MASTER</b> IN</td><td></td></tr>
+      </table>
+      <p>Turn STRC from string to bell. Raise DAMP: the strikes run together. Move POS to the middle.</p>
+      <p class="nota">The file opens in the application and the page, with the OPEN button.</p>
+    </section>
+    <h4>Try this</h4>
+    <ol class="passos">
+      <li>Connect OUT to a MIXER input, and the CLK output of CLOCK to the HIT input. You hear tuned hits.</li>
+      <li>Turn STRC from end to end. The hit goes from string to bell.</li>
+      <li>Raise DAMP until the hits run together into a continuous ring.</li>
+      <li>Move POS slowly and hear the tone change with the striking point.</li>
+    </ol>
+    <details class="tecnico" open>
+      <summary>Technical data</summary>
+      <p>Panel width: 11 HP (55.9 mm) · In VCV Rack: polyphonic, up to 16 voices</p>
+      <table><caption>Inputs</caption>
+        <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
+        <tr><td><b>IN</b></td><td>audio</td><td>±5 V</td></tr>
+        <tr><td><b>HIT</b></td><td>trigger</td><td>0–10 V</td></tr>
+        <tr><td><b>1V/O</b></td><td>pitch</td><td>1 V/oct</td></tr>
+        <tr><td><b>STR</b></td><td>control (CV)</td><td>1 = 5 V</td></tr>
+      </table>
+      <table><caption>Outputs</caption>
+        <tr><th>Port</th><th>Type</th><th>Voltage (VCV Rack)</th></tr>
+        <tr><td><b>OUT</b></td><td>audio</td><td>±5 V</td></tr>
+      </table>
+      <table><caption>Controls</caption>
+        <tr><th>Control</th><th>Range</th><th>Default</th></tr>
+        <tr><td><b>FREQ</b></td><td>20 to 8000 Hz</td><td>110 Hz</td></tr>
+        <tr><td><b>STRC</b></td><td>0 to 100 %</td><td>0 %</td></tr>
+        <tr><td><b>BRITE</b></td><td>0 to 100 %</td><td>60 %</td></tr>
+        <tr><td><b>DAMP</b></td><td>0 to 100 %</td><td>35 %</td></tr>
+        <tr><td><b>POS</b></td><td>0.02 to 0.5</td><td>0.18</td></tr>
+        <tr><td><b>EXCIT</b></td><td>0 to 100 %</td><td>50 %</td></tr>
+        <tr><td><b>MIX</b></td><td>0 to 100 %</td><td>100 %</td></tr>
+      </table>
+      <p class="nota">In the application and the browser, signals run on Rasgo's internal scale. The voltages are those of the VCV Rack plugin, following Eurorack conventions: audio at ±5 V and CV scaled 1 = 5 V (each output has its own range), gate and trigger from 0 to 10 V, pitch at 1 V/oct.</p>
+    </details>
+  </div>
+  </article>
+</main>
+
+<footer>
+  <p><strong>Rasgo Modular</strong> — Lúcio de Araújo, 2026. Code under GNU AGPL-3.0-or-later. The DSP modules also under GPL-3.0-or-later.</p>
+  <p>The control and port names quoted here are checked against the instrument's code.</p>
+</footer>
+<dialog class="contact-dialog" data-contact-dialog aria-labelledby="contact-title">
+  <button class="dialog-close" type="button" data-contact-close aria-label="Close contact window">&times;</button>
+  <h2 id="contact-title">CONTACT</h2>
+  <p>Copy the email address:</p>
+  <code data-contact-address></code>
+  <button class="button button-primary" type="button" data-contact-copy>Copy email</button>
+  <p class="contact-feedback" data-contact-feedback data-copied="Email copied." data-fallback="Select and copy the address above." aria-live="polite"></p>
+</dialog>
+</body>
+</html>

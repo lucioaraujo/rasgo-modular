@@ -185,6 +185,9 @@ pelo `git log` e pela conversa.
   OPERATOR, CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP.
   **SPRING (cor no TENS) e RESONATOR (maço) aplicados e na página (1/12)**,
   autor "ok aplique"; app, plugins e VCV na próxima versão.
+  **v0.1.16 e VCV 2.1.2 publicados (1/12)**. **Manual, lote 5 PUBLICADO, 4
+  línguas** (50 de 105): RUNGLER, MATTER, GENDYN, SPECTRA, PARAMETRIC, GLIDE,
+  EPICYCLE, ORBIT, PENDULUM, BOUNCE.
   **Manual, lote 4 PUBLICADO (1/12), 4 línguas** (40 de 105). **STRING, DRIVE
   refeito** (sugestão minha, aceita: "B, aplique"): amplificador depois da corda, alonga a nota;
   na página; app, plugins e VCV na próxima versão. Regra aprendida: antes de

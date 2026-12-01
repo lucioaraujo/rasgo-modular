@@ -23,7 +23,7 @@ SITE = {
     "google_verificacao": "MM4BJtOhpV7eceoH4I73LRqX8u9zjQOd6o98Ljgjr_0",
 }
 
-VERSAO = "0.1.15"  # publicar apenas após confirmar os seis anexos da release
+VERSAO = "0.1.16"  # publicar apenas após confirmar os seis anexos da release
 
 GRUPOS = [
     [

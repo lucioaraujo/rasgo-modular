@@ -202,6 +202,56 @@ TEXTOS = {
  "en": ("Each CLOCK pulse draws a note and a tone.", "Turn CORR: on one side, high notes come dark; on the other, bright. Raise SLW1."),
  "fr": ("Chaque impulsion du CLOCK tire une note et un timbre.", "Tournez CORR : d’un côté, les notes aiguës viennent sombres ; de l’autre, brillantes. Montez SLW1."),
  "es": ("Cada pulso del CLOCK sortea una nota y un timbre.", "Gire CORR: de un lado, las notas agudas salen oscuras; del otro, brillantes. Suba SLW1.")},
+"RUNGLER": {
+ "pt": ("Os degraus do RUNGLER, afinados pelo QUANTIZER, viram uma melodia que pensa sozinha.", "Suba LOOP até o fim: o padrão se prende. Baixe um pouco e ele muda. Suba MODA e MODB."),
+ "en": ("RUNGLER’s steps, tuned by QUANTIZER, become a melody that thinks for itself.", "Raise LOOP all the way: the pattern locks. Lower it a little and it changes. Raise MODA and MODB."),
+ "fr": ("Les marches du RUNGLER, accordées par le QUANTIZER, deviennent une mélodie qui pense toute seule.", "Montez LOOP à fond : le motif se fige. Baissez un peu et il change. Montez MODA et MODB."),
+ "es": ("Los escalones del RUNGLER, afinados por el QUANTIZER, se vuelven una melodía que piensa sola.", "Suba LOOP hasta el final: el patrón se fija. Baje un poco y cambia. Suba MODA y MODB.")},
+"MATTER": {
+ "pt": ("O CLOCK golpeia um objeto afinado, que toca a frase de uma SEQUENCE.", "Gire STRC de corda a sino. Suba DAMP: os golpes se emendam. Mova POS até o meio."),
+ "en": ("CLOCK strikes a tuned object, which plays the phrase of a SEQUENCE.", "Turn STRC from string to bell. Raise DAMP: the strikes run together. Move POS to the middle."),
+ "fr": ("Le CLOCK frappe un objet accordé, qui joue la phrase d’une SEQUENCE.", "Tournez STRC de la corde à la cloche. Montez DAMP : les coups se fondent. Déplacez POS jusqu’au milieu."),
+ "es": ("El CLOCK golpea un objeto afinado, que toca la frase de una SEQUENCE.", "Gire STRC de cuerda a campana. Suba DAMP: los golpes se funden. Mueva POS hasta el medio.")},
+"GENDYN": {
+ "pt": ("Uma onda que se redesenha a cada ciclo toca a frase de uma SEQUENCE.", "Suba BAND e AMP: a massa de ruído de Xenakis. Mude PTS."),
+ "en": ("A wave that redraws itself on every cycle plays the phrase of a SEQUENCE.", "Raise BAND and AMP: Xenakis’s mass of noise. Change PTS."),
+ "fr": ("Une onde qui se redessine à chaque cycle joue la phrase d’une SEQUENCE.", "Montez BAND et AMP : la masse de bruit de Xenakis. Changez PTS."),
+ "es": ("Una onda que se redibuja en cada ciclo toca la frase de una SEQUENCE.", "Suba BAND y AMP: la masa de ruido de Xenakis. Cambie PTS.")},
+"SPECTRA": {
+ "pt": ("Um acorde é refeito em tons puros, aberto no estéreo.", "Baixe VOICE: vira um esboço. Suba BLUR e gire STRCH."),
+ "en": ("A chord is rebuilt from pure tones, open in stereo.", "Lower VOICE: it becomes a sketch. Raise BLUR and turn STRCH."),
+ "fr": ("Un accord est refait en sons purs, ouvert en stéréo.", "Baissez VOICE : il devient une esquisse. Montez BLUR et tournez STRCH."),
+ "es": ("Un acorde se rehace en tonos puros, abierto en estéreo.", "Baje VOICE: se vuelve un esbozo. Suba BLUR y gire STRCH.")},
+"PARAMETRIC": {
+ "pt": ("Um objeto golpeado passa pelo equalizador, e um FUNCTION lento desloca as faixas.", "Na faixa 3, suba Q e mova FREQ: você encontra as ressonâncias. Tire o cabo de SWP."),
+ "en": ("A struck object goes through the equaliser, and a slow FUNCTION shifts the bands.", "On band 3, raise Q and move FREQ: you find the resonances. Unplug the SWP cable."),
+ "fr": ("Un objet frappé traverse l’égaliseur, et un FUNCTION lent déplace les bandes.", "Sur la bande 3, montez Q et déplacez FREQ : vous trouvez les résonances. Retirez le câble de SWP."),
+ "es": ("Un objeto golpeado pasa por el ecualizador, y un FUNCTION lento desplaza las bandas.", "En la banda 3, suba Q y mueva FREQ: encuentra las resonancias. Quite el cable de SWP.")},
+"GLIDE": {
+ "pt": ("As notas de uma SEQUENCE escorregam umas nas outras.", "Gire TIME e CURVE. Leve FALL para um lado: a descida muda de velocidade."),
+ "en": ("The notes of a SEQUENCE slide into one another.", "Turn TIME and CURVE. Move FALL to one side: the descent changes speed."),
+ "fr": ("Les notes d’une SEQUENCE glissent les unes dans les autres.", "Tournez TIME et CURVE. Amenez FALL d’un côté : la descente change de vitesse."),
+ "es": ("Las notas de una SEQUENCE se deslizan unas en otras.", "Gire TIME y CURVE. Lleve FALL hacia un lado: la bajada cambia de velocidad.")},
+"EPICYCLE": {
+ "pt": ("A ponta de três círculos move o filtro e o lugar do som.", "Suba CIRC, troque MODO e suba DESV: a figura deixa de se fechar."),
+ "en": ("The tip of three circles moves the filter and the place of the sound.", "Raise CIRC, change MODO and raise DESV: the figure no longer closes."),
+ "fr": ("La pointe de trois cercles déplace le filtre et la place du son.", "Montez CIRC, changez MODO et montez DESV : la figure ne se referme plus."),
+ "es": ("La punta de tres círculos mueve el filtro y el lugar del sonido.", "Suba CIRC, cambie MODO y suba DESV: la figura deja de cerrarse.")},
+"ORBIT": {
+ "pt": ("A posição de um planeta vira melodia; as conjunções e o periélio viram golpes.", "Suba MASS: as órbitas se desfazem. Mude RATIO e SPEED."),
+ "en": ("A planet’s position becomes melody; conjunctions and perihelion become strikes.", "Raise MASS: the orbits come apart. Change RATIO and SPEED."),
+ "fr": ("La position d’une planète devient mélodie ; les conjonctions et le périhélie deviennent des coups.", "Montez MASS : les orbites se défont. Changez RATIO et SPEED."),
+ "es": ("La posición de un planeta se vuelve melodía; las conjunciones y el perihelio se vuelven golpes.", "Suba MASS: las órbitas se deshacen. Cambie RATIO y SPEED.")},
+"PENDULUM": {
+ "pt": ("Um pêndulo duplo escolhe as notas, e cada passagem pelo centro toca uma.", "Gire SPEED e RATIO. Mude ENRGY: vale a partir do próximo empurrão."),
+ "en": ("A double pendulum chooses the notes, and each pass through the centre plays one.", "Turn SPEED and RATIO. Change ENRGY: it takes effect at the next push."),
+ "fr": ("Un double pendule choisit les notes, et chaque passage par le centre en joue une.", "Tournez SPEED et RATIO. Changez ENRGY : il agit à partir de la poussée suivante."),
+ "es": ("Un péndulo doble elige las notas, y cada paso por el centro toca una.", "Gire SPEED y RATIO. Cambie ENRGY: actúa a partir del próximo empujón.")},
+"BOUNCE": {
+ "pt": ("Duas bolas quicam num DRUM, e a altura de uma delas vira melodia.", "Mude GRAV e ELAST: os quiques aceleram ou duram. Suba BALLS para 3."),
+ "en": ("Two balls bounce on a DRUM, and the height of one becomes melody.", "Change GRAV and ELAST: the bounces speed up or last. Raise BALLS to 3."),
+ "fr": ("Deux balles rebondissent sur un DRUM, et la hauteur de l’une devient mélodie.", "Changez GRAV et ELAST : les rebonds accélèrent ou durent. Montez BALLS à 3."),
+ "es": ("Dos bolas rebotan en un DRUM, y la altura de una se vuelve melodía.", "Cambie GRAV y ELAST: los rebotes se aceleran o duran. Suba BALLS a 3.")},
 }
 ROTULOS = {
  "pt": dict(exemplo="Patch de exemplo", ouvir="Ouvir no navegador →", baixar="Baixar o patch (.rmp)", abrir="O arquivo abre no aplicativo e na página, pelo botão ABRIR.", todos="Todos os módulos", pagina="Página do módulo, com patch para ouvir →", ganho="GAIN do cabo em %s", desc="O módulo %s do Rasgo Modular: o que faz, os controles, os dados técnicos e um patch de exemplo para ouvir no navegador."),

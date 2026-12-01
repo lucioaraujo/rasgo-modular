@@ -1,0 +1,19 @@
+rasgo-modular-patch 1
+node 0 BOUNCE balls=2 gravity=9.8 elastic=0.85
+node 1 DRUM tone=80 decay=0.15
+node 2 QUANTIZER scale=3
+node 3 OSC freq=220 drift=0
+node 4 VCA level1=0.3
+node 5 MIXER gain1=0 gain2=-10
+node 6 MASTER gain=-3 limit=1
+node 7 OUT
+cable 0:0 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:1 -> 1:1 gain=1 conductance=1 feedback=0 state=intact
+cable 0:2 -> 2:0 gain=1 conductance=1 feedback=0 state=intact
+cable 2:0 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:1 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+cable 4:0 -> 5:1 gain=1 conductance=1 feedback=0 state=intact
+cable 1:0 -> 5:0 gain=1 conductance=1 feedback=0 state=intact
+cable 5:0 -> 6:0 gain=1 conductance=1 feedback=0 state=intact
+cable 6:0 -> 7:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4 5 6

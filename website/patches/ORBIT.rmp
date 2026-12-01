@@ -1,0 +1,21 @@
+rasgo-modular-patch 1
+node 0 ORBIT speed=2 ratio=1.6
+node 1 QUANTIZER scale=3
+node 2 OSC freq=220 drift=0
+node 3 FILTER cutoff=900 resonance=0.2
+node 4 DRUM tone=60 decay=0.35
+node 5 RESONATOR freq=440 decay=0.5
+node 6 MIXER gain1=-8 gain2=0 gain3=2 pan1=-0.2 pan3=0.5
+node 7 MASTER gain=-3 limit=1
+node 8 OUT
+cable 0:0 -> 1:0 gain=1 conductance=1 feedback=0 state=intact
+cable 1:0 -> 2:0 gain=1 conductance=1 feedback=0 state=intact
+cable 2:1 -> 3:0 gain=1 conductance=1 feedback=0 state=intact
+cable 3:0 -> 6:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:5 -> 4:0 gain=1 conductance=1 feedback=0 state=intact
+cable 0:6 -> 5:1 gain=1 conductance=1 feedback=0 state=intact
+cable 4:0 -> 6:1 gain=1 conductance=1 feedback=0 state=intact
+cable 5:0 -> 6:2 gain=1 conductance=1 feedback=0 state=intact
+cable 6:0 -> 7:0 gain=1 conductance=1 feedback=0 state=intact
+cable 7:0 -> 8:0 gain=1 conductance=1 feedback=0 state=intact
+panel shown 0 1 2 3 4 5 6 7

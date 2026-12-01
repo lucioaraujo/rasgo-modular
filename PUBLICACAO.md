@@ -1,5 +1,13 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.16 — 1 dez. 2026 (publicada)
+
+Execução `46611899883`: o macOS foi cancelado por falta de máquina no GitHub e
+repetido na mesma tag; depois tudo passou. Nove anexos abertos (o AppImage e o
+`.exe` também), todos com a versão e o texto novos; o app do `.tar.gz` rodou e
+a tela foi olhada. Windows e macOS não foram abertos por ninguém. VCV 2.1.2
+publicado no mesmo dia.
+
 ## Release v0.1.16 — preparação (1 dez. 2026)
 
 Autor: "ok, pode preparar e lançar". Motivo: o guia do site já descreve STRING,
