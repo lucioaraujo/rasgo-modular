@@ -15,6 +15,6 @@ Entradas: KICK da un empujón, SPD mueve la velocidad por CV. Salidas: X1 e Y1 s
 
 ## Experimente
 1. Conecte X2 a un QUANTIZER y el QUANTIZER a un OSC, y CROSS a un ENVELOPE que controla el VCA de la voz: una melodía que se balancea.
-2. Suba ENRGY despacio y escuche la melodía pasar de regular a imprevisible.
+2. Conecte un CLOCK lento a KICK y suba ENRGY, que actúa a partir del próximo empujón: la melodía pasa de regular a imprevisible.
 3. Conecte FLIP al ADV del HARMONY: el acorde cambia cuando aparece el caos.
 4. Conecte X1 al pan de un canal del MIXER: el sonido gira en el espacio.

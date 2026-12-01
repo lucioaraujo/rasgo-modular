@@ -15,6 +15,6 @@ Entrées : KICK donne une poussée, SPD déplace la vitesse par CV. Sorties : X1
 
 ## Experimente
 1. Branchez X2 dans un QUANTIZER et le QUANTIZER dans un OSC, et CROSS dans un ENVELOPE qui commande le VCA de la voix : une mélodie qui se balance.
-2. Montez ENRGY lentement et écoutez la mélodie passer du régulier à l'imprévisible.
+2. Branchez un CLOCK lent dans KICK et montez ENRGY, qui agit à partir de la poussée suivante : la mélodie passe de régulière à imprévisible.
 3. Branchez FLIP dans l'ADV du HARMONY : l'accord change quand le chaos apparaît.
 4. Branchez X1 dans le pan d'une voie du MIXER : le son tourne dans l'espace.

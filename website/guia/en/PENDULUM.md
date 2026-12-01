@@ -15,6 +15,6 @@ Inputs: KICK gives a push, SPD moves the speed by CV. Outputs: X1 and Y1 are the
 
 ## Experimente
 1. Patch X2 into a QUANTIZER and the QUANTIZER into an OSC, and CROSS into an ENVELOPE controlling the voice's VCA: a swinging melody.
-2. Raise ENRGY slowly and hear the melody go from regular to unpredictable.
+2. Patch a slow CLOCK into KICK and raise ENRGY, which takes effect at the next push: the melody goes from regular to unpredictable.
 3. Patch FLIP into the ADV of HARMONY: the chord changes when chaos appears.
 4. Patch X1 into the pan of a MIXER channel: the sound circles in space.
