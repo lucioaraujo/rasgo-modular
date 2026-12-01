@@ -86,6 +86,7 @@ public:
         Signal::prepare(sampleRate, blockSize);
         bufLen_ = static_cast<std::size_t>(std::max(64.0f, sampleRate / 15.0f));
         buffer_.assign(bufLen_, 0.0f);
+        strike_.assign(bufLen_, 0.0f);
         writePos_ = 0;
         lpState_ = 0.0f;
         apState_ = 0.0f;
@@ -212,24 +213,33 @@ private:
                 const float exciter) noexcept {
         const int combLag = std::max(
             1, static_cast<int>(position * static_cast<float>(intDelay)));
+        // O ruído do golpe (a diferença de vizinhas tira o grave e suaviza o
+        // ataque) passa pelo pente da posição, e o pente DÁ A VOLTA no laço:
+        // a excitação é um período da corda. Até 1/12/2026 subtraía-se a
+        // amostra anterior em vez da atrasada por `position`, e o POS quase
+        // não agia. O tanh do laço reenche parte dos vales nos golpes fortes
+        // (é o caráter da corda; decisão do autor: fica).
         float prev = 0.0f;
         for (int i = 0; i < intDelay; ++i) {
             const float n = whiteNoise();
-            // pente simples: n - n(atrasado por combLag), aproximado com um
-            // passa-baixa leve pra não estourar agudos
-            const float shaped = 0.5f * (n - prev);
+            strike_[static_cast<std::size_t>(i)] = 0.5f * (n - prev);
             prev = n;
-            const float combGain =
-                (i >= combLag) ? 1.0f : (static_cast<float>(i) / combLag);
-            // preenche o trecho do laço que será lido a seguir
+        }
+        for (int i = 0; i < intDelay; ++i) {
+            const int j = i >= combLag ? i - combLag : i - combLag + intDelay;
+            const float comb = strike_[static_cast<std::size_t>(i)]
+                - strike_[static_cast<std::size_t>(j)];
+            // preenche o trecho do laço que será lido a seguir; √½ mantém o
+            // nível de antes do pente
             const std::size_t idx =
                 (writePos_ + bufLen_ - static_cast<std::size_t>(intDelay)
                  + static_cast<std::size_t>(i))
                 % bufLen_;
-            buffer_[idx] += exciter * shaped * combGain;
+            buffer_[idx] += exciter * 0.70710678f * comb;
         }
     }
 
+    std::vector<float> strike_;   // o ruído do golpe, alocado no `prepare`
     std::vector<float> buffer_;
     std::size_t bufLen_ = 1;
     std::size_t writePos_ = 0;

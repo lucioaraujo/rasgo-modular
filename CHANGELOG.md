@@ -9,6 +9,9 @@ pronto.
 
 ## Não publicado (desde a v0.1.15)
 
+- **STRING: POS age de verdade.** O golpe passa pelo pente da posição, dando a
+  volta no laço; antes o knob quase não mudava o som. Patches e seeds com
+  STRING mudam um pouco (até +2 dB de pico).
 - **Página de tocar no celular e no tablet** (`apps/web/movel.js`): vista
   geral, um módulo por vez, cabos por toque, lista em gaveta, motor que para
   em ESPERA. No computador, o layout é o mesmo.

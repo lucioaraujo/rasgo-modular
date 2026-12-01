@@ -6,6 +6,7 @@
 #include "dsp/EuclidClock.hpp"
 #include "io/AsciiPanel.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
@@ -240,11 +241,49 @@ void testPanel() {
     std::cout << renderAscii(s);
 }
 
+// POS apaga os harmônicos com nó no ponto tocado (defeito achado em 1/12/2026:
+// o pente usava a amostra vizinha). Golpe fraco, para o tanh não reenchê-los.
+double harmonicPower(const std::vector<float>& y, const double f) {
+    double best = 0.0;
+    for (double g = f - 3.0; g <= f + 3.0; g += 0.5) {
+        double a = 0.0, b = 0.0;
+        for (std::size_t i = 0; i < y.size(); ++i) {
+            const double t = static_cast<double>(i);
+            const double w = 0.5 - 0.5 * std::cos(6.283185307 * t / static_cast<double>(y.size()));
+            a += w * y[i] * std::cos(6.283185307 * g * t / kSampleRate);
+            b += w * y[i] * std::sin(6.283185307 * g * t / kSampleRate);
+        }
+        best = std::max(best, a * a + b * b);
+    }
+    return best;
+}
+void testPluckPositionNulls() {
+    const auto ring = [](const float position) {
+        StringVoice s;
+        s.setParameter("freq", 100.0f);
+        s.setParameter("decay", 0.95f);
+        s.setParameter("damping", 0.1f);
+        s.setParameter("exciter", 0.1f);
+        s.setParameter("position", position);
+        auto y = pluckRing(s, 43200);
+        y.erase(y.begin(), y.begin() + 4800);
+        return y;
+    };
+    const auto db = [](const double a, const double b) { return 10.0 * std::log10(a / b); };
+    const auto middle = ring(0.5f);
+    const double odd = std::max(harmonicPower(middle, 100.0), harmonicPower(middle, 300.0));
+    EXPECT(db(harmonicPower(middle, 200.0), odd) < -15.0);
+    EXPECT(db(harmonicPower(middle, 400.0), odd) < -15.0);
+    const auto quarter = ring(0.25f);
+    EXPECT(db(harmonicPower(quarter, 400.0), harmonicPower(quarter, 300.0)) < -15.0);
+}
+
 }  // namespace
 
 int main() {
     testPluckPitch();
     testPluckTuningCents();
+    testPluckPositionNulls();
     testDecayControlsSustain();
     testDampingBrightness();
     testBowedStability();
