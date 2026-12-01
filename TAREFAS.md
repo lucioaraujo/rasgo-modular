@@ -188,8 +188,11 @@ pelo `git log` e pela conversa.
   **Manual, lote 4 (1/12), pt, à espera da escuta:** SWARM, SWIRL, HALL, TAPE,
   VOCODER, FORMANT, DYNAMICS, CRUSH, POLYGON, SH em `.local-build/lote4/` (8842).
   **STRING, DRIVE (decisão do autor):** com DRIVE ≥ 0,05 o ganho do laço passa
-  de 1 e a nota nunca morre, ~45 dB mais alta. Proposta: tanh(v·g)/g. Prova em
-  8842/ab/ e `scratch/drive/`; 10 seeds iguais. Nada aplicado.
+  de 1 e a nota nunca morre, ~45 dB mais alta. 1ª proposta (tanh(v·g)/g)
+  RECUSADA: o autor ouviu que as quatro eram iguais ao DRIVE 0, e a medida
+  confirmou. 2ª prova em 8842/drive2/ (código `scratch/drive/F` e `G`): laço
+  limpo e saturação DEPOIS da corda (ganho exponencial até 250×); G também
+  alonga a nota. DRIVE 0 idêntico, 5 seeds iguais. Nada aplicado.
   SPRING: TENS alto afasta as repetições (25 a 75 ms); autor: "deixe como está".
   **Manual, lote 2 PUBLICADO (1/12), 4 línguas** (20 de 105 módulos); lote 1:
   autor aceitou o FILTER com GAIN 2. **STRING consertada** (pente circular,
