@@ -16,7 +16,7 @@ MATTER also resonates, but it brings its own strike; RESONATOR lets you choose w
 Inputs: IN, the sound that strikes; STRK, a pulse for an internal strike; FQM, for tuning. Outputs: LOW, MID and HIGH.
 
 ## Experimente
-1. Connect the CLK output of CLOCK to the GATE input of a DRUM, and the DRUM's OUT output to the IN input of RESONATOR. Connect MID to a MIXER input. Each hit sounds like a marimba key.
+1. Connect the CLK output of CLOCK to the GATE input of a DRUM, and the DRUM's OUT output to the IN input of RESONATOR. Connect LOW to a MIXER input and raise the channel. Each hit sounds like a marimba key.
 2. Turn STRC and hear the marimba turn into a bell.
 3. Raise DECAY so the notes ring longer.
-4. Replace the DRUM with the PNK output of a NOISE on IN, with DECAY high. You hear a soft ring, like a glass.
+4. Replace the DRUM with the PNK output of a NOISE on IN, with DECAY high. Raise the channel further: you hear a soft ring, like a glass.

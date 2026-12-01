@@ -16,7 +16,7 @@ MATTER résonne aussi, mais il apporte sa propre frappe ; RESONATOR vous laisse 
 Entrées : IN, le son qui frappe ; STRK, une impulsion pour une frappe interne ; FQM, pour l'accord. Sorties : LOW, MID et HIGH.
 
 ## Experimente
-1. Branchez la sortie CLK du CLOCK sur l'entrée GATE d'un DRUM, et la sortie OUT du DRUM sur l'entrée IN de RESONATOR. Branchez MID sur une entrée du MIXER. Chaque coup sonne comme une lame de marimba.
+1. Branchez la sortie CLK du CLOCK sur l'entrée GATE d'un DRUM, et la sortie OUT du DRUM sur l'entrée IN de RESONATOR. Branchez LOW sur une entrée du MIXER et montez le canal. Chaque coup sonne comme une lame de marimba.
 2. Tournez STRC et écoutez le marimba devenir cloche.
 3. Montez DECAY pour que les notes se prolongent.
-4. Remplacez le DRUM par la sortie PNK d'un NOISE sur IN, avec DECAY haut. Vous entendez une résonance douce, comme celle d'un verre.
+4. Remplacez le DRUM par la sortie PNK d'un NOISE sur IN, avec DECAY haut. Montez encore le canal : vous entendez une résonance douce, comme celle d'un verre.

@@ -9,7 +9,7 @@ OSC peut aussi s'accrocher à un autre oscillateur, mais d'un seul coup (c'est l
 - FINE : l'accord fin, jusqu'à un demi-ton de chaque côté.
 - SHAPE : la forme d'onde, du sinus au triangle, à la dent de scie et au carré.
 - RATIO : le rapport à la référence sur lequel il s'accroche. À 1, la même note ; à 2, une octave au-dessus ; près du minimum, très en dessous.
-- LOCK : la force avec laquelle il poursuit la référence. Bas, il glisse lentement jusqu'à arriver ; haut, il s'accroche vite, mais devient plus nerveux.
+- LOCK : la force avec laquelle il poursuit la référence. Bas, il ne s'accroche qu'aux notes proches ; haut, il atteint les lointaines, mais devient plus nerveux.
 - FM : à quel point le signal sur l'entrée FM fait bouger la hauteur.
 - FBK : quelle part de son propre signal revient dans le circuit, ajoutant de la texture sans désaccorder.
 - FTYP : choisit entre six types de retour, chacun avec sa couleur.
@@ -20,5 +20,5 @@ La sortie ENC pulse quand les fréquences se rencontrent, SEP quand elles s'élo
 ## Experimente
 1. Branchez OUT sur une entrée du MIXER. Sans rien sur REF, c'est un oscillateur ordinaire ; tournez SHAPE pour entendre les formes.
 2. Branchez la sortie SAW d'un OSC sur l'entrée REF. Le PLL cherche la hauteur de l'OSC et s'y accroche.
-3. Baissez LOCK. Il met maintenant du temps à arriver, et vous entendez la hauteur glisser.
+3. Éloignez FREQ de quelques tons de la note de l'OSC et baissez LOCK. Il lâche la référence, et les deux hauteurs battent l'une contre l'autre. Montez LOCK et il s'accroche de nouveau.
 4. Mettez RATIO à 2. Il s'accroche une octave au-dessus de l'OSC.

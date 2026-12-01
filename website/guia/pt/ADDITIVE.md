@@ -19,6 +19,6 @@ A entrada TENS soma tensão por CV, RST restaura o feixe, a saída RSG pulsa a c
 
 ## Experimente
 1. Ligue OUT numa entrada do MIXER, com TILT no meio. Você ouve uma nota suave.
-2. Leve STRCH devagar para a direita. A nota afinada vira um som de sino.
+2. Suba TILT até uns três quartos e leve STRCH devagar para a direita. A nota afinada vira um som de sino.
 3. Volte STRCH ao meio e mova ODD de um lado ao outro. Ouça o timbre passar de anasalado a oco.
 4. Ligue a saída ENV de um ENVELOPE na entrada TILT, e a saída CLK do CLOCK na entrada GATE do ENVELOPE. A cada pulso, o som começa brilhante e escurece, como uma corda tocada.

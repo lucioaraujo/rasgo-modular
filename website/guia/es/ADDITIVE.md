@@ -19,6 +19,6 @@ La entrada TENS suma tensión por CV, RST restaura el haz, la salida RSG pulsa c
 
 ## Experimente
 1. Conecte OUT a una entrada del MIXER, con TILT en el centro. Oye una nota suave.
-2. Lleve STRCH despacio hacia la derecha. La nota afinada se convierte en campana.
+2. Suba TILT hasta unos tres cuartos y lleve STRCH despacio hacia la derecha. La nota afinada se convierte en campana.
 3. Vuelva STRCH al centro y mueva ODD de un lado al otro. Escuche el timbre pasar de nasal a hueco.
 4. Conecte la salida ENV de un ENVELOPE a la entrada TILT, y la salida CLK del CLOCK a la entrada GATE del ENVELOPE. Con cada pulso, el sonido empieza brillante y se oscurece, como una cuerda pulsada.

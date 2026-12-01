@@ -260,7 +260,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Connect OUT to a MIXER input with TILT in the middle. You hear a soft note.</li>
-      <li>Move STRCH slowly to the right. The pitched note turns into a bell.</li>
+      <li>Raise TILT to about three quarters and move STRCH slowly to the right. The pitched note turns into a bell.</li>
       <li>Bring STRCH back to the middle and move ODD from side to side. Hear the tone go from nasal to hollow.</li>
       <li>Connect the ENV output of an ENVELOPE to the TILT input, and the CLK output of CLOCK to the GATE input of the ENVELOPE. On each pulse the sound starts bright and darkens, like a plucked string.</li>
     </ol>
@@ -469,7 +469,7 @@
       <li><b>FINE</b>: fine tuning, up to a semitone either way.</li>
       <li><b>SHAPE</b>: the waveform, moving from sine to triangle, sawtooth and square.</li>
       <li><b>RATIO</b>: the relationship to the reference it locks to. At 1, the same note; at 2, an octave above; near the minimum, far below.</li>
-      <li><b>LOCK</b>: how hard it chases the reference. Low, it glides slowly until it arrives; high, it locks quickly but gets more jittery.</li>
+      <li><b>LOCK</b>: how hard it chases the reference. Low, it locks only onto nearby notes; high, it reaches distant ones but gets more jittery.</li>
       <li><b>FM</b>: how much the signal on the FM input moves the pitch.</li>
       <li><b>FBK</b>: how much of its own signal goes back into the circuit, adding texture without detuning.</li>
       <li><b>FTYP</b>: picks one of six feedback types, each with a different color.</li>
@@ -480,7 +480,7 @@
     <ol class="passos">
       <li>Connect OUT to a MIXER input. With nothing on REF it is an ordinary oscillator; turn SHAPE to hear the waveforms.</li>
       <li>Connect the SAW output of an OSC to the REF input. PLL searches for the OSC's pitch and locks onto it.</li>
-      <li>Lower LOCK. Now it takes its time getting there, and you hear the pitch glide.</li>
+      <li>Move FREQ a few tones away from the OSC's note and lower LOCK. It lets go of the reference, and the two pitches beat against each other. Raise LOCK and it locks again.</li>
       <li>Set RATIO to 2. It locks an octave above the OSC.</li>
     </ol>
     <details class="tecnico">
@@ -1205,10 +1205,10 @@
     <p>Inputs: IN, the sound that strikes; STRK, a pulse for an internal strike; FQM, for tuning. Outputs: LOW, MID and HIGH.</p>
     <h4>Try this</h4>
     <ol class="passos">
-      <li>Connect the CLK output of CLOCK to the GATE input of a DRUM, and the DRUM's OUT output to the IN input of RESONATOR. Connect MID to a MIXER input. Each hit sounds like a marimba key.</li>
+      <li>Connect the CLK output of CLOCK to the GATE input of a DRUM, and the DRUM's OUT output to the IN input of RESONATOR. Connect LOW to a MIXER input and raise the channel. Each hit sounds like a marimba key.</li>
       <li>Turn STRC and hear the marimba turn into a bell.</li>
       <li>Raise DECAY so the notes ring longer.</li>
-      <li>Replace the DRUM with the PNK output of a NOISE on IN, with DECAY high. You hear a soft ring, like a glass.</li>
+      <li>Replace the DRUM with the PNK output of a NOISE on IN, with DECAY high. Raise the channel further: you hear a soft ring, like a glass.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>

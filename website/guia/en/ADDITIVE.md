@@ -19,6 +19,6 @@ The TENS input adds tension by CV, RST restores the bundle, the RSG output pulse
 
 ## Experimente
 1. Connect OUT to a MIXER input with TILT in the middle. You hear a soft note.
-2. Move STRCH slowly to the right. The pitched note turns into a bell.
+2. Raise TILT to about three quarters and move STRCH slowly to the right. The pitched note turns into a bell.
 3. Bring STRCH back to the middle and move ODD from side to side. Hear the tone go from nasal to hollow.
 4. Connect the ENV output of an ENVELOPE to the TILT input, and the CLK output of CLOCK to the GATE input of the ENVELOPE. On each pulse the sound starts bright and darkens, like a plucked string.

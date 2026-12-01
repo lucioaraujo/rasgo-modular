@@ -181,6 +181,11 @@ pelo `git log` e pela conversa.
   Arquivos novos com `?v=2` (cache). Pendente: calor e taxa do som a escolher;
   apagar /play-teste depois que ele confirmar /play no aparelho; iPhone nunca
   testado.
+  **Manual, lote 3 (1/12), pt, à espera da escuta:** PLL, ADDITIVE, OPERATOR,
+  CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP em `.local-build/lote3/`
+  (8841); `scratch/manual/lote3.py`, `ex_l3.py`, `inv3.py`. Guias corrigidos
+  em 4 línguas (PLL LOCK, ADDITIVE ex.2, RESONATOR ex.1 e 4), sem push.
+  SPRING: TENS alto afasta as repetições (25 a 75 ms); autor: "deixe como está".
   **Manual, lote 2 PUBLICADO (1/12), 4 línguas** (20 de 105 módulos); lote 1:
   autor aceitou o FILTER com GAIN 2. **STRING consertada** (pente circular,
   autor "ok conserte"): na página; o app, os plugins e o VCV recebem na próxima

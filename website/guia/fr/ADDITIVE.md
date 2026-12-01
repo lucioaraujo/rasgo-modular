@@ -19,6 +19,6 @@ L'entrée TENS ajoute de la tension par CV, RST restaure le faisceau, la sortie 
 
 ## Experimente
 1. Branchez OUT sur une entrée du MIXER, TILT au milieu. Vous entendez une note douce.
-2. Amenez STRCH lentement vers la droite. La note juste devient une cloche.
+2. Montez TILT aux trois quarts environ et amenez STRCH lentement vers la droite. La note juste devient une cloche.
 3. Ramenez STRCH au milieu et faites aller ODD d'un côté à l'autre. Le timbre passe de nasillard à creux.
 4. Branchez la sortie ENV d'un ENVELOPE sur l'entrée TILT, et la sortie CLK du CLOCK sur l'entrée GATE de l'ENVELOPE. À chaque impulsion, le son commence brillant et s'assombrit, comme une corde pincée.

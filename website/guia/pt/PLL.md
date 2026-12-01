@@ -9,7 +9,7 @@ O OSC também pode se prender a outro oscilador, mas de um golpe só (o sync). O
 - FINE: afinação fina, até um semitom para cada lado.
 - SHAPE: a forma da onda, passando de seno para triângulo, dente de serra e quadrada.
 - RATIO: em que relação com a referência ele trava. Em 1, na mesma nota; em 2, uma oitava acima; perto do mínimo, muito abaixo.
-- LOCK: a força com que persegue a referência. Baixo, ele desliza devagar até chegar; alto, trava logo, mas fica mais nervoso.
+- LOCK: a força com que persegue a referência. Baixo, só se prende a notas próximas; alto, alcança as distantes, mas fica mais nervoso.
 - FM: quanto o sinal na entrada FM mexe na altura.
 - FBK: quanto o próprio sinal volta para dentro do circuito, acrescentando textura sem desafinar.
 - FTYP: escolhe entre seis tipos de retorno, cada um com uma cor diferente.
@@ -20,5 +20,5 @@ A saída ENC pulsa quando as frequências se encontram, SEP quando voltam a se a
 ## Experimente
 1. Ligue OUT numa entrada do MIXER. Sem nada em REF, é um oscilador comum; gire SHAPE para ouvir as formas.
 2. Ligue a saída SAW de um OSC na entrada REF. O PLL procura a altura do OSC e se prende a ela.
-3. Baixe LOCK. Agora ele demora para chegar, e você ouve a altura deslizando.
+3. Afaste FREQ alguns tons da nota do OSC e baixe LOCK. Ele se solta da referência, e as duas alturas passam a bater uma contra a outra. Suba LOCK e ele volta a se prender.
 4. Mude RATIO para 2. Ele trava uma oitava acima do OSC.

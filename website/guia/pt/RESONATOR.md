@@ -16,7 +16,7 @@ O MATTER também ressoa, mas traz o próprio golpe; o RESONATOR deixa você esco
 Entradas: IN, o som que golpeia; STRK, um pulso para um golpe interno; FQM, para a afinação. Saídas: LOW, MID e HIGH.
 
 ## Experimente
-1. Ligue a saída CLK do CLOCK na entrada GATE de um DRUM, e a saída OUT do DRUM na entrada IN do RESONATOR. Ligue MID numa entrada do MIXER. Cada batida soa como uma tecla de marimba.
+1. Ligue a saída CLK do CLOCK na entrada GATE de um DRUM, e a saída OUT do DRUM na entrada IN do RESONATOR. Ligue LOW numa entrada do MIXER e suba o canal. Cada batida soa como uma tecla de marimba.
 2. Gire STRC e ouça a marimba virar sino.
 3. Suba DECAY para as notas se prolongarem.
-4. Troque o DRUM por PNK de um NOISE em IN, com DECAY alto. Você ouve um anel suave, como o de uma taça.
+4. Troque o DRUM por PNK de um NOISE em IN, com DECAY alto. Suba mais o canal: você ouve um anel suave, como o de uma taça.

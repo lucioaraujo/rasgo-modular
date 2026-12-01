@@ -9,7 +9,7 @@ OSC can also lock to another oscillator, but all at once (that is sync). PLL doe
 - FINE: fine tuning, up to a semitone either way.
 - SHAPE: the waveform, moving from sine to triangle, sawtooth and square.
 - RATIO: the relationship to the reference it locks to. At 1, the same note; at 2, an octave above; near the minimum, far below.
-- LOCK: how hard it chases the reference. Low, it glides slowly until it arrives; high, it locks quickly but gets more jittery.
+- LOCK: how hard it chases the reference. Low, it locks only onto nearby notes; high, it reaches distant ones but gets more jittery.
 - FM: how much the signal on the FM input moves the pitch.
 - FBK: how much of its own signal goes back into the circuit, adding texture without detuning.
 - FTYP: picks one of six feedback types, each with a different color.
@@ -20,5 +20,5 @@ The ENC output pulses when the frequencies meet, SEP when they move apart again,
 ## Experimente
 1. Connect OUT to a MIXER input. With nothing on REF it is an ordinary oscillator; turn SHAPE to hear the waveforms.
 2. Connect the SAW output of an OSC to the REF input. PLL searches for the OSC's pitch and locks onto it.
-3. Lower LOCK. Now it takes its time getting there, and you hear the pitch glide.
+3. Move FREQ a few tones away from the OSC's note and lower LOCK. It lets go of the reference, and the two pitches beat against each other. Raise LOCK and it locks again.
 4. Set RATIO to 2. It locks an octave above the OSC.
