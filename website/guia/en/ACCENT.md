@@ -22,4 +22,4 @@ Inputs: GATE marks each note, PTCH takes the pitch, ACC the outside accent, RST 
 1. Play a SEQUENCE line through a QUANTIZER into an OSC. Patch the pitch and gate of the QUANTIZER into PTCH and GATE.
 2. Patch the VCA output into the CV1 of the voice's VCA: the line starts breathing like a phrase.
 3. Run the OSC through a LADDER and patch SWP into its FC: accents in a row climb the sweep, as in an acid bass.
-4. Set CICLO to 5 and ROT to 0.5: the downbeat moves and the notes stay the same.
+4. Set CICLO to 5 and ROT all the way up: the downbeat moves and the notes stay the same.

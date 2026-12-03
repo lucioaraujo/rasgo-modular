@@ -15,7 +15,7 @@ An ordinary envelope rises and falls along lines. The foam has memory: hits in a
 Inputs: HIT gives a hit, PRESS leans on it with continuous force. Outputs: DEPTH is how far it has sunk, SPEED how fast, REST a gate when the foam is at rest.
 
 ## Experimente
-1. Patch a DRUM into HIT and DEPTH into the CUT of a FILTER, with the cable attenuated and inverted: each hit darkens the sound and the brightness returns slowly.
+1. Patch a DRUM into HIT and send DEPTH through a CONTROL with SCALE at −1 into the FC input of a FILTER: each hit darkens the sound and the brightness returns slowly.
 2. Raise FATG and play hits in a row: the foam gives way.
 3. Patch the ENV output of DYNAMICS into PRESS: the mix itself pushes the foam.
 4. Patch REST into the gate of an ENVELOPE: a sound only when the foam rests.

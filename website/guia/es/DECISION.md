@@ -17,6 +17,6 @@ Entradas: TRIG, el pulso de cada decisión; BIAS y SPRD, para modular esos contr
 
 ## Experimente
 1. Conecte la salida EUC del CLOCK a TRIG.
-2. Conecte X a la entrada CV de un QUANTIZER, PTCH a 1V/O de un OSC, y el OSC por un ENVELOPE hasta el MIXER. Conecte GATE del DECISION a GATE de la envolvente.
+2. Conecte X a la entrada CV de un QUANTIZER, PTCH a 1V/O de un OSC, y el OSC por un ENVELOPE hasta el MIXER. El GATE del DECISION queda encendido mientras las decisiones seguidas sean sí, así que ponga un LOGIC entre los dos: EUC del CLOCK en A, GATE del DECISION en B y AND en GATE de la envolvente. Cada golpe aceptado se vuelve una nota.
 3. Baje BIAS y escuche cómo las notas se vuelven escasas, solo de vez en cuando.
 4. Suba DEJA poco a poco. La melodía empieza a repetirse, y con DEJA al máximo queda atrapada en un bucle de LOOP pasos.

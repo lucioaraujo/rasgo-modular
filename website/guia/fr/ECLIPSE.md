@@ -16,4 +16,4 @@ Entrées : CLK fait de chaque impulsion un jour, RST revient au jour 0. Sorties 
 1. Branchez NEW sur un DRUM et SUN sur un accord : la pulsation du mois, et de temps en temps un événement rare.
 2. Branchez ALIGN sur le niveau d’une voix : elle grandit à l’approche de la saison des éclipses.
 3. Branchez PHASE sur la coupure d’un FILTER : un LFO d’un mois.
-4. Rapprochez DRAC de SYN : les éclipses deviennent fréquentes ; éloignez-le : elles deviennent rarissimes.
+4. Rapprochez DRAC de SYN : les éclipses arrivent par longues saisons, une à chaque nouvelle lune, séparées par de longs silences. Pour avoir plus ou moins d’éclipses, changez LIMIT.

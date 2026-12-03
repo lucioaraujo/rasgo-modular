@@ -14,6 +14,6 @@ Entrées : IN reçoit les déclenchements, RST pardonne et recommence. Sorties :
 
 ## Experimente
 1. Branchez le CLOCK dans IN, SIG dans le gate d'un ENVELOPE et CONF dans un DRUM : le signal et la confirmation sonnent comme deux sons.
-2. Branchez RESP dans le CV1 du VCA d'une autre voix : elle répond tant qu'elle a confiance.
+2. Branchez RESP dans l'entrée GATE de l'ENVELOPE d'une autre voix : elle répond tant qu'elle a confiance.
 3. Commencez avec VERD à 0,9 puis tournez-le vers 0,2. La voix qui répond grandit, hésite et se tait.
 4. Branchez l'EOS d'un SEQUENCE dans RST : à chaque phrase, la relation recommence.

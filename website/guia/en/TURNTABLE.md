@@ -12,9 +12,9 @@ SAMPLER jumps from one point to another instantly. TURNTABLE has inertia, and th
 - START: where the needle drops on each pulse at TRIG.
 - WEAR: wear on the record: crackles and small irregularities in rotation.
 - LOOP: off, the record runs out and stops; on, playback wraps around and starts again.
-Inputs: TRIG, to drop the needle again; IN, the sound to record; REC, the signal that records while it is on; SCR, the hand on the record; BRK, the brake. Output: OUT.
+Inputs: TRIG, to drop the needle and start the motor (without a first pulse here, the record does not spin); IN, the sound to record; REC, the signal that records while it is on; SCR, the hand on the record; BRK, the brake. Output: OUT.
 
 ## Experimente
-1. Record a phrase as with SAMPLER: the voice on IN and the DIV output of a LOGIC, with DIV at 16, on REC. Connect OUT to the MIXER and turn LOOP on.
+1. Record a phrase as with SAMPLER: the voice on IN and the DIV output of a LOGIC, with DIV at 16, on REC and also on TRIG. Connect OUT to the MIXER and turn LOOP on.
 2. Connect the BI output of a FUNCTION at about 2 Hz to SCR and raise GRAB to the middle. The record goes back and forth, a scratch.
 3. Remove the cable from SCR. Connect the GATE output of a DECISION with low BIAS to BRK. Every now and then, the record brakes and spins up again.

@@ -13,3 +13,10 @@ Testes (`test_lens`): com BLUR 0 a saída é a entrada, amostra a amostra (difer
 ## Na seed
 
 Entra no rack da seed (família SPACE), pela passada genérica. Um papel dedicado fica para depois da escuta.
+
+**Medido em 3/12/2026 (manual, lote 11):** com DEPTH pequeno (0,25–0,5) até a
+faixa em foco borra — as faixas vizinhas, borradas, vazam nela (os SVF se
+sobrepõem). Só com DEPTH perto de 1,5 a faixa do foco fica nítida e o resto
+borra (DRUM, FOCUS 2 kHz: foco −3,6 dB do seco, grave +4,6 dB). Com DEPTH 4 o
+desfoque recua, mas não some. Guias, LEARN e receita corrigidos para DEPTH
+1,5; o DSP não foi mexido.

@@ -17,6 +17,6 @@ Inputs: TRIG, the pulse for each decision; BIAS and SPRD, to modulate those cont
 
 ## Experimente
 1. Connect the EUC output of CLOCK to TRIG.
-2. Connect X to the CV input of a QUANTIZER, PTCH to the 1V/O of an OSC, and the OSC through an ENVELOPE to the MIXER. Connect DECISION's GATE to the envelope's GATE.
+2. Connect X to the CV input of a QUANTIZER, PTCH to the 1V/O of an OSC, and the OSC through an ENVELOPE to the MIXER. DECISION's GATE stays on while consecutive decisions are yes, so put a LOGIC between them: CLOCK's EUC into A, DECISION's GATE into B and AND into the envelope's GATE. Each accepted beat becomes a note.
 3. Lower BIAS and hear the notes thin out, only now and then.
 4. Raise DEJA gradually. The melody starts repeating itself, and with DEJA at maximum it gets caught in a loop of LOOP steps.

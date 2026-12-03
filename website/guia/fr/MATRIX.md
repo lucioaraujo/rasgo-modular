@@ -16,6 +16,6 @@ Entrées : IN1 à IN4. Sorties : OUT1 à OUT4.
 
 ## Experimente
 1. Branchez la sortie BI d'un FUNCTION sur IN1 et la sortie A d'un DRIFT sur IN2.
-2. Montez une voix avec FILTER et SPACE. Branchez OUT1 sur l'entrée FC du FILTER et OUT2 sur l'entrée FBK du SPACE.
+2. Montez une voix avec FILTER et SPACE. Branchez OUT1 sur l'entrée FC du FILTER et OUT2 sur l'entrée TIME du SPACE.
 3. Ouvrez et fermez les cellules 11, 12, 21 et 22 et écoutez chaque source passer d'une destination à l'autre.
 4. Montez DRIFT et laissez la matrice se réorganiser toute seule.

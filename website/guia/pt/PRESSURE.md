@@ -14,6 +14,6 @@ Entradas: HEAT dá um estalo de calor em todas, VOL e TEMP movem volume e temper
 
 ## Experimente
 1. Ligue HIT num DRUM com N em 3: um ritmo esparso e irregular. Suba N até 20: vira um chiado de choques.
-2. Ligue um FUNCTION lento em VOL: quando o pistão comprime, o ritmo acelera e PRES sobe.
+2. Ligue a saída BI de um FUNCTION lento em VOL: quando o pistão comprime, o ritmo acelera e PRES sobe.
 3. Ligue X e Y no PAN e no corte de um FILTER: a partícula desenha o timbre.
 4. Suba ATTR devagar: o gás condensa, os choques rareiam e a pressão cai.

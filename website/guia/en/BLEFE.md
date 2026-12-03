@@ -14,6 +14,6 @@ Inputs: IN takes the triggers, RST forgives and starts over. Outputs: SIG is the
 
 ## Experimente
 1. Patch the CLOCK into IN, SIG into the gate of an ENVELOPE and CONF into a DRUM: the signal and the confirmation sound as two sounds.
-2. Patch RESP into the CV1 of another voice's VCA: it answers while it trusts.
+2. Patch RESP into the GATE input of another voice's ENVELOPE: it answers while it trusts.
 3. Start with VERD at 0.9 and then turn it to 0.2. The answering voice grows, hesitates and falls silent.
 4. Patch the EOS of a SEQUENCE into RST: with each phrase, the relationship starts over.

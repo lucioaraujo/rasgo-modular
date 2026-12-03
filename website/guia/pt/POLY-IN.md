@@ -12,6 +12,6 @@ O SIGNAL-IN dá uma voz só; o POLY-IN dá um acorde. O rack aceita até quatro 
 Saídas: P1 a P4, a altura de cada voz; G1 a G4, o gate de cada voz, aberto enquanto a tecla ou o pedal segura a nota; V1 a V4, a força de cada nota.
 
 ## Experimente
-1. Ligue o ON. Ligue P1 na entrada 1V/O de um OSC e G1 na entrada GATE de um ENVELOPE que receba o som desse OSC.
+1. Ligue o ON. Ligue P1 na entrada 1V/O de um OSC e G1 na entrada GATE de um ENVELOPE que receba o som desse OSC. Com FREQ do OSC em 261,6 Hz, cada tecla soa na altura certa.
 2. Acrescente mais um OSC e mais um ENVELOPE e ligue neles P2 e G2. Toque duas notas juntas: cada uma soa no seu par.
 3. Com quatro pares e MODE em *Altura*, a voz 1 é sempre o baixo do acorde: dê a ela um filtro mais fechado ou um volume maior no MIXER.

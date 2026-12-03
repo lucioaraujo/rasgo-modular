@@ -15,8 +15,10 @@
 //
 // Move o espectro INTEIRO por um Δf FIXO EM HERTZ (não em razão). Como
 // os intervalos entre parciais deixam de ser harmônicos, o som fica
-// metálico / sineiro / inarmônico — e o `feedback` clássico é um drone
-// que sobe (ou desce) para sempre (o "barber pole" / shimmer).
+// metálico / sineiro / inarmônico. O `feedback` desloca de novo a cada
+// volta do laço (~5 ms, o atraso do Hilbert): alonga a cauda e, com Δf
+// grande, o rastro de cada ataque sobe (medido em 3/12/2026; não é o
+// glissando eterno do "barber pole", que pediria um atraso audível).
 //
 // O `SHAPE` faz ring-modulation (as bandas SOMA **e** DIFERENÇA,
 // simétricas em torno da portadora). Um deslocador de frequência de
@@ -29,7 +31,7 @@
 //
 // - `shift`      (−2000..2000 Hz, +CV)  o deslocamento. 0 = passa-direto.
 // - `feedback`   (−0,95..0,95)          parte da saída volta pra entrada
-//                                       → o espectro sobe/desce sem parar
+//                                       → cauda deslocada a cada volta
 //                                       (`tanh` no laço, nunca explode).
 // - `tone`       (−1..1)                inclina o molhado (1 polo).
 // - `drift`      (0–1, desvio Rasgo)    wobble lento e SEMEADO no Δf.
@@ -141,9 +143,9 @@ public:
             sShift_ += (shTarget - sShift_) * shiftSmooth;
             const float df = sShift_ * (1.0f + drift * driftLfo_ * 0.5f);
 
-            // --- entrada + realimentação (o "barber pole"): a saída `up`
-            //     volta pra entrada → o espectro sobe de novo e de novo,
-            //     glissando infinito. `fb` negativo puxa de `down`. ---
+            // --- entrada + realimentação: a saída `up` volta pra entrada
+            //     e é deslocada de novo a cada volta (cauda que sobe com Δf
+            //     grande). `fb` negativo puxa de `down`. ---
             const float fbTap = fb >= 0.0f ? fbUp_ : fbDown_;
             const float x = std::tanh(dry + fbTap * std::fabs(fb));
 

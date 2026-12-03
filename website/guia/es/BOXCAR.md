@@ -18,5 +18,5 @@ Entradas: IN, la señal a medir; TRIG, el pulso de cada medición; SWP, para mov
 
 ## Experimente
 1. Conecte GEIG a la entrada GATE de un DRUM conectado al MIXER y suba GEI. Oye golpes en momentos imprevisibles.
-2. Ahora conecte una voz que toque notas, como un OSC que pase por un ENVELOPE, a la entrada IN, con MODE en la primera posición y APER ancha.
-3. Conecte OUT a la entrada CV1 de un VCA que controle otro sonido. El segundo sonido sigue ahora el volumen de la voz, sin temblar.
+2. Ahora conecte una voz que toque notas, como un OSC que pase por un ENVELOPE, a la entrada IN, con MODE en la primera posición y APER en el medio.
+3. Conecte OUT a la entrada CV1 de un VCA que controle otro sonido. El segundo sonido sigue ahora el volumen de la voz. Suba AVG para que tiemble menos.

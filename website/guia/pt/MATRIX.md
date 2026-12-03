@@ -16,6 +16,6 @@ Entradas: IN1 a IN4. Saídas: OUT1 a OUT4.
 
 ## Experimente
 1. Ligue a saída BI de um FUNCTION em IN1 e a saída A de um DRIFT em IN2.
-2. Monte uma voz com FILTER e SPACE. Ligue OUT1 na entrada FC do FILTER e OUT2 na entrada FBK do SPACE.
+2. Monte uma voz com FILTER e SPACE. Ligue OUT1 na entrada FC do FILTER e OUT2 na entrada TIME do SPACE.
 3. Abra e feche as células 11, 12, 21 e 22 e ouça cada fonte passar de um destino ao outro.
 4. Suba DRIFT e deixe a matriz se rearranjar sozinha.

@@ -17,4 +17,4 @@ Entradas: IN recebe o som, CIT dispara uma citação. Saídas: OUT é o som com 
 1. Ligue a saída do MIXER em IN e OUT no MASTER.
 2. Ponha PROB em 0,3, MODO em corroída e IDADE em 30: de vez em quando, a peça de meio minuto atrás rasga o meio.
 3. Troque para o modo corte e ligue o COL do COHERENCE em CIT: quando a linha fica previsível demais, a peça corta para o passado.
-4. Ligue a saída IDADE no corte de um FILTER: quanto mais antiga a citação, mais escura.
+4. Passe a saída IDADE por um CONTROL com SCALE em −2 até a entrada FC de um FILTER: quanto mais antiga a citação, mais escura.

@@ -13,6 +13,6 @@ Entrées : PTCH reçoit la hauteur, GATE marque chaque note (sans lui, chaque ch
 
 ## Experimente
 1. Branchez la hauteur et le gate d'un QUANTIZER qui joue un SEQUENCE court dans PTCH et GATE.
-2. Branchez COL dans le RST d'un TURING qui nourrit une autre voix : quand la première ligne se répète trop, l'autre se refait.
+2. Branchez COL dans l'entrée NEW d'une VOLTA qui nourrit une autre voix : quand la première ligne se répète trop, l'autre change de boucle.
 3. Branchez PRES dans la coupure d'un FILTER : le timbre s'ouvre tant que la tension monte et se ferme à la rupture.
 4. Branchez SURP dans le niveau d'un VCA : la note rare sonne plus fort.

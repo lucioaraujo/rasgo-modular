@@ -18,6 +18,6 @@ L'entrée CAPT enregistre maintenant le repère, l'endroit où la dérive revien
 
 ## Experimente
 1. Montez une voix quelconque qui passe par un FILTER et un SPACE avant le MIXER.
-2. Branchez A sur l'entrée FC du FILTER et B sur l'entrée FBK du SPACE. Montez DEPTH.
+2. Branchez A sur l'entrée FC du FILTER et B sur l'entrée TIME du SPACE. Montez DEPTH.
 3. Laissez jouer quelques minutes. Le timbre et l'espace changent ensemble, sans hâte.
 4. Pour suivre la forme de la musique, branchez la sortie EOS d'une SEQUENCE sur ADV : la promenade fait un pas à chaque fin de phrase.

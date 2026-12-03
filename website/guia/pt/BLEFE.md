@@ -14,6 +14,6 @@ Entradas: IN recebe os gatilhos, RST perdoa e recomeça. Saídas: SIG é o sinal
 
 ## Experimente
 1. Ligue o CLOCK em IN, SIG no gate de um ENVELOPE e CONF num DRUM: o sinal e a confirmação soam como dois sons.
-2. Ligue RESP no CV1 do VCA de outra voz: ela responde enquanto confia.
+2. Ligue RESP na entrada GATE do ENVELOPE de outra voz: ela responde enquanto confia.
 3. Comece com VERD em 0,9 e depois gire para 0,2. A voz que responde cresce, hesita e se cala.
 4. Ligue o EOS de um SEQUENCE em RST: a cada frase, a relação recomeça.

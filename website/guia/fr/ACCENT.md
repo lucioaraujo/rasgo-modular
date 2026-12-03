@@ -22,4 +22,4 @@ Entrées : GATE marque chaque note, PTCH reçoit la hauteur, ACC l'accent extér
 1. Jouez une ligne de SEQUENCE à travers un QUANTIZER dans un OSC. Branchez la hauteur et le gate du QUANTIZER dans PTCH et GATE.
 2. Branchez la sortie VCA dans le CV1 du VCA de la voix : la ligne se met à respirer comme une phrase.
 3. Passez l'OSC dans un LADDER et branchez SWP dans son FC : les accents successifs font monter le balayage, comme dans une basse acide.
-4. Mettez CICLO à 5 et ROT à 0,5 : le temps fort change de place et les notes restent les mêmes.
+4. Mettez CICLO à 5 et ROT au maximum : le temps fort change de place et les notes restent les mêmes.

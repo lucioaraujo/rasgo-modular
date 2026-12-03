@@ -807,7 +807,7 @@
     <ol class="passos">
       <li>With a microphone or instrument connected to the computer, connect L to a MIXER input, turn ON on, and adjust GAIN until you hear the sound.</li>
       <li>Run that sound through a FILTER or SPACE before the MIXER to transform it.</li>
-      <li>With a MIDI keyboard and ON turned on, connect 1V/O to the 1V/O input of an OSC, and GATE to the GATE input of an ENVELOPE that has the OSC's sound on its IN input. The keyboard now plays the patch.</li>
+      <li>With a MIDI keyboard and ON turned on, connect 1V/O to the 1V/O input of an OSC, and GATE to the GATE input of an ENVELOPE that has the OSC's sound on its IN input. The keyboard now plays the patch. With the OSC's FREQ at 261.6 Hz, each key sounds at its right pitch.</li>
       <li>In a recording program, turn on MIDI clock output to Rasgo Modular. Connect CLK to the CLOCK's EXT input and RST to the CLOCK's RST input, and press play in the program: the patch moves at its tempo and starts on the same beat.</li>
     </ol>
     <details class="tecnico">
@@ -958,7 +958,7 @@
     <p>Outputs: P1 to P4, the pitch of each voice; G1 to G4, the gate of each voice, open while the key or the pedal holds the note; V1 to V4, how hard each note was played.</p>
     <h4>Try this</h4>
     <ol class="passos">
-      <li>Turn ON on. Connect P1 to the 1V/O input of an OSC and G1 to the GATE input of an ENVELOPE that receives that OSC's sound.</li>
+      <li>Turn ON on. Connect P1 to the 1V/O input of an OSC and G1 to the GATE input of an ENVELOPE that receives that OSC's sound. With the OSC's FREQ at 261.6 Hz, each key sounds at its right pitch.</li>
       <li>Add another OSC and another ENVELOPE and connect P2 and G2 to them. Play two notes together: each one sounds on its own pair.</li>
       <li>With four pairs and MODE on *Altura*, voice 1 is always the bass of the chord: give it a darker filter or more level on the MIXER.</li>
     </ol>
@@ -1532,11 +1532,11 @@
     <h4>What it is</h4>
     <p>SHIFTER moves every frequency in a sound by the same number of hertz. The difference from transposing lies in the arithmetic: transposing multiplies the frequencies and keeps the relationship between them; shifting adds a fixed amount and breaks that relationship. That is why a pitched sound turns metallic, bell-like, and with small shifts takes on a slow swirling motion.</p>
     <h4>How to think about it</h4>
-    <p>It gives you two results at once: UP, with the sound shifted upward, and DN, shifted downward. Shifts of a few hertz create a slow undulation that never settles; large shifts turn chords into clangor. With FBK, the output goes back into the input and the sound climbs or falls without end, like an endless staircase.</p>
+    <p>It gives you two results at once: UP, with the sound shifted upward, and DN, shifted downward. Shifts of a few hertz create a slow undulation that never settles; large shifts turn chords into clangor. With FBK, the output goes back into the input and is shifted again on each pass: the sound gains a tail and, with large shifts, each attack leaves a trail that climbs.</p>
     <h4>Controls</h4>
     <ul class="controles">
       <li><b>SHIFT</b>: the shift, from 2000 Hz down to 2000 Hz up. At zero the sound passes untouched.</li>
-      <li><b>FBK</b>: how much of the output goes back to the input. Positive makes the sound climb endlessly; negative, fall.</li>
+      <li><b>FBK</b>: how much of the output goes back to the input. It lengthens the tail; positive feeds back from UP, negative from DN.</li>
       <li><b>TONE</b>: darkens or brings out the highs of the shifted sound.</li>
       <li><b>DRIFT</b>: varies the shift slowly.</li>
       <li><b>MIX</b>: the blend between the original and the shifted sound.</li>
@@ -1547,7 +1547,7 @@
       <li>Connect the OUT output of CHORD to the IN input, and UP to a MIXER input.</li>
       <li>Raise SHIFT to about 100 Hz and hear the chord turn metallic.</li>
       <li>Lower SHIFT to about 8 Hz: the sound starts swirling slowly.</li>
-      <li>With SHIFT low, raise FBK: the sound seems to climb forever.</li>
+      <li>Raise FBK: shifted copies of the chord add up, and the sound grows denser.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -2148,7 +2148,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Build any voice that goes through a FILTER and a SPACE before the MIXER.</li>
-      <li>Connect A to the FILTER's FC input and B to the SPACE's FBK input. Raise DEPTH.</li>
+      <li>Connect A to the FILTER's FC input and B to the SPACE's TIME input. Raise DEPTH.</li>
       <li>Let it play for a few minutes. The tone and the space change together, unhurried.</li>
       <li>To follow the shape of the music, connect the EOS output of a SEQUENCE to ADV: the walk takes a step at the end of each phrase.</li>
     </ol>
@@ -2360,7 +2360,7 @@
     <p>Inputs: HIT gives a hit, PRESS leans on it with continuous force. Outputs: DEPTH is how far it has sunk, SPEED how fast, REST a gate when the foam is at rest.</p>
     <h4>Try this</h4>
     <ol class="passos">
-      <li>Patch a DRUM into HIT and DEPTH into the CUT of a FILTER, with the cable attenuated and inverted: each hit darkens the sound and the brightness returns slowly.</li>
+      <li>Patch a DRUM into HIT and send DEPTH through a CONTROL with SCALE at −1 into the FC input of a FILTER: each hit darkens the sound and the brightness returns slowly.</li>
       <li>Raise FATG and play hits in a row: the foam gives way.</li>
       <li>Patch the ENV output of DYNAMICS into PRESS: the mix itself pushes the foam.</li>
       <li>Patch REST into the gate of an ENVELOPE: a sound only when the foam rests.</li>
@@ -2673,7 +2673,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch HIT into a DRUM with N at 3: a sparse, irregular rhythm. Raise N to 20: it becomes a hiss of collisions.</li>
-      <li>Patch a slow FUNCTION into VOL: when the piston compresses, the rhythm speeds up and PRES rises.</li>
+      <li>Patch the BI output of a slow FUNCTION into VOL: when the piston compresses, the rhythm speeds up and PRES rises.</li>
       <li>Patch X and Y into the PAN and the cutoff of a FILTER: the particle draws the timbre.</li>
       <li>Raise ATTR slowly: the gas condenses, the hits thin out and the pressure drops.</li>
     </ol>
@@ -3473,7 +3473,7 @@
     <ol class="passos">
       <li>Patch FRNG into a DRUM with THIRD at 0: a regular pulse. Raise THIRD: the pulses group and vanish in cycles.</li>
       <li>Patch MOIRE into the level of a VCA: the sound breathes with the moiré.</li>
-      <li>Lower COHER: the sharp pattern turns to haze and the rhythm dissolves.</li>
+      <li>Take COHER all the way down: the regular pulse starts to waver.</li>
       <li>Set SPEED to 220 and patch INT into the MIXER: the fringes become timbre.</li>
     </ol>
     <details class="tecnico">
@@ -3575,7 +3575,7 @@
       <li>Patch NEW into a DRUM and SUN into a chord: the pulse of the month, and now and then a rare event.</li>
       <li>Patch ALIGN into the level of a voice: it grows as the eclipse season approaches.</li>
       <li>Patch PHASE into the cutoff of a FILTER: a month-long LFO.</li>
-      <li>Move DRAC close to SYN: eclipses become frequent; move it away: they become very rare.</li>
+      <li>Bring DRAC close to SYN: eclipses start coming in long seasons, one at every new moon, separated by long silences. To get more or fewer eclipses, change LIMIT.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -3980,7 +3980,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Connect the EUC output of CLOCK to TRIG.</li>
-      <li>Connect X to the CV input of a QUANTIZER, PTCH to the 1V/O of an OSC, and the OSC through an ENVELOPE to the MIXER. Connect DECISION's GATE to the envelope's GATE.</li>
+      <li>Connect X to the CV input of a QUANTIZER, PTCH to the 1V/O of an OSC, and the OSC through an ENVELOPE to the MIXER. DECISION's GATE stays on while consecutive decisions are yes, so put a LOGIC between them: CLOCK's EUC into A, DECISION's GATE into B and AND into the envelope's GATE. Each accepted beat becomes a note.</li>
       <li>Lower BIAS and hear the notes thin out, only now and then.</li>
       <li>Raise DEJA gradually. The melody starts repeating itself, and with DEJA at maximum it gets caught in a loop of LOOP steps.</li>
     </ol>
@@ -4036,8 +4036,8 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Connect GEIG to the GATE input of a DRUM connected to the MIXER and raise GEI. You hear hits at unpredictable moments.</li>
-      <li>Now connect a voice that plays notes, such as an OSC running through an ENVELOPE, to the IN input, with MODE in the first position and APER wide.</li>
-      <li>Connect OUT to the CV1 input of a VCA that controls another sound. The second sound now follows the voice's volume, without trembling.</li>
+      <li>Now connect a voice that plays notes, such as an OSC running through an ENVELOPE, to the IN input, with MODE in the first position and APER at the middle.</li>
+      <li>Connect OUT to the CV1 input of a VCA that controls another sound. The second sound now follows the voice's volume. Raise AVG for it to tremble less.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -4139,7 +4139,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch the pitch and gate of a QUANTIZER playing a short SEQUENCE into PTCH and GATE.</li>
-      <li>Patch COL into the RST of a TURING feeding another voice: when the first line repeats too much, the other one remakes itself.</li>
+      <li>Patch COL into the NEW input of a VOLTA feeding another voice: when the first line repeats too much, the other one switches to a new loop.</li>
       <li>Patch PRES into the cutoff of a FILTER: the tone opens while tension grows and closes at the rupture.</li>
       <li>Patch SURP into the level of a VCA: the rare note sounds louder.</li>
     </ol>
@@ -4240,7 +4240,7 @@
       <li>Play a SEQUENCE line through a QUANTIZER into an OSC. Patch the pitch and gate of the QUANTIZER into PTCH and GATE.</li>
       <li>Patch the VCA output into the CV1 of the voice's VCA: the line starts breathing like a phrase.</li>
       <li>Run the OSC through a LADDER and patch SWP into its FC: accents in a row climb the sweep, as in an acid bass.</li>
-      <li>Set CICLO to 5 and ROT to 0.5: the downbeat moves and the notes stay the same.</li>
+      <li>Set CICLO to 5 and ROT all the way up: the downbeat moves and the notes stay the same.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -4298,7 +4298,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch the CLOCK into IN, SIG into the gate of an ENVELOPE and CONF into a DRUM: the signal and the confirmation sound as two sounds.</li>
-      <li>Patch RESP into the CV1 of another voice's VCA: it answers while it trusts.</li>
+      <li>Patch RESP into the GATE input of another voice's ENVELOPE: it answers while it trusts.</li>
       <li>Start with VERD at 0.9 and then turn it to 0.2. The answering voice grows, hesitates and falls silent.</li>
       <li>Patch the EOS of a SEQUENCE into RST: with each phrase, the relationship starts over.</li>
     </ol>
@@ -4623,7 +4623,7 @@
     <h4>Try this</h4>
     <ol class="passos">
       <li>Connect the BI output of a FUNCTION to IN1 and the A output of a DRIFT to IN2.</li>
-      <li>Build a voice with FILTER and SPACE. Connect OUT1 to the FILTER's FC input and OUT2 to the SPACE's FBK input.</li>
+      <li>Build a voice with FILTER and SPACE. Connect OUT1 to the FILTER's FC input and OUT2 to the SPACE's TIME input.</li>
       <li>Open and close cells 11, 12, 21 and 22 and hear each source move from one destination to the other.</li>
       <li>Raise DRIFT and let the matrix rearrange itself.</li>
     </ol>
@@ -4848,13 +4848,13 @@
       <li><b>INT</b>: the intensity of the relationship.</li>
       <li><b>TEMPO</b>: the delay of the shadow and the slowness of the other relationships.</li>
     </ul>
-    <p>Inputs: A and B take the two voices. Outputs: OA and OB are the transformed voices, MIX their sum, ENC the meeting, from 0 to 1.</p>
+    <p>Inputs: A and B take the two voices. Outputs: OA and OB are the transformed voices, MIX their sum, where friction and ring also sound (those two verbs act only on MIX), ENC the meeting, from 0 to 1.</p>
     <h4>Try this</h4>
     <ol class="passos">
       <li>Patch the main voice into A and the counter-voice into B, and OA and OB into two MIXER channels.</li>
       <li>With VERBO on hocket, hear the voices start taking turns.</li>
       <li>Switch to shadow and raise TEMPO: the second voice becomes the rhythmic echo of the first.</li>
-      <li>Patch ENC into the MIX of a SPACE: when the two meet, the space opens up.</li>
+      <li>Patch ENC into the TIME of a SPACE: when the two meet, the echoes spread apart.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -5267,10 +5267,10 @@
       <li><b>WEAR</b>: wear on the record: crackles and small irregularities in rotation.</li>
       <li><b>LOOP</b>: off, the record runs out and stops; on, playback wraps around and starts again.</li>
     </ul>
-    <p>Inputs: TRIG, to drop the needle again; IN, the sound to record; REC, the signal that records while it is on; SCR, the hand on the record; BRK, the brake. Output: OUT.</p>
+    <p>Inputs: TRIG, to drop the needle and start the motor (without a first pulse here, the record does not spin); IN, the sound to record; REC, the signal that records while it is on; SCR, the hand on the record; BRK, the brake. Output: OUT.</p>
     <h4>Try this</h4>
     <ol class="passos">
-      <li>Record a phrase as with SAMPLER: the voice on IN and the DIV output of a LOGIC, with DIV at 16, on REC. Connect OUT to the MIXER and turn LOOP on.</li>
+      <li>Record a phrase as with SAMPLER: the voice on IN and the DIV output of a LOGIC, with DIV at 16, on REC and also on TRIG. Connect OUT to the MIXER and turn LOOP on.</li>
       <li>Connect the BI output of a FUNCTION at about 2 Hz to SCR and raise GRAB to the middle. The record goes back and forth, a scratch.</li>
       <li>Remove the cable from SCR. Connect the GATE output of a DECISION with low BIAS to BRK. Every now and then, the record brakes and spins up again.</li>
     </ol>
@@ -5420,7 +5420,7 @@
       <li>Patch the MIXER output into IN and OUT into the MASTER.</li>
       <li>Set PROB to 0.3, MODO to corroded and IDADE to 30: now and then, the piece from half a minute ago tears through the middle.</li>
       <li>Switch to cut mode and patch the COL of COHERENCE into CIT: when the line gets too predictable, the piece cuts to the past.</li>
-      <li>Patch the IDADE output into the cutoff of a FILTER: the older the quote, the darker it is.</li>
+      <li>Send the IDADE output through a CONTROL with SCALE at −2 into the FC input of a FILTER: the older the quote, the darker it is.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>
@@ -5503,7 +5503,7 @@
     <h4>What it is</h4>
     <p>LENS is a camera lens for sound. The spectrum is split into eight bands. The band at FOCUS stays sharp; the others go out of focus: their attack spreads in time, like a blurred image.</p>
     <h4>How to think about it</h4>
-    <p>Think of a portrait photo: a sharp face and a blurred background. DEPTH is the depth of field, the aperture: small, only the focus band stays sharp; large, almost everything does. BLUR says how much the out-of-focus part blurs. With BLUR at 0, the lens changes nothing. What goes out of focus also opens up in the stereo field, like the bokeh in the background of a photo.</p>
+    <p>Think of a portrait photo: a sharp face and a blurred background. DEPTH is the depth of field, the aperture: around 1.5 octaves, only the focus band stays sharp; smaller, even that band blurs; larger, the blur lessens. BLUR says how much the out-of-focus part blurs. With BLUR at 0, the lens changes nothing. What goes out of focus also opens up in the stereo field, like the bokeh in the background of a photo.</p>
     <h4>Controls</h4>
     <ul class="controles">
       <li><b>FOCUS</b>: the frequency in focus.</li>
@@ -5514,10 +5514,10 @@
     <p>Inputs: IN is the sound, FOC moves the focus in volts per octave, BLUR adds to BLUR. Outputs: L and R, with the out-of-focus part opened in the stereo field.</p>
     <h4>Try this</h4>
     <ol class="passos">
-      <li>Patch a DRUM into IN, FOCUS at 2000 and a small DEPTH: the snap stays sharp and the body blurs.</li>
+      <li>Patch a DRUM into IN, FOCUS at 2000 and DEPTH at 1.5: the snap stays sharp and the body blurs.</li>
       <li>Set FOCUS low: now the body is sharp and the brightness turns to haze.</li>
       <li>Patch a slow FUNCTION into FOC: the lens hunts for focus, like a camera.</li>
-      <li>Put a voice into IN and raise DEPTH slowly: the blur recedes until it disappears.</li>
+      <li>Put a voice into IN and raise DEPTH slowly: the blur gradually recedes.</li>
     </ol>
     <details class="tecnico">
       <summary>Technical data</summary>

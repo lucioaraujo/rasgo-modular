@@ -18,6 +18,6 @@ La entrada CAPT guarda ahora la marca, el lugar al que vuelve la deriva.
 
 ## Experimente
 1. Arme cualquier voz que pase por un FILTER y por un SPACE antes del MIXER.
-2. Conecte A a la entrada FC del FILTER y B a la entrada FBK del SPACE. Suba DEPTH.
+2. Conecte A a la entrada FC del FILTER y B a la entrada TIME del SPACE. Suba DEPTH.
 3. Déjelo sonar unos minutos. El timbre y el espacio cambian juntos, sin prisa.
 4. Para seguir la forma de la música, conecte la salida EOS de una SEQUENCE a ADV: el paseo da un paso al final de cada frase.

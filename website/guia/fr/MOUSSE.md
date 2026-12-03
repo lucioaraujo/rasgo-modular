@@ -15,7 +15,7 @@ Une enveloppe ordinaire monte et descend selon des lignes. La mousse a de la mé
 Entrées : HIT donne un coup, PRESS appuie avec une force continue. Sorties : DEPTH est l'enfoncement, SPEED sa vitesse, REST un gate quand la mousse se repose.
 
 ## Experimente
-1. Branchez un DRUM dans HIT et DEPTH dans le CUT d'un FILTER, avec le câble atténué et inversé : chaque coup assombrit le son et la brillance revient lentement.
+1. Branchez un DRUM dans HIT et faites passer DEPTH par un CONTROL avec SCALE à −1 jusqu'à l'entrée FC d'un FILTER : chaque coup assombrit le son et la brillance revient lentement.
 2. Montez FATG et jouez des coups répétés : la mousse cède peu à peu.
 3. Branchez la sortie ENV du DYNAMICS dans PRESS : le mélange lui-même pousse la mousse.
 4. Branchez REST dans le gate d'un ENVELOPE : un son seulement quand la mousse se repose.

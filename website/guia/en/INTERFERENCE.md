@@ -15,5 +15,5 @@ Inputs: SPD moves the speed in volts per octave, RATIO adds to RATIO, RST return
 ## Experimente
 1. Patch FRNG into a DRUM with THIRD at 0: a regular pulse. Raise THIRD: the pulses group and vanish in cycles.
 2. Patch MOIRE into the level of a VCA: the sound breathes with the moiré.
-3. Lower COHER: the sharp pattern turns to haze and the rhythm dissolves.
+3. Take COHER all the way down: the regular pulse starts to waver.
 4. Set SPEED to 220 and patch INT into the MIXER: the fringes become timbre.

@@ -15,5 +15,5 @@ Salidas: L y R, el audio que entra; 1V/O, la altura de la tecla tocada; GATE, ab
 ## Experimente
 1. Con un micrófono o instrumento conectado al ordenador, conecte L a una entrada del MIXER, encienda ON y ajuste GAIN hasta oír el sonido.
 2. Haga pasar ese sonido por un FILTER o por SPACE antes del MIXER para transformarlo.
-3. Con un teclado MIDI y ON encendido, conecte 1V/O a la entrada 1V/O de un OSC, y GATE a la entrada GATE de un ENVELOPE que tenga el sonido del OSC en su entrada IN. El teclado ahora toca el patch.
+3. Con un teclado MIDI y ON encendido, conecte 1V/O a la entrada 1V/O de un OSC, y GATE a la entrada GATE de un ENVELOPE que tenga el sonido del OSC en su entrada IN. El teclado ahora toca el patch. Con FREQ del OSC en 261,6 Hz, cada tecla suena a la altura correcta.
 4. En un programa de grabación, active el envío de reloj MIDI a Rasgo Modular. Conecte CLK a la entrada EXT del CLOCK y RST a la entrada RST del CLOCK, y pulse play en el programa: el patch avanza a su tempo y empieza en el mismo tiempo.

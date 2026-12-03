@@ -22,4 +22,4 @@ Entradas: GATE marca cada nota, PTCH recebe a altura, ACC o acento de fora, RST 
 1. Toque uma linha de SEQUENCE por um QUANTIZER num OSC. Ligue a altura e o gate do QUANTIZER em PTCH e GATE.
 2. Ligue a saída VCA no CV1 do VCA da voz: a linha passa a respirar como uma frase.
 3. Passe o OSC por um LADDER e ligue SWP no FC dele: os acentos seguidos sobem a varredura, como num baixo ácido.
-4. Ponha CICLO em 5 e ROT em 0,5: o tempo forte muda de lugar e as notas continuam as mesmas.
+4. Ponha CICLO em 5 e ROT no máximo: o tempo forte muda de lugar e as notas continuam as mesmas.

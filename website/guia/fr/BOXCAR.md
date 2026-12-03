@@ -18,5 +18,5 @@ Entrées : IN, le signal à mesurer ; TRIG, l'impulsion de chaque mesure ; SWP, 
 
 ## Experimente
 1. Branchez GEIG sur l'entrée GATE d'un DRUM relié au MIXER et montez GEI. Vous entendez des coups à des moments imprévisibles.
-2. Branchez maintenant une voix qui joue des notes, comme un OSC passant par un ENVELOPE, sur l'entrée IN, avec MODE sur la première position et APER large.
-3. Branchez OUT sur l'entrée CV1 d'un VCA qui règle un autre son. Le second son suit maintenant le volume de la voix, sans trembler.
+2. Branchez maintenant une voix qui joue des notes, comme un OSC passant par un ENVELOPE, sur l'entrée IN, avec MODE sur la première position et APER au milieu.
+3. Branchez OUT sur l'entrée CV1 d'un VCA qui règle un autre son. Le second son suit maintenant le volume de la voix. Montez AVG pour qu'il tremble moins.

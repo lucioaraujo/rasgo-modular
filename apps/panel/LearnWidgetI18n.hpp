@@ -2866,7 +2866,7 @@ inline void lote072() {
     t["INTERFERENCE"]["out:moire"] = LearnEntry{"The slow envelope of the fringes (the moiré), 0–1.", "", ""};
     t["LENS"]["focus"] = LearnEntry{"The frequency in focus (60–8000 Hz): its band stays sharp.", "", ""};
     t["LENS"]["blur"] = LearnEntry{"How much what is out of focus blurs in time (the attack spreads).", "", ""};
-    t["LENS"]["depth"] = LearnEntry{"The depth of field, in octaves (the aperture): small, only the focus stays sharp; large, almost everything.", "", ""};
+    t["LENS"]["depth"] = LearnEntry{"The depth of field, in octaves (the aperture): around 1.5 octaves, only the focus stays sharp; smaller, even it blurs; larger, the blur lessens.", "", ""};
     t["LENS"]["mix"] = LearnEntry{"How much of the blur comes in (0 = the untouched input).", "", ""};
     t["LENS"]["in:in"] = LearnEntry{"The sound that passes through the lens.", "", ""};
     t["LENS"]["in:focus_cv"] = LearnEntry{"V/oct CV on the focus: the lens hunts.", "", ""};
@@ -3169,7 +3169,7 @@ inline void lote079() {
     t["SHAPE"]["in:fold_mod"] = LearnEntry{"CV that adds to FOLD.", "", ""};
     t["SHAPE"]["out:out"] = LearnEntry{"Audio processed by the ring→fold→wrap→sat→level chain.", "", ""};
     t["SHIFTER"]["shift"] = LearnEntry{"Moves the WHOLE spectrum by so many HERTZ (−2000..2000, +CV on SFT: 1 unit = 1000 Hz). 0 = straight through. Because the shift is in Hz and not a ratio, the partials stop being harmonic → metallic, bell-like.", "Frequency shifter (SSB — single sideband): unlike SHAPE's ring-mod, which gives BOTH sidebands (sum and difference) symmetrically. Here `up` = spectrum + shift, `down` = spectrum − shift, each on its own output.", "A small Δf (5–20 Hz) = a 'phaser' that never closes (the two copies beat slowly). A large Δf = inharmonic clangour."};
-    t["SHIFTER"]["feedback"] = LearnEntry{"Part of the `up` output goes back into the input → the spectrum rises again, and again: an infinite glissando (Shepard's 'barber pole' / shimmer). A negative `feedback` pulls from `down` (it falls without stopping). `tanh` in the loop — it never blows up.", "", "SHIFT ~8 Hz + FEEDBACK ~0.8 = Risset's rope, rising eternally."};
+    t["SHIFTER"]["feedback"] = LearnEntry{"Part of the `up` output goes back into the input and is shifted again on each pass (the loop is ~5 ms): it lengthens the tail, and with a large SHIFT each attack's trail climbs. A negative `feedback` pulls from `down`. `tanh` in the loop — it never blows up.", "", "SHIFT ~100 Hz + FEEDBACK ~0.9 = each attack leaves a trail that climbs."};
     t["SHIFTER"]["tone"] = LearnEntry{"Tilts the wet (1 pole): <0 it dulls the treble of the shifted signal, >0 it lifts it. 0 = neutral.", "", ""};
     t["SHIFTER"]["drift"] = LearnEntry{"Slow, SEEDED wobble in the Δf (±drift·50 %) — the shift 'breathes', never fixed. Deterministic. 0 = static.", "", ""};
     t["SHIFTER"]["mix"] = LearnEntry{"Dry (IN) ↔ shifted, on BOTH outputs. 0 = bypass.", "", ""};
@@ -3773,7 +3773,7 @@ inline void lote093() {
     t["INTERFERENCE"]["out:moire"] = LearnEntry{"L’enveloppe lente des franges (le moiré), 0–1.", "", ""};
     t["LENS"]["focus"] = LearnEntry{"La fréquence mise au point (60–8000 Hz) : sa bande reste nette.", "", ""};
     t["LENS"]["blur"] = LearnEntry{"Combien ce qui est hors mise au point se brouille dans le temps (l’attaque s’étale).", "", ""};
-    t["LENS"]["depth"] = LearnEntry{"La profondeur de champ, en octaves (le diaphragme) : petite, seule la mise au point reste nette ; grande, presque tout.", "", ""};
+    t["LENS"]["depth"] = LearnEntry{"La profondeur de champ, en octaves (le diaphragme) : vers 1,5 octave, seule la mise au point reste nette ; plus petite, même elle se brouille ; plus grande, le flou diminue.", "", ""};
     t["LENS"]["mix"] = LearnEntry{"Combien du flou entre (0 = l’entrée intacte).", "", ""};
     t["LENS"]["in:in"] = LearnEntry{"Le son qui traverse l’objectif.", "", ""};
     t["LENS"]["in:focus_cv"] = LearnEntry{"CV en V/oct sur la mise au point : l’objectif cherche.", "", ""};
@@ -4076,7 +4076,7 @@ inline void lote100() {
     t["SHAPE"]["in:fold_mod"] = LearnEntry{"CV qui s’ajoute à FOLD.", "", ""};
     t["SHAPE"]["out:out"] = LearnEntry{"Audio traité par la chaîne ring→fold→wrap→sat→level.", "", ""};
     t["SHIFTER"]["shift"] = LearnEntry{"Déplace le spectre ENTIER de tant de HERTZ (−2000..2000, +CV sur SFT : 1 unité = 1000 Hz). 0 = passage direct. Comme le décalage est en Hz et non en rapport, les partiels cessent d’être harmoniques → métallique, cloche.", "Décaleur de fréquence (SSB — bande latérale unique) : différent du ring-mod du SHAPE, qui donne les DEUX bandes (somme et différence) symétriques. Ici `up` = spectre + shift, `down` = spectre − shift, chacun sur sa sortie.", "Un Δf petit (5–20 Hz) = un « phaser » qui ne se referme jamais (les deux copies battent lentement). Un Δf grand = un fracas inharmonique."};
-    t["SHIFTER"]["feedback"] = LearnEntry{"Une partie de la sortie `up` revient à l’entrée → le spectre remonte, encore et encore : un glissando infini (le « barber pole » / shimmer de Shepard). Un `feedback` négatif tire depuis `down` (il descend sans fin). Un `tanh` dans la boucle — cela n’explose jamais.", "", "SHIFT ~8 Hz + FEEDBACK ~0,8 = la corde de Risset qui monte éternellement."};
+    t["SHIFTER"]["feedback"] = LearnEntry{"Une partie de la sortie `up` revient à l’entrée et elle est décalée de nouveau à chaque tour (la boucle fait ~5 ms) : elle allonge la traîne, et avec un grand SHIFT la trace de chaque attaque monte. Un `feedback` négatif tire depuis `down`. Un `tanh` dans la boucle — cela n’explose jamais.", "", "SHIFT ~100 Hz + FEEDBACK ~0,9 = chaque attaque laisse une trace qui monte."};
     t["SHIFTER"]["tone"] = LearnEntry{"Incline le mouillé (1 pôle) : <0 il atténue l’aigu du signal décalé, >0 il le relève. 0 = neutre.", "", ""};
     t["SHIFTER"]["drift"] = LearnEntry{"Wobble lent et SEMÉ dans le Δf (±drift·50 %) — le décalage « respire », jamais fixe. Déterministe. 0 = statique.", "", ""};
     t["SHIFTER"]["mix"] = LearnEntry{"Sec (IN) ↔ décalé, sur les DEUX sorties. 0 = bypass.", "", ""};
@@ -4680,7 +4680,7 @@ inline void lote114() {
     t["INTERFERENCE"]["out:moire"] = LearnEntry{"La envolvente lenta de las franjas (el moiré), 0–1.", "", ""};
     t["LENS"]["focus"] = LearnEntry{"La frecuencia en foco (60–8000 Hz): su banda queda nítida.", "", ""};
     t["LENS"]["blur"] = LearnEntry{"Cuánto se desenfoca en el tiempo lo que está fuera de foco (el ataque se esparce).", "", ""};
-    t["LENS"]["depth"] = LearnEntry{"La profundidad de campo, en octavas (el diafragma): pequeña, solo el foco queda nítido; grande, casi todo.", "", ""};
+    t["LENS"]["depth"] = LearnEntry{"La profundidad de campo, en octavas (el diafragma): cerca de 1,5 octavas, solo el foco queda nítido; más pequeña, hasta él se desenfoca; más grande, el desenfoque disminuye.", "", ""};
     t["LENS"]["mix"] = LearnEntry{"Cuánto del desenfoque entra (0 = la entrada intacta).", "", ""};
     t["LENS"]["in:in"] = LearnEntry{"El sonido que pasa por la lente.", "", ""};
     t["LENS"]["in:focus_cv"] = LearnEntry{"CV en V/oct en el foco: la lente busca.", "", ""};
@@ -4983,7 +4983,7 @@ inline void lote121() {
     t["SHAPE"]["in:fold_mod"] = LearnEntry{"CV que se suma a FOLD.", "", ""};
     t["SHAPE"]["out:out"] = LearnEntry{"Audio procesado por la cadena ring→fold→wrap→sat→level.", "", ""};
     t["SHIFTER"]["shift"] = LearnEntry{"Mueve el espectro ENTERO tantos HERCIOS (−2000..2000, +CV en SFT: 1 unidad = 1000 Hz). 0 = paso directo. Como el desplazamiento es en Hz y no en razón, los parciales dejan de ser armónicos → metálico, campanil.", "Desplazador de frecuencia (SSB — banda lateral única): distinto del ring-mod del SHAPE, que da las DOS bandas (suma y diferencia) simétricas. Aquí `up` = espectro + shift, `down` = espectro − shift, cada uno en su salida.", "Un Δf pequeño (5–20 Hz) = un 'phaser' que nunca cierra (las dos copias baten despacio). Un Δf grande = fragor inarmónico."};
-    t["SHIFTER"]["feedback"] = LearnEntry{"Parte de la salida `up` vuelve a la entrada → el espectro sube otra vez, y otra: un glissando infinito (el 'barber pole' / shimmer de Shepard). Un `feedback` negativo tira de `down` (baja sin parar). Un `tanh` en el lazo — nunca explota.", "", "SHIFT ~8 Hz + FEEDBACK ~0,8 = la cuerda de Risset que sube eternamente."};
+    t["SHIFTER"]["feedback"] = LearnEntry{"Parte de la salida `up` vuelve a la entrada y se desplaza otra vez en cada vuelta (el lazo dura ~5 ms): alarga la cola, y con un SHIFT grande el rastro de cada ataque sube. Un `feedback` negativo tira de `down`. Un `tanh` en el lazo — nunca explota.", "", "SHIFT ~100 Hz + FEEDBACK ~0,9 = cada ataque deja un rastro que sube."};
     t["SHIFTER"]["tone"] = LearnEntry{"Inclina el mojado (1 polo): <0 apaga el agudo de la señal desplazada, >0 lo realza. 0 = neutro.", "", ""};
     t["SHIFTER"]["drift"] = LearnEntry{"Bamboleo lento y SEMBRADO en el Δf (±drift·50 %) — el desplazamiento 'respira', nunca fijo. Determinista. 0 = estático.", "", ""};
     t["SHIFTER"]["mix"] = LearnEntry{"Seco (IN) ↔ desplazado, en las DOS salidas. 0 = bypass.", "", ""};

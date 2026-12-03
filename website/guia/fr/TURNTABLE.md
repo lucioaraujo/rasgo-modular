@@ -12,9 +12,9 @@ SAMPLER saute d'un point à l'autre instantanément. TURNTABLE a de l'inertie, e
 - START : où tombe l'aiguille à chaque impulsion sur TRIG.
 - WEAR : l'usure du disque : craquements et petites irrégularités de rotation.
 - LOOP : éteint, le disque arrive au bout et s'arrête ; allumé, la lecture fait le tour et recommence.
-Entrées : TRIG, pour reposer l'aiguille ; IN, le son à enregistrer ; REC, le signal qui enregistre tant qu'il est actif ; SCR, la main sur le disque ; BRK, le frein. Sortie : OUT.
+Entrées : TRIG, pour poser l'aiguille et lancer le moteur (sans une première impulsion ici, le disque ne tourne pas) ; IN, le son à enregistrer ; REC, le signal qui enregistre tant qu'il est actif ; SCR, la main sur le disque ; BRK, le frein. Sortie : OUT.
 
 ## Experimente
-1. Enregistrez une phrase comme avec SAMPLER : la voix sur IN et la sortie DIV d'un LOGIC, avec DIV à 16, sur REC. Branchez OUT dans le MIXER et allumez LOOP.
+1. Enregistrez une phrase comme avec SAMPLER : la voix sur IN et la sortie DIV d'un LOGIC, avec DIV à 16, sur REC et aussi sur TRIG. Branchez OUT dans le MIXER et allumez LOOP.
 2. Branchez la sortie BI d'un FUNCTION vers 2 Hz sur SCR et montez GRAB jusqu'au milieu. Le disque va et vient, en scratch.
 3. Retirez le câble de SCR. Branchez la sortie GATE d'un DECISION avec BIAS bas sur BRK. De temps en temps, le disque freine et repart.

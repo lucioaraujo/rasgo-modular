@@ -17,4 +17,4 @@ Entrées : IN reçoit le son, CIT déclenche une citation. Sorties : OUT est le 
 1. Branchez la sortie du MIXER dans IN et OUT dans le MASTER.
 2. Mettez PROB à 0,3, MODO sur rongée et IDADE à 30 : de temps en temps, la pièce d'il y a une demi-minute déchire le milieu.
 3. Passez en mode coupe et branchez le COL du COHERENCE dans CIT : quand la ligne devient trop prévisible, la pièce coupe vers le passé.
-4. Branchez la sortie IDADE dans la coupure d'un FILTER : plus la citation est ancienne, plus elle est sombre.
+4. Faites passer la sortie IDADE par un CONTROL avec SCALE à −2 jusqu'à l'entrée FC d'un FILTER : plus la citation est ancienne, plus elle est sombre.

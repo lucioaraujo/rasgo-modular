@@ -17,4 +17,4 @@ Entradas: IN recibe el sonido, CIT dispara una cita. Salidas: OUT es el sonido c
 1. Conecte la salida del MIXER a IN y OUT al MASTER.
 2. Ponga PROB en 0,3, MODO en corroída e IDADE en 30: de vez en cuando, la pieza de hace medio minuto rasga el medio.
 3. Cambie al modo corte y conecte el COL del COHERENCE a CIT: cuando la línea se vuelve demasiado previsible, la pieza corta hacia el pasado.
-4. Conecte la salida IDADE al corte de un FILTER: cuanto más antigua la cita, más oscura.
+4. Pase la salida IDADE por un CONTROL con SCALE en −2 hasta la entrada FC de un FILTER: cuanto más antigua la cita, más oscura.

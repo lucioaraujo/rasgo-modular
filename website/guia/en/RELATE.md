@@ -8,10 +8,10 @@ In a group, musicians do not play alone: one answers, another gives way, a third
 - VERBO: the relationship, from 0 to 4 (shadow, hocket, contagion, friction, ring).
 - INT: the intensity of the relationship.
 - TEMPO: the delay of the shadow and the slowness of the other relationships.
-Inputs: A and B take the two voices. Outputs: OA and OB are the transformed voices, MIX their sum, ENC the meeting, from 0 to 1.
+Inputs: A and B take the two voices. Outputs: OA and OB are the transformed voices, MIX their sum, where friction and ring also sound (those two verbs act only on MIX), ENC the meeting, from 0 to 1.
 
 ## Experimente
 1. Patch the main voice into A and the counter-voice into B, and OA and OB into two MIXER channels.
 2. With VERBO on hocket, hear the voices start taking turns.
 3. Switch to shadow and raise TEMPO: the second voice becomes the rhythmic echo of the first.
-4. Patch ENC into the MIX of a SPACE: when the two meet, the space opens up.
+4. Patch ENC into the TIME of a SPACE: when the two meet, the echoes spread apart.

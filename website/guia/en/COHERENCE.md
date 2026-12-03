@@ -13,6 +13,6 @@ Inputs: PTCH takes the pitch, GATE marks each note (without it, each change of p
 
 ## Experimente
 1. Patch the pitch and gate of a QUANTIZER playing a short SEQUENCE into PTCH and GATE.
-2. Patch COL into the RST of a TURING feeding another voice: when the first line repeats too much, the other one remakes itself.
+2. Patch COL into the NEW input of a VOLTA feeding another voice: when the first line repeats too much, the other one switches to a new loop.
 3. Patch PRES into the cutoff of a FILTER: the tone opens while tension grows and closes at the rupture.
 4. Patch SURP into the level of a VCA: the rare note sounds louder.

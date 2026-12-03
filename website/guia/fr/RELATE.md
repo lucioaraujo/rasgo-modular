@@ -8,10 +8,10 @@ Dans un groupe, les musiciens ne jouent pas seuls : l'un répond, un autre cède
 - VERBO : la relation, de 0 à 4 (ombre, hoquet, contagion, frottement, anneau).
 - INT : l'intensité de la relation.
 - TEMPO : le retard de l'ombre et la lenteur des autres relations.
-Entrées : A et B reçoivent les deux voix. Sorties : OA et OB sont les voix transformées, MIX leur somme, ENC la rencontre, de 0 à 1.
+Entrées : A et B reçoivent les deux voix. Sorties : OA et OB sont les voix transformées, MIX leur somme, où sonnent aussi le frottement et l'anneau (ces deux verbes n'agissent que sur MIX), ENC la rencontre, de 0 à 1.
 
 ## Experimente
 1. Branchez la voix principale dans A et la contre-voix dans B, et OA et OB dans deux voies du MIXER.
 2. Avec VERBO sur hoquet, écoutez les voix se mettre à alterner.
 3. Passez à ombre et montez TEMPO : la seconde voix devient l'écho rythmique de la première.
-4. Branchez ENC dans le MIX d'un SPACE : quand les deux se rencontrent, l'espace s'ouvre.
+4. Branchez ENC dans le TIME d'un SPACE : quand les deux se rencontrent, les échos s'écartent.

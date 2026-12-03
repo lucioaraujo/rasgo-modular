@@ -22,4 +22,4 @@ Entradas: GATE marca cada nota, PTCH recibe la altura, ACC el acento de fuera, R
 1. Toque una línea de SEQUENCE a través de un QUANTIZER en un OSC. Conecte la altura y el gate del QUANTIZER a PTCH y GATE.
 2. Conecte la salida VCA al CV1 del VCA de la voz: la línea empieza a respirar como una frase.
 3. Pase el OSC por un LADDER y conecte SWP a su FC: los acentos seguidos suben el barrido, como en un bajo ácido.
-4. Ponga CICLO en 5 y ROT en 0,5: el tiempo fuerte cambia de lugar y las notas siguen siendo las mismas.
+4. Ponga CICLO en 5 y ROT al máximo: el tiempo fuerte cambia de lugar y las notas siguen siendo las mismas.

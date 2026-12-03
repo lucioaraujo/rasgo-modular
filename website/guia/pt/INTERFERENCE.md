@@ -15,5 +15,5 @@ Entradas: SPD move a velocidade em volts por oitava, RATIO soma no RATIO, RST vo
 ## Experimente
 1. Ligue FRNG num DRUM com THIRD em 0: um pulso regular. Suba THIRD: os pulsos se agrupam e somem em ciclos.
 2. Ligue MOIRE no nível de um VCA: o som respira com o moiré.
-3. Baixe COHER: o padrão nítido vira névoa e o ritmo se desfaz.
+3. Leve COHER até zero: o pulso regular passa a vacilar.
 4. Ponha SPEED em 220 e ligue INT no MIXER: as franjas viram timbre.

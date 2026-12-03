@@ -18,6 +18,6 @@ The CAPT input stores the landmark now, the place the drift returns to.
 
 ## Experimente
 1. Build any voice that goes through a FILTER and a SPACE before the MIXER.
-2. Connect A to the FILTER's FC input and B to the SPACE's FBK input. Raise DEPTH.
+2. Connect A to the FILTER's FC input and B to the SPACE's TIME input. Raise DEPTH.
 3. Let it play for a few minutes. The tone and the space change together, unhurried.
 4. To follow the shape of the music, connect the EOS output of a SEQUENCE to ADV: the walk takes a step at the end of each phrase.

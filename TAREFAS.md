@@ -1,6 +1,6 @@
 # RASGO Modular — tarefas e continuidade
 
-Atualizado: 2026-11-25.
+Atualizado: 2026-12-03.
 Estado publicado: consultar o README e os registros datados ao final deste arquivo.
 Os marcos iniciais abaixo são históricos, não o estado atual da publicação.
 
@@ -185,6 +185,227 @@ pelo `git log` e pela conversa.
   OPERATOR, CHORD, PULSAR, WASP, RESONATOR, SHAPE, CHAOS, ARP.
   **SPRING (cor no TENS) e RESONATOR (maço) aplicados e na página (1/12)**,
   autor "ok aplique"; app, plugins e VCV na próxima versão.
+  **Ponto de retomada (3/12): limpeza feita; manual, lote 6, em pt, à espera
+  da escuta do autor.** Limpeza com o ok do autor ("avance"): ~8,4 GB
+  apagados de `.local-build/` (scratch/ com 77 perfis do Chrome, releases
+  baixadas e provas de som já aplicadas; lote2–5/, site-man*/, três
+  `.o.tmp` vazios). O /tmp já fora limpo pelo reinício. `scratch-manter/`
+  virou `.local-build/manual-ferramentas/` (scripts dos lotes, mais
+  `brilho.py`, que só existia no scratch). Lote 6: KEY, TRIGSEQ, ACCENT,
+  PHRASE, HARMONY, DECISION, LISTEN, SCOPE, MATRIX. Prova em
+  `.local-build/lote6/` (cópia do site, servida em 127.0.0.1:8800); patches
+  em `manual-ferramentas/lote6/` (`lote6.py` gera, `verif6.py` retira cabo
+  por cabo, `ex_l6.py` mede opções e exercícios, `textos_lote6.py` tem o pt).
+  Todo cabo de cada patch muda o som, e os 9 tocam no Chrome isolado. Opções medidas, diferentes entre si: MAP do TRIGSEQ
+  (9 a 24 de 96 passos), os 7 MOVE do HARMONY, BIAS e DEJA do DECISION,
+  DIR/SPACE/SEED do PHRASE, L-HIT x H-HIT do LISTEN (15 x 39), SENS do
+  SCOPE, células e DRIFT do MATRIX, MEM do KEY.
+  **Achados do lote 6, para o autor decidir:** (a) o exercício 2–3 do guia
+  do DECISION não funciona como escrito: GATE fica aceso enquanto as
+  decisões seguidas forem sim, e o ENVELOPE ataca só na subida; BIAS
+  .1/.4/.7/1 dá 3/8/5/0 ataques. Com LOGIC (EUC em A, GATE em B, AND no
+  envelope) dá 3/11/21/29. O patch usa o LOGIC; o guia pt da PROVA foi
+  corrigido assim; en/fr/es e `website/` só depois do ok. (b) ACC do
+  TRIGSEQ é gate 0/1, e o ACC do DRUM é nível com 1 = normal: ligados,
+  batidas sem acento ficariam mudas (aqui coincidia sempre; cabo retirado
+  do patch). Não mexido no motor. (c) KEY: a melodia do SEQUENCE padrão
+  era lida como o relativo maior (Gb/B); o patch usa i–iii–v em mi bemol
+  menor, MEM 8, ESTAB 4: Ebm a partir de 1,5 s. (d) ACCENT ROT 0,5 só
+  roda o tempo forte a cada 9 ciclos (~14 s); o texto sugere ROT no máximo.
+  (e) MATRIX: OUT2 no FBK do SPACE quase não se ouve (−37 dB); o patch
+  leva OUT2 ao TIME (−13 dB). (f) LISTEN: FLOOR, SENS, LOW e o TONE do
+  bumbo não mudam o L-HIT neste patch. (g) CHORD-OUT, que veio na lista do
+  lote, não existe; o autor não escreveu esse nome (3/12). Conferido: nenhum
+  dos 105 módulos se chama assim; o único texto parecido é a descrição do
+  CHORD ("um acorde sai"), já no manual desde o lote 3. Fora do lote.
+  **Correções de texto dos guias APLICADAS (3/12), autor: "ok, aplique as
+  correções de texto"**, 4 línguas, `website/guia` e a prova (script
+  `manual-ferramentas/correcoes_guia_3dez.py`): ECLIPSE ex. 4 (DRAC agrupa
+  em temporadas; LIMIT muda a quantidade), DECISION ex. 2 (LOGIC entre
+  GATE e envelope), MOUSSE ex. 1 (CONTROL com SCALE −1 no lugar do cabo
+  invertido), PRESSURE ex. 2 (saída BI), DRIFT e MATRIX ex. 2 (TIME do
+  SPACE no lugar de FBK), ACCENT ex. 4 (ROT no máximo). `modulos*.html`
+  regenerados; `verificar.py` sem problemas. Sem commit nem push. Mecânica
+  não mexida (GAIN negativo no cabo, pulso no GATE do DECISION, alcance do
+  FBK do SPACE ficam como alternativas, se o autor quiser).
+  **Depois, "isso corrija todos" (3/12):** (1) CLI: `render-patch` sai com
+  "patch inválido ao preparar" e código 1 em vez de abortar
+  (`tools/rasgo_modular_cli.cpp`; binário 20:07; ctest cli 2/2). O build
+  está em `build/` → `.local-build/claude-20261108/` (só recompilado, como
+  antes). (2) SHIFTER FBK medido (`medidas_pendentes.py`): laço de ~5,3 ms;
+  som contínuo não sobe, só adensa (54 → 226 linhas); depois de ataque,
+  alonga a cauda e, com SHIFT 100, a cauda sobe (3,9 → 6,3 kHz em 260 ms);
+  FBK negativo desce e se espelha em 0 Hz. O "sobe para sempre" saiu dos
+  guias (4 línguas), do LEARN (LearnCatalog pt/en/fr/es e LearnWidgetI18n
+  en/fr/es), do comentário de `src/dsp/Shifter.hpp` e ganhou nota no
+  dossiê 58. LEARN: testes 4/4 e sintaxe do I18n conferida; app, página
+  de tocar e VCV recebem na próxima versão. (3) PREDATOR WILD confirmado
+  (período ±0,11 s em 0, ±2,18 s em 1): guia mantido. (4) INTERFERENCE
+  COHER: só em zero o pulso vacila (±0,18 s), sem "névoa": ex. 3 corrigido
+  nas 4 línguas. Glissando eterno do SHIFTER exigiria atraso audível no
+  laço (mecânica: decisão do autor).
+  **Lote 9 (3/12), em pt, na prova:** BOXCAR, MARKOV, COHERENCE, BLEFE,
+  FRONTEIRA, VERSUS, INTERPRET, SWITCH, MULT, PLANAR (`lote9.py`,
+  `verif9.py`, `ex_l9.py`, `textos_lote9.py`). Todo cabo muda o som, menos
+  o gate do COHERENCE (o GATE do QUANTIZER dispara a cada troca de altura,
+  que o módulo já conta); os 10 tocam no Chrome isolado. Achados para o autor:
+  (a) guia do COHERENCE ex. 2 manda ligar COL "no RST de um TURING", que não
+  tem RST (entradas: clock, lock_mod); o patch usa NEW da VOLTA. (b)
+  COHERENCE: com 3 classes de altura a ORDEM é 0,58, abaixo do LIMIAR 0,7,
+  e nada rompe; o patch usa LIMIAR 0,55 (COL a cada 3 s). (c) BOXCAR: APER
+  muda o NÍVEL (sobe até 0,5; acima de 0,8 cai a quase zero — estranho, não
+  mexido) e AVG muda o tremor; o guia ("APER larga → sem tremer") mistura
+  os dois. Patch: APER 0,5, AVG 32. (d) BLEFE: RESP é um pulso com altura =
+  confiança; no CV de um VCA (guia ex. 2) dá estalos. O patch liga RESP no
+  GATE de um ENVELOPE (dispara acima de 0,5): a voz responde enquanto
+  confia e se cala com VERD 0,2 (medido). (e) FRONTEIRA: SIL padrão 1,5 s
+  não deu nenhum FIM em 60 s com o PHRASE; patch SIL 0,8 (13 FIM/min). (f)
+  INTERPRET: com EXPR 0 o AMP ainda varia (0,39–1,0); o texto só diz
+  "compare". (g) MARKOV TEMP: efeito modesto (4 → 5 notas distintas,
+  saltos 2,4 → 4,3 st). Correções de texto dos guias (a, c, d) à espera do
+  ok. MULT baixado 8 dB. Faltam 16 módulos: 2 lotes.
+  **Lote 10 (3/12, autor "avance"), em pt, na prova (99 módulos):** VIA,
+  RELATE, SUM, SPACE, LOOPER, MEMORY, SAMPLER, TURNTABLE, PRISM, APOCRIFO
+  (`lote10.py`, `verif10.py` — SAMPLER/TURNTABLE 20 s, APOCRIFO 40 s —,
+  `ex_l10a…j.py`, `textos_lote10.py`). Todo cabo muda o som; os 10 tocam
+  no Chrome isolado (40 de 40 links); nível igualado ao lote 9 (≈ −23 dB).
+  Achados para o autor: (a) TURNTABLE: o motor só liga depois do 1.º pulso
+  em TRIG; o guia ex. 1 não liga TRIG e o disco fica mudo (−48 dB); o patch
+  liga a DIV do LOGIC em REC e TRIG. (b) TURNTABLE SPEED: 2^|speed| → 1× a
+  2× (sinal = sentido); o guia diz "de metade a o dobro" (medido: ±1 = 490
+  Hz, 0 = 220 Hz). (c) RELATE: ATRITO e ANEL só mudam a saída MIX (OA/OB
+  iguais nos verbos 3 e 4); o guia ex. 1 usa OA e OB. (d) RELATE ex. 4 e
+  SPACE: o SPACE não tem entrada MIX (in, time_mod, feedback_mod); o patch
+  liga ENC no TIME (×0,3). O FBK do SPACE, num som contínuo, quase não
+  muda (−37 dB); num golpe isolado alonga a cauda (1,85 → 2,9 s). (e)
+  APOCRIFO ex. 4: IDADE direto no FC abre o filtro (mais claro), não
+  escurece; precisaria de um CONTROL com SCALE −1, e o efeito é pequeno;
+  tirado do patch. PROB 0,3 = ~1 citação a cada 33 s; o patch usa PROB 1 e
+  IDADE 6 (1.ª citação aos 10 s). (f) VIA ex. 1 "passa igual": passa com
+  NIVEL 0,8 e resíduo −13 dB (quase igual). (g) SUM ex. 3: sem SAT a soma
+  passa de 1 (pico 2–4); com SAT fica em 1 — confere. Correções de texto
+  (a, b, c, d, e) à espera do ok. Falta 1 lote (CUTUP, LENS, SIGNAL-IN,
+  POLY-IN, TAP, NOTE-OUT).
+  **Lote 11, o último (3/12, autor "avance"), em pt, na prova — manual com
+  os 105 módulos:** CUTUP, LENS, SIGNAL-IN, POLY-IN, TAP, NOTE-OUT
+  (`lote11.py`, `verif11.py`, `ex_l11.py`, `ex_l11b.py`, `textos_lote11.py`;
+  entradas de fora testadas no worklet da página por
+  `.local-build/web/teste_l11.mjs`, com seno e notas MIDI). Todo cabo muda o
+  som, exceto os do SIGNAL-IN e do POLY-IN no CLI (sem entrada de fora). No
+  worklet, com o ON, o seno sobe o nível de −29 para −17 dB, uma nota MIDI
+  para −21 dB e duas notas no POLY-IN para −17 dB, e soltar as notas cala as
+  vozes. Os dois patches têm uma base que toca sozinha (a página soa ao
+  abrir) e ON desligado, para que o navegador não peça microfone ao abrir.
+  NOTE-OUT: o som é idêntico com e sem ele (−215 dB); o REC da página
+  grava as notas dele (`rasgo_web.cpp` `collectNotes`). Os 6 tocam no Chrome
+  isolado (24 de 24 links; `ouvir17.mjs` passou a aceitar hífen no nome).
+  Achados para o autor: (a) LENS: com DEPTH pequeno (0,5), até a faixa em
+  foco borra (as faixas vizinhas, borradas, vazam nela); só com DEPTH ≥ 1,5
+  o foco fica nítido e o resto borra (medido: foco 2 kHz −3,6 dB do seco,
+  grave +4,6 dB). O guia ex. 1 diz "DEPTH pequeno"; o patch usa 1,5. (b)
+  SIGNAL-IN e POLY-IN: a nota 60 do teclado = 0 V; num OSC no padrão de
+  110 Hz, o dó4 soa lá2. Os patches afinam os OSC em 261,63 Hz; os guias
+  não falam disso. (c) TAP: às vezes solta dois pulsos com 5–8 ms entre eles
+  (7 vezes em 60 s, seguindo um baterista com DRIFT 0,3), e a melodia pula
+  uma nota. É mecânica: não mexido. (d) CUTUP: PROB 0,15 = ~30 gestos/min
+  (15 % do tempo); com o euclidiano em STUT (ex. 3), 67 % do tempo recortado.
+  Correções de texto (a, b) à espera do ok.
+  **Traduções dos lotes 6–11 na prova (3/12, autor "avance"):** en/fr/es
+  dos 55 módulos novos em `.local-build/lote6/manual_textos.py`, a partir
+  do pt da prova (`manual-ferramentas/trad_lotes6a11_parte1.py` e
+  `_parte2.py`; estilo dos 50 publicados: en sem artigo antes do módulo, fr
+  e es com artigo, rótulos do painel iguais, "the play page" / "la page de
+  jeu" / "la página para tocar" como no site). Conferido: os 50 publicados
+  idênticos ao `website/`, ROTULOS iguais, pt dos lotes 9–11 intacto,
+  nenhum pt nos exemplos das páginas en/fr/es; `gerar_manual.py`, `seo.py`
+  e `verificar.py` (com RAIZ no repositório) sem problemas. Na aplicação,
+  a substituição apagou o `},` dos lotes 6–8 (que fecham na linha do "es");
+  recolocado e conferido. Se a escuta do autor mudar um pt, refazer a
+  tradução daquele módulo. Nada levado ao `website/`.
+  **Guias do LENS e do APOCRIFO corrigidos (3–4/12, autor "sim, corrija os
+  dois guias")**, nas 4 línguas, em `website/guia/` e na prova
+  (`manual-ferramentas/correcoes_lens_apocrifo_3dez.py`). LENS: "Como pensar"
+  (DEPTH perto de 1,5 = só o foco nítido; menor, até ele borra; maior, o
+  desfoque diminui), ex. 1 DEPTH 1,5 (era "pequeno"), ex. 4 "recua aos
+  poucos" (era "até sumir"; medido com voz: em DEPTH 4 ainda difere do seco).
+  APOCRIFO ex. 4: IDADE por um CONTROL com SCALE −2 até o FC (como o MOUSSE).
+  LEARN: descrição do DEPTH (pt em `LearnCatalog.hpp`, en/fr/es em
+  `LearnWidgetI18n.hpp`) e receita "DEPTH 0,5" → 1,5 nas 4 línguas; testes
+  learn_catalog, learn_idioma e learn_presentation passam. Dossiê 95 com a
+  nota da medida (DSP intocado). Saídas refeitas: `website/modulos*.html`
+  (`verificar.py` sem problemas), página de tocar (`.local-build/web/rasgo.wasm`,
+  00:03, texto conferido no binário; `website/play/` não atualizado) e VCV
+  (regerado, `plugin.so` 00:08, 3 testes passam). Nada commitado.
+  **Correções de texto pendentes dos lotes 9–11 aplicadas (4/12, autor
+  "avance")**, nas 4 línguas, em `website/guia/` e na prova
+  (`manual-ferramentas/correcoes_lotes9a11_4dez.py`): COHERENCE ex. 2 (COL
+  na entrada NEW de uma VOLTA; o TURING não tem RST); BOXCAR ex. 2–3 (APER
+  no meio; "suba AVG para tremer menos" — com APER larga a janela tira a
+  média da própria onda de áudio, que tende a zero: física do boxcar, não
+  defeito); BLEFE ex. 2 e receita do LEARN (RESP no GATE de um ENVELOPE);
+  TURNTABLE (entrada TRIG põe a agulha e liga o motor; ex. 1 liga a DIV
+  também em TRIG); RELATE (atrito e anel só em MIX; ex. 4 ENC no TIME do
+  SPACE — medido −13,6 dB de diferença com ganho 1, sem estourar);
+  SIGNAL-IN ex. 3 e POLY-IN ex. 1 (FREQ do OSC em 261,6 Hz). LEARN: testes
+  passam; página de tocar refeita (`rasgo.wasm` 00:23, receita conferida no
+  binário); VCV não leva receitas (nada a refazer); `website/modulos*.html`
+  regerados, `verificar.py` sem problemas.
+  **Decisão do autor pendente — TURNTABLE SPEED:** dossiê 50, LEARN
+  (4 línguas), comentário do DSP e guia dizem ±0,5× a ±2× ("lento"
+  incluído), mas o código faz sinal·2^|speed| = 1× a 2× (medido: 0 → 220 Hz,
+  ±1 → 490 Hz); nunca fica mais lento que o original. Ou o código vai ao
+  desenho, ou os textos vão ao código.
+  **Saídas preparadas localmente (3/12, autor "ok"), sem push:** página de
+  tocar: `bash apps/web/build.sh` → `.local-build/web/rasgo.wasm` (20:35),
+  com o LEARN novo (conferido no binário); `website/play/` NÃO atualizado
+  (é a publicação: `apps/web/publicar_no_site.sh`). VCV: regerado e
+  compilado (ver `RASGO_MODULAR_VCV/DESENVOLVIMENTO.md`, "Próxima versão");
+  3 testes passam; regerar de novo depois do commit daqui. App e plugins
+  JUCE: na CI da próxima tag. Faltam 26 módulos no manual (3 lotes);
+  SIGNAL-IN, POLY-IN e TAP pedem entrada de fora, NOTE-OUT não muda o som.
+  **Lote 8 (3/12), em pt, na mesma prova:** PREDATOR, FORM, CELL, BUDGET,
+  INTERFERENCE, ECLIPSE, SEASON, TEMPO, VOLTA, ABACUS (TAP fora, como o
+  SIGNAL-IN: o exercício é bater o pulso à mão). `lote8.py` (cabo com `!` =
+  realimentação), `verif8.py`, `ex_l8.py`, `textos_lote8.py`. Todo cabo
+  muda o som, e os 10 tocam no Chrome isolado. Escuta do autor até aqui: KEY ("testei,
+  funcionou") e SHIFTER ("shifter testado, funciona"), PREDATOR ("predator funciona"), BOXCAR ("boxcar funcionou", 3/12, com APER 0,5 e AVG 32), VIA ("via funcionou", 3/12), LENS ("lens funciona", 3/12, com DEPTH 1,5), KEY de novo ("key funciona", 3/12), APOCRIFO ("apocrifo funciona", 3/12, com PROB 1 e IDADE 6);
+  os demais à espera.
+  Achados: (a) o CLI aborta (core dump) num patch com ciclo sem cabo de
+  realimentação, em vez de sair com erro; não mexido. (b) ECLIPSE: DRAC
+  perto de SYN não muda a frequência de eclipses (23 a 31 SUN em 300 s
+  para DRAC 20 a 29,4), ao contrário do guia; SPEED, sim (5 → 11/min).
+  (c) TEMPO sozinho varia só ±1 %; com o FORM (guia, exercício 2) vai de
+  300 a 269 ms por nota no clímax e freia no fim; o patch usa o FORM.
+  (d) SEASON LAT 70: o guia está certo (corrigido depois: a 1ª medida
+  usava o mínimo da altura do Sol e pulava dias); fração de luz por dia
+  0,8/1,0/0,8/0,53/0,36/0/0/0,39 — verão sem noite e inverno sem dia.
+  ECLIPSE medido de novo: LIMIT muda a quantidade (9/24/47 SUN em 300 s
+  para .02/.051/.1); DRAC perto de SYN só agrupa (29,4: 29 eclipses
+  seguidos, depois 224 s sem nenhum; padrão: um a cada ~15 s).
+  (e) PREDATOR WILD: diferença nos ciclos não medida com clareza; fora do
+  texto. (f) INTERFERENCE COHER baixo não "desfez" o ritmo na medida; fora
+  do texto. Encurtados para se ouvirem: PREDATOR ciclo 10 s, SEASON dia 6 s
+  e ano de 8 dias, FORM e TEMPO com peça de 1 min (o texto diz).
+  **Lote 7 (3/12), em pt, na mesma prova (127.0.0.1:8800):** autor
+  "avance" sem ter aberto a prova do lote 6 (registro do servidor; depois
+  abriu o KEY: "testei, funcionou"). Ordem do catálogo, sem SIGNAL-IN e
+  POLY-IN (precisam de entrada de fora): SHIFTER, CONTROL, ELASTIC, STAGES,
+  DRIFT, MOUSSE, SUPPLY, MAGNET, PRESSURE, REFRACT. `lote7.py`, `verif7.py`,
+  `ex_l7.py`, `textos_lote7.py`. Todo cabo muda o som; os 10 tocam no Chrome
+  isolado. Achados: (a) guia do MOUSSE pede "cabo atenuado e invertido",
+  mas o GAIN do cabo no app vai de 0 a 2 (`RasgoModularApp.cpp:3083`); o
+  patch inverte com um CONTROL (SCALE1 −1). (b) PRESSURE: VOL padrão é 1 e
+  o CV soma 0,4·CV com teto em 1, então FUNCTION UNI em VOL não muda nada;
+  o patch usa BI (o guia não diz qual saída). (c) DRIFT: B no FBK do SPACE
+  é sutil (−34 dB); o patch leva B ao TIME (−11 dB), como no MATRIX.
+  (d) SHIFTER: o FBK muda o som, mas "subir sem fim" não se confirmou na
+  medida de brilho; o texto só diz "compare". (e) SUPPLY: com QUEDA padrão
+  o trilho quase não cede; o patch usa QUEDA 1, TEMPO 0,2, ENERG 0,6
+  (0,59 → 0,39 a cada batida, 6,8 cents entre D1 e D2). (f) DRIFT ANCHR não
+  muda nada em 12 s (não citado no texto). Erro meu corrigido: a sonda
+  ignorava a duração (sempre 12 s); as comparações do lote 6 seguem válidas
+  (mesma duração em todas as variantes); REFRACT confirmado em 60 s: 18 TIR
+  em 9 ciclos, os 2 por ciclo do guia.
   **Página de tocar na v0.1.16 (2/12)**, autor: "ok, pode seguir com a 1".
   `LearnWidgetI18n.hpp` em 123 funções: a página compila em 1,5 GB / 23 s (antes
   >6 GB, morta pelo teto). Achado: `tools/traducao/gerar.py` e os JSON pararam
@@ -212,12 +433,12 @@ pelo `git log` e pela conversa.
   confirmou /play no celular ("tocou no celular"); /play-teste apagado.
   **Manual, lote 1 (29/11), em pt, à espera da escuta do autor:** OSC,
   FILTER, ENVELOPE, VCA, CLOCK, SEQUENCE, QUANTIZER, MIXER, MASTER, NOISE em
-  `.local-build/scratch/manual/` (lote1.py gera, verif.py retira cabo por
+  `.local-build/scratch/manual/` (hoje `manual-ferramentas/`; lote1.py gera, verif.py retira cabo por
   cabo e confere os exercícios). Depois da escuta: en/fr/es e `website/`.
   **Celular (medido no ar, 390×844):** cabeçalho 196 px, paleta fixa de
   186 px, sobram 204 px para o rack: uma coluna. Sem `touch-action` no rack.
   **Manual por módulo (29/11): prova de 3 páginas** (FILTER, SPRING, TURING)
-  em `.local-build/scratch/manual/` (8800), cada uma com patch que toca.
+  em `.local-build/scratch/manual/` (apagado em 3/12) (8800), cada uma com patch que toca.
   Erros achados no que está publicado: ficha técnica com "2e+04" (13) e
   "±5 V" em CV (corrigidos, sem push); guia do FILTER manda ouvir ALL, onde
   o corte quase não se ouve, e o envelope em FC precisa de ganho ~4; 9 guias

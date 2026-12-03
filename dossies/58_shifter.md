@@ -78,6 +78,15 @@ modular. Usos:
   sino, vidro, metal — a altura "some", vira textura.
 - **barber pole / Shepard:** `feedback` alto + Δf pequeno → glissando
   eterno (a corda de Risset).
+  **Medido em 3/12/2026 — não se confirma.** O laço da realimentação tem
+  ~5,3 ms (o atraso do Hilbert de 511 taps). Em som contínuo, o FBK só
+  adensa o espectro (54 → 226 linhas, cópias a Δf umas das outras), sem
+  subir. Depois de um ataque, alonga a cauda; com Δf grande (100 Hz, FBK
+  0,9) a cauda sobe (centroide 3,9 → 6,3 kHz em 260 ms); com Δf de 8 Hz
+  não sobe de modo perceptível. FBK negativo desce e se espelha em 0 Hz.
+  O glissando eterno pediria um atraso audível no laço (mudança de
+  mecânica, decisão do autor). Guias, LEARN e comentário do código
+  corrigidos.
 - **estéreo do inaudito:** `up` num canal, `down` no outro → o espectro
   se abre em leque.
 

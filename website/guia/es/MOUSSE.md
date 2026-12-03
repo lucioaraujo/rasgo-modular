@@ -15,7 +15,7 @@ Una envolvente común sube y baja por líneas. La espuma tiene memoria: golpes s
 Entradas: HIT da un golpe, PRESS apoya la mano con fuerza continua. Salidas: DEPTH es el hundimiento, SPEED su velocidad, REST un gate cuando la espuma descansa.
 
 ## Experimente
-1. Conecte un DRUM a HIT y DEPTH al CUT de un FILTER, con el cable atenuado e invertido: cada golpe oscurece y el brillo vuelve despacio.
+1. Conecte un DRUM a HIT y pase DEPTH por un CONTROL con SCALE en −1 hasta la entrada FC de un FILTER: cada golpe oscurece y el brillo vuelve despacio.
 2. Suba FATG y toque golpes seguidos: la espuma va cediendo.
 3. Conecte la salida ENV del DYNAMICS a PRESS: la propia mezcla empuja la espuma.
 4. Conecte REST al gate de un ENVELOPE: un sonido solo cuando la espuma descansa.

@@ -16,6 +16,6 @@ Inputs: IN1 to IN4. Outputs: OUT1 to OUT4.
 
 ## Experimente
 1. Connect the BI output of a FUNCTION to IN1 and the A output of a DRIFT to IN2.
-2. Build a voice with FILTER and SPACE. Connect OUT1 to the FILTER's FC input and OUT2 to the SPACE's FBK input.
+2. Build a voice with FILTER and SPACE. Connect OUT1 to the FILTER's FC input and OUT2 to the SPACE's TIME input.
 3. Open and close cells 11, 12, 21 and 22 and hear each source move from one destination to the other.
 4. Raise DRIFT and let the matrix rearrange itself.

@@ -1081,7 +1081,7 @@ inline const LearnTable& learnTable() {
         {"LENS", {
             {"focus", {"A frequência em foco (60–8000 Hz): a faixa dela fica nítida.", "", ""}},
             {"blur", {"O quanto o que está fora de foco se borra no tempo (o ataque se espalha).", "", ""}},
-            {"depth", {"A profundidade de campo, em oitavas (o diafragma): pequena, só o foco fica nítido; grande, quase tudo.", "", ""}},
+            {"depth", {"A profundidade de campo, em oitavas (o diafragma): perto de 1,5 oitava, só o foco fica nítido; menor, até ele borra; maior, o desfoque diminui.", "", ""}},
             {"mix", {"Quanto do desfoque entra (0 = a entrada intacta).", "", ""}},
             {"in:in", {"O som que passa pela lente.", "", ""}},
             {"in:focus_cv", {"CV em V/oct no foco: a lente procura.", "", ""}},
@@ -2843,12 +2843,12 @@ inline const LearnTable& learnTable() {
                 "Δf pequeno (5–20 Hz) = um 'fase' que nunca fecha (as duas "
                 "cópias batem devagar). Δf grande = clangor inarmônico."}},
             {"feedback", {
-                "Parte da saída `up` volta pra entrada → o espectro sobe "
-                "de novo, e de novo: glissando infinito (o 'barber pole' / "
-                "shimmer de Shepard). `feedback` negativo puxa de `down` "
-                "(desce sem parar). `tanh` no laço — nunca explode.", "",
-                "SHIFT ~8 Hz + FEEDBACK ~0,8 = a corda de Risset que sobe "
-                "eternamente."}},
+                "Parte da saída `up` volta pra entrada e é deslocada de "
+                "novo a cada volta (o laço tem ~5 ms): alonga a cauda, e com "
+                "SHIFT grande o rastro de cada ataque sobe. `feedback` "
+                "negativo puxa de `down`. `tanh` no laço — nunca explode.", "",
+                "SHIFT ~100 Hz + FEEDBACK ~0,9 = cada ataque deixa um rastro "
+                "que sobe."}},
             {"tone", {
                 "Inclina o molhado (1 polo): <0 abafa o agudo do sinal "
                 "deslocado, >0 realça. 0 = neutro.", "", ""}},
@@ -3615,7 +3615,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
         {"BLEFE", {
             "O jogo do sinal — cada gatilho vira um sinal que soa sempre igual, verdade ou blefe; a verdade se confirma depois de uma janela, o blefe não. A confiança anda, e a traição (depois de construída) faz a resposta se recusar.",
             "Conceito do BluffSignal do Rasgo Synth Studio: blefe é informação incompleta + expectativa + risco — um número aleatório não tem intenção, o blefe tem intenção percebida. RST é o perdão.",
-            "CLOCK → BLEFE (IN); SIG → GATE de um ENVELOPE (o sinal); CONF → um segundo som (a confirmação); RESP → CV de um VCA de outra voz: ela responde enquanto confia e se cala depois da traição."}},
+            "CLOCK → BLEFE (IN); SIG → GATE de um ENVELOPE (o sinal); CONF → um segundo som (a confirmação); RESP → GATE do ENVELOPE de outra voz: ela responde enquanto confia e se cala depois da traição."}},
         {"APOCRIFO", {
             "O patch cita o próprio passado — guarda até 60 s do que passa e, por gatilho ou chance, devolve um trecho de longe: corroído e ao contrário, num corte de montagem limpo, ou um parêntese que gagueja o agora.",
             "Conceitos do Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): o rasgo do tempo — a peça se interrompe com uma memória de si.",
@@ -3683,7 +3683,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
         {"LENS", {
             "Foco e desfoque — uma lente de câmera para o som: a faixa em foco fica nítida, as outras se borram no tempo; DEPTH é a profundidade de campo.",
             "Ideia óptica aprovada pelo autor. Oito faixas e difusores de Schroeder; com BLUR 0 a lente é transparente, amostra a amostra. Território próprio do Rasgo. O desfoque abre o estéreo, como o bokeh.",
-            "DRUM → LENS FOCUS 2000, DEPTH 0,5: só o estalo fica nítido, o corpo borra; um LFO lento em FOC: a lente procura o foco."}},
+            "DRUM → LENS FOCUS 2000, DEPTH 1,5: só o estalo fica nítido, o corpo borra; um LFO lento em FOC: a lente procura o foco."}},
         {"TAPE", {
             "A fita magnética — saturação, a cabeça que escurece o agudo e engorda o grave, wow, flutter e chiado; WEAR gasta e amassa a fita.",
             "Tape music (Schaeffer, Henry, Bebe e Louis Barron, Daphne Oram). Saturação do Rasgo Synth Studio (`TapeSaturator`, mesmo autor); conceito também no ChowTape (GPL), nenhum código copiado. DROP avisa cada falha.",
@@ -3792,10 +3792,11 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTable() {
             "Hz (não por razão). Os parciais deixam de ser harmônicos → "
             "metálico, sineiro. SSB: saídas `up` (+Δf) e `down` (−Δf).",
             "O ring-mod do SHAPE dá as DUAS bandas simétricas; o SHIFTER "
-            "dá uma só por saída. FEEDBACK = o 'barber pole' de Risset "
-            "(glissando infinito). Bode/Moog frequency shifter.",
+            "dá uma só por saída. FEEDBACK = a saída deslocada de novo a "
+            "cada volta: uma cauda que sobe. Bode/Moog frequency shifter.",
             "SHIFT ~8 Hz = fase que nunca fecha; SHIFT grande + FEEDBACK "
-            "= a espiral de Shepard; `up`/`down` em destinos diferentes."}},
+            "= o rastro que sobe depois de cada ataque; `up`/`down` em "
+            "destinos diferentes."}},
         {"CRUSH", {
             "Destruidor lo-fi / decimador — o lixo DIGITAL: redução de "
             "taxa (aliasing), de bits, transbordo que enrola, glitch "
@@ -4105,7 +4106,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
         {"BLEFE", {
             "The game of the signal — each trigger becomes a signal that always sounds the same, truth or bluff; the truth is confirmed after a window, the bluff is not. Trust moves, and betrayal (once trust was built) makes the response refuse.",
             "Concept of the Rasgo Synth Studio's BluffSignal: a bluff is incomplete information + expectation + risk — a random number has no intention, a bluff has perceived intention. RST is forgiveness.",
-            "CLOCK → BLEFE (IN); SIG → an ENVELOPE GATE (the signal); CONF → a second sound (the confirmation); RESP → the CV of another voice's VCA: it answers while it trusts and falls silent after the betrayal."}},
+            "CLOCK → BLEFE (IN); SIG → an ENVELOPE GATE (the signal); CONF → a second sound (the confirmation); RESP → the GATE of another voice's ENVELOPE: it answers while it trusts and falls silent after the betrayal."}},
         {"APOCRIFO", {
             "The patch quotes its own past — it keeps up to 60 s of what goes through and, by trigger or chance, gives back a distant passage: corroded and reversed, as a clean montage cut, or a parenthesis that stutters the now.",
             "Concepts of the Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): the tear of time — the piece interrupts itself with a memory of itself.",
@@ -4173,7 +4174,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
         {"LENS", {
             "Focus and blur — a camera lens for sound: the band in focus stays sharp, the others blur in time; DEPTH is the depth of field.",
             "An optical idea approved by the author. Eight bands and Schroeder diffusers; with BLUR 0 the lens is transparent, sample for sample. Rasgo's own territory. The blur opens the stereo field, like bokeh.",
-            "DRUM → LENS FOCUS 2000, DEPTH 0.5: only the snap stays sharp, the body blurs; a slow LFO into FOC: the lens hunts for focus."}},
+            "DRUM → LENS FOCUS 2000, DEPTH 1.5: only the snap stays sharp, the body blurs; a slow LFO into FOC: the lens hunts for focus."}},
         {"TAPE", {
             "Magnetic tape — saturation, the head that darkens the top and fattens the bottom, wow, flutter and hiss; WEAR wears and crinkles the tape.",
             "Tape music (Schaeffer, Henry, Bebe and Louis Barron, Daphne Oram). Saturation from the Rasgo Synth Studio (`TapeSaturator`, same author); concept also in ChowTape (GPL), no code copied. DROP reports each failure.",
@@ -4268,8 +4269,8 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEn() {
             ""}},
         {"SHIFTER", {
             "Frequency shifter — moves the WHOLE spectrum by so many Hz (not by a ratio). The partials stop being harmonic → metallic, bell-like. SSB: `up` (+Δf) and `down` (−Δf) outputs.",
-            "SHAPE's ring-mod gives BOTH symmetric sidebands; SHIFTER gives one per output. FEEDBACK = Risset's 'barber pole' (endless glissando). Bode/Moog frequency shifter.",
-            "SHIFT ~8 Hz = a phase that never closes; large SHIFT + FEEDBACK = the Shepard spiral; `up`/`down` into different destinations."}},
+            "SHAPE's ring-mod gives BOTH symmetric sidebands; SHIFTER gives one per output. FEEDBACK = the output shifted again on each pass: a tail that climbs. Bode/Moog frequency shifter.",
+            "SHIFT ~8 Hz = a phase that never closes; large SHIFT + FEEDBACK = the trail that climbs after each attack; `up`/`down` into different destinations."}},
         {"CRUSH", {
             "Lo-fi destroyer / decimator — DIGITAL rubbish: rate reduction (aliasing), bit reduction, wrapping overflow, glitch (dropout/stuck/stutter) and clock jitter.",
             "This is where the verb DAMAGE lives. SHAPE/WASP distort in an ANALOGUE way (fold, tanh); here it is quantisation, integer overflow, a bad connection. All seeded → reproducible damage.",
@@ -4523,7 +4524,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
         {"BLEFE", {
             "Le jeu du signal — chaque déclenchement devient un signal qui sonne toujours pareil, vérité ou bluff ; la vérité se confirme après une fenêtre, le bluff non. La confiance bouge, et la trahison (une fois la confiance construite) fait que la réponse se refuse.",
             "Concept du BluffSignal du Rasgo Synth Studio : un bluff, c’est information incomplète + attente + risque — un nombre aléatoire n’a pas d’intention, le bluff a une intention perçue. RST est le pardon.",
-            "CLOCK → BLEFE (IN) ; SIG → GATE d’une ENVELOPE (le signal) ; CONF → un second son (la confirmation) ; RESP → la CV du VCA d’une autre voix : elle répond tant qu’elle a confiance et se tait après la trahison."}},
+            "CLOCK → BLEFE (IN) ; SIG → GATE d’une ENVELOPE (le signal) ; CONF → un second son (la confirmation) ; RESP → le GATE de l’ENVELOPE d’une autre voix : elle répond tant qu’elle a confiance et se tait après la trahison."}},
         {"APOCRIFO", {
             "Le patch cite son propre passé — il garde jusqu’à 60 s de ce qui passe et, par déclenchement ou hasard, rend un passage lointain : corrodé et à l’envers, en coupe de montage nette, ou une parenthèse qui bégaie le présent.",
             "Concepts du Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch) : la déchirure du temps — la pièce s’interrompt avec un souvenir d’elle-même.",
@@ -4591,7 +4592,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
         {"LENS", {
             "Mise au point et flou — un objectif photo pour le son : la bande mise au point reste nette, les autres se brouillent dans le temps ; DEPTH est la profondeur de champ.",
             "Idée optique approuvée par l’auteur. Huit bandes et des diffuseurs de Schroeder ; avec BLUR 0 l’objectif est transparent, échantillon par échantillon. Territoire propre au Rasgo. Le flou ouvre la stéréo, comme le bokeh.",
-            "DRUM → LENS FOCUS 2000, DEPTH 0,5 : seul le claquement reste net, le corps se brouille ; un LFO lent dans FOC : l’objectif cherche la mise au point."}},
+            "DRUM → LENS FOCUS 2000, DEPTH 1,5 : seul le claquement reste net, le corps se brouille ; un LFO lent dans FOC : l’objectif cherche la mise au point."}},
         {"TAPE", {
             "La bande magnétique — saturation, la tête qui assombrit l’aigu et épaissit le grave, pleurage, scintillement et souffle ; WEAR use et froisse la bande.",
             "La musique concrète sur bande (Schaeffer, Henry, Bebe et Louis Barron, Daphne Oram). Saturation du Rasgo Synth Studio (`TapeSaturator`, même auteur) ; concept aussi dans ChowTape (GPL), aucun code copié. DROP signale chaque panne.",
@@ -4686,8 +4687,8 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableFr() {
             ""}},
         {"SHIFTER", {
             "Décaleur de fréquence — déplace le spectre ENTIER de tant de Hz (pas d’un rapport). Les partiels cessent d’être harmoniques → métallique, de cloche. BLU : sorties `up` (+Δf) et `down` (−Δf).",
-            "Le ring-mod de SHAPE donne LES DEUX bandes symétriques ; le SHIFTER n’en donne qu’une par sortie. FEEDBACK = le « barber pole » de Risset (glissando infini). Frequency shifter Bode/Moog.",
-            "SHIFT ~8 Hz = une phase qui ne se referme jamais ; grand SHIFT + FEEDBACK = la spirale de Shepard ; `up`/`down` vers des destinations différentes."}},
+            "Le ring-mod de SHAPE donne LES DEUX bandes symétriques ; le SHIFTER n’en donne qu’une par sortie. FEEDBACK = la sortie décalée de nouveau à chaque tour : une traîne qui monte. Frequency shifter Bode/Moog.",
+            "SHIFT ~8 Hz = une phase qui ne se referme jamais ; grand SHIFT + FEEDBACK = la trace qui monte après chaque attaque ; `up`/`down` vers des destinations différentes."}},
         {"CRUSH", {
             "Destructeur lo-fi / décimateur — la saleté NUMÉRIQUE : réduction de fréquence d’échantillonnage (aliasing), de bits, débordement qui s’enroule, glitch (dropout/bloqué/bégaiement) et gigue d’horloge.",
             "C’est ici qu’habite le verbe DAMAGE. SHAPE/WASP distordent de façon ANALOGIQUE (fold, tanh) ; ici c’est de la quantification, du débordement d’entier, une mauvaise connexion. Tout est semé → dommage reproductible.",
@@ -4941,7 +4942,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
         {"BLEFE", {
             "El juego de la señal — cada disparo se vuelve una señal que suena siempre igual, verdad o farol; la verdad se confirma tras una ventana, el farol no. La confianza se mueve, y la traición (una vez construida la confianza) hace que la respuesta se niegue.",
             "Concepto del BluffSignal del Rasgo Synth Studio: un farol es información incompleta + expectativa + riesgo — un número aleatorio no tiene intención, el farol tiene intención percibida. RST es el perdón.",
-            "CLOCK → BLEFE (IN); SIG → GATE de un ENVELOPE (la señal); CONF → un segundo sonido (la confirmación); RESP → la CV del VCA de otra voz: responde mientras confía y calla después de la traición."}},
+            "CLOCK → BLEFE (IN); SIG → GATE de un ENVELOPE (la señal); CONF → un segundo sonido (la confirmación); RESP → el GATE del ENVELOPE de otra voz: responde mientras confía y calla después de la traición."}},
         {"APOCRIFO", {
             "El patch cita su propio pasado — guarda hasta 60 s de lo que pasa y, por disparo o azar, devuelve un pasaje lejano: corroído y al revés, como un corte de montaje limpio, o un paréntesis que tartamudea el ahora.",
             "Conceptos del Rasgo Synth Studio (ApocryphalTear, MontageEditCut, ParenthesisGlitch): el rasgón del tiempo — la pieza se interrumpe con un recuerdo de sí misma.",
@@ -5009,7 +5010,7 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
         {"LENS", {
             "Foco y desenfoque — una lente de cámara para el sonido: la banda en foco queda nítida, las demás se desenfocan en el tiempo; DEPTH es la profundidad de campo.",
             "Idea óptica aprobada por el autor. Ocho bandas y difusores de Schroeder; con BLUR 0 la lente es transparente, muestra a muestra. Territorio propio del Rasgo. El desenfoque abre el estéreo, como el bokeh.",
-            "DRUM → LENS FOCUS 2000, DEPTH 0,5: solo el chasquido queda nítido, el cuerpo se desenfoca; un LFO lento en FOC: la lente busca el foco."}},
+            "DRUM → LENS FOCUS 2000, DEPTH 1,5: solo el chasquido queda nítido, el cuerpo se desenfoca; un LFO lento en FOC: la lente busca el foco."}},
         {"TAPE", {
             "La cinta magnética — saturación, el cabezal que oscurece el agudo y engorda el grave, wow, flutter y soplido; WEAR gasta y arruga la cinta.",
             "La música en cinta (Schaeffer, Henry, Bebe y Louis Barron, Daphne Oram). Saturación del Rasgo Synth Studio (`TapeSaturator`, mismo autor); concepto también en ChowTape (GPL), ningún código copiado. DROP avisa cada falla.",
@@ -5104,8 +5105,8 @@ inline const std::unordered_map<std::string, LearnEntry>& moduleLearnTableEs() {
             ""}},
         {"SHIFTER", {
             "Desplazador de frecuencia — mueve el espectro ENTERO tantos Hz (no por una razón). Los parciales dejan de ser armónicos → metálico, de campana. BLU: salidas `up` (+Δf) y `down` (−Δf).",
-            "El ring-mod de SHAPE da LAS DOS bandas simétricas; el SHIFTER da una por salida. FEEDBACK = el «barber pole» de Risset (glissando infinito). Frequency shifter Bode/Moog.",
-            "SHIFT ~8 Hz = una fase que nunca cierra; SHIFT grande + FEEDBACK = la espiral de Shepard; `up`/`down` a destinos distintos."}},
+            "El ring-mod de SHAPE da LAS DOS bandas simétricas; el SHIFTER da una por salida. FEEDBACK = la salida desplazada otra vez en cada vuelta: una cola que sube. Frequency shifter Bode/Moog.",
+            "SHIFT ~8 Hz = una fase que nunca cierra; SHIFT grande + FEEDBACK = el rastro que sube después de cada ataque; `up`/`down` a destinos distintos."}},
         {"CRUSH", {
             "Destructor lo-fi / diezmador — la basura DIGITAL: reducción de frecuencia de muestreo (aliasing), de bits, desborde que se envuelve, glitch (dropout/trabado/tartamudeo) y jitter de reloj.",
             "Aquí vive el verbo DAMAGE. SHAPE/WASP distorsionan de forma ANALÓGICA (fold, tanh); aquí es cuantización, desborde de entero, una conexión mala. Todo sembrado → daño reproducible.",

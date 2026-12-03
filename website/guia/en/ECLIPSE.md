@@ -16,4 +16,4 @@ Inputs: CLK makes each pulse a day, RST returns to day 0. Outputs: SUN and MOON 
 1. Patch NEW into a DRUM and SUN into a chord: the pulse of the month, and now and then a rare event.
 2. Patch ALIGN into the level of a voice: it grows as the eclipse season approaches.
 3. Patch PHASE into the cutoff of a FILTER: a month-long LFO.
-4. Move DRAC close to SYN: eclipses become frequent; move it away: they become very rare.
+4. Bring DRAC close to SYN: eclipses start coming in long seasons, one at every new moon, separated by long silences. To get more or fewer eclipses, change LIMIT.

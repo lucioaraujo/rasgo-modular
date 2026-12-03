@@ -17,4 +17,4 @@ Inputs: IN takes the sound, CIT fires a quote. Outputs: OUT is the sound with th
 1. Patch the MIXER output into IN and OUT into the MASTER.
 2. Set PROB to 0.3, MODO to corroded and IDADE to 30: now and then, the piece from half a minute ago tears through the middle.
 3. Switch to cut mode and patch the COL of COHERENCE into CIT: when the line gets too predictable, the piece cuts to the past.
-4. Patch the IDADE output into the cutoff of a FILTER: the older the quote, the darker it is.
+4. Send the IDADE output through a CONTROL with SCALE at −2 into the FC input of a FILTER: the older the quote, the darker it is.

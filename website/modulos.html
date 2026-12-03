@@ -807,7 +807,7 @@
     <ol class="passos">
       <li>Com um microfone ou instrumento ligado ao computador, ligue L numa entrada do MIXER, ligue o ON e ajuste GAIN até ouvir o som.</li>
       <li>Passe esse som por um FILTER ou pelo SPACE antes do MIXER para transformá-lo.</li>
-      <li>Com um teclado MIDI e o ON ligado, ligue 1V/O na entrada 1V/O de um OSC, e GATE na entrada GATE de um ENVELOPE que tenha o som do OSC na entrada IN. O teclado passa a tocar o patch.</li>
+      <li>Com um teclado MIDI e o ON ligado, ligue 1V/O na entrada 1V/O de um OSC, e GATE na entrada GATE de um ENVELOPE que tenha o som do OSC na entrada IN. O teclado passa a tocar o patch. Com FREQ do OSC em 261,6 Hz, cada tecla soa na altura certa.</li>
       <li>Num programa de gravação, ligue o envio de relógio MIDI para o Rasgo Modular. Ligue CLK na entrada EXT do CLOCK e RST na entrada RST do CLOCK, e aperte o play do programa: o patch anda no andamento dele e começa no mesmo tempo.</li>
     </ol>
     <details class="tecnico">
@@ -958,7 +958,7 @@
     <p>Saídas: P1 a P4, a altura de cada voz; G1 a G4, o gate de cada voz, aberto enquanto a tecla ou o pedal segura a nota; V1 a V4, a força de cada nota.</p>
     <h4>Experimente</h4>
     <ol class="passos">
-      <li>Ligue o ON. Ligue P1 na entrada 1V/O de um OSC e G1 na entrada GATE de um ENVELOPE que receba o som desse OSC.</li>
+      <li>Ligue o ON. Ligue P1 na entrada 1V/O de um OSC e G1 na entrada GATE de um ENVELOPE que receba o som desse OSC. Com FREQ do OSC em 261,6 Hz, cada tecla soa na altura certa.</li>
       <li>Acrescente mais um OSC e mais um ENVELOPE e ligue neles P2 e G2. Toque duas notas juntas: cada uma soa no seu par.</li>
       <li>Com quatro pares e MODE em *Altura*, a voz 1 é sempre o baixo do acorde: dê a ela um filtro mais fechado ou um volume maior no MIXER.</li>
     </ol>
@@ -1532,11 +1532,11 @@
     <h4>O que é</h4>
     <p>O SHIFTER desloca todas as frequências de um som pela mesma quantidade em hertz. A diferença para a transposição está na conta: transpor multiplica as frequências e mantém a relação entre elas; deslocar soma um valor fixo e desfaz essa relação. Por isso o som afinado fica metálico, de sino, e com deslocamentos pequenos ganha um movimento giratório.</p>
     <h4>Como pensar nele</h4>
-    <p>Ele entrega dois resultados ao mesmo tempo: UP, com o som deslocado para cima, e DN, para baixo. Deslocamentos de poucos hertz criam uma ondulação lenta que nunca se fecha; deslocamentos grandes transformam acordes em clangor. Com FBK, a saída volta para a entrada e o som sobe ou desce sem parar, numa ilusão de escada infinita.</p>
+    <p>Ele entrega dois resultados ao mesmo tempo: UP, com o som deslocado para cima, e DN, para baixo. Deslocamentos de poucos hertz criam uma ondulação lenta que nunca se fecha; deslocamentos grandes transformam acordes em clangor. Com FBK, a saída volta para a entrada e é deslocada de novo a cada volta: o som ganha uma cauda e, com deslocamentos grandes, cada ataque deixa um rastro que sobe.</p>
     <h4>Controles</h4>
     <ul class="controles">
       <li><b>SHIFT</b>: o deslocamento, de 2000 Hz para baixo a 2000 Hz para cima. Em zero, o som passa intacto.</li>
-      <li><b>FBK</b>: quanto da saída volta para a entrada. Positivo faz o som subir sem fim; negativo, descer.</li>
+      <li><b>FBK</b>: quanto da saída volta para a entrada. Alonga a cauda; positivo realimenta pelo lado de UP, negativo pelo de DN.</li>
       <li><b>TONE</b>: escurece ou realça os agudos do som deslocado.</li>
       <li><b>DRIFT</b>: varia o deslocamento de forma lenta.</li>
       <li><b>MIX</b>: a mistura entre o som original e o deslocado.</li>
@@ -1547,7 +1547,7 @@
       <li>Ligue a saída OUT do CHORD na entrada IN, e UP numa entrada do MIXER.</li>
       <li>Suba SHIFT para uns 100 Hz e ouça o acorde ficar metálico.</li>
       <li>Baixe SHIFT para uns 8 Hz: o som passa a girar devagar.</li>
-      <li>Com SHIFT baixo, suba FBK: o som parece subir para sempre.</li>
+      <li>Suba FBK: cópias deslocadas do acorde se somam, e o som fica mais denso.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -2148,7 +2148,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Monte uma voz qualquer que passe por um FILTER e por um SPACE antes do MIXER.</li>
-      <li>Ligue A na entrada FC do FILTER e B na entrada FBK do SPACE. Suba DEPTH.</li>
+      <li>Ligue A na entrada FC do FILTER e B na entrada TIME do SPACE. Suba DEPTH.</li>
       <li>Deixe tocar alguns minutos. O timbre e o espaço vão mudando juntos, sem pressa.</li>
       <li>Para acompanhar a forma da música, ligue a saída EOS de uma SEQUENCE em ADV: o passeio dá um passo a cada fim de frase.</li>
     </ol>
@@ -2360,7 +2360,7 @@
     <p>Entradas: HIT dá um golpe, PRESS apoia a mão com força contínua. Saídas: DEPTH é o afundamento, SPEED a velocidade dele, REST um gate quando a espuma descansa.</p>
     <h4>Experimente</h4>
     <ol class="passos">
-      <li>Ligue um DRUM em HIT e DEPTH no CUT de um FILTER, com o cabo atenuado e invertido: cada golpe escurece e o brilho volta devagar.</li>
+      <li>Ligue um DRUM em HIT e passe DEPTH por um CONTROL com SCALE em −1 até a entrada FC de um FILTER: cada golpe escurece e o brilho volta devagar.</li>
       <li>Suba FATG e toque golpes seguidos: a espuma vai cedendo.</li>
       <li>Ligue a saída ENV do DYNAMICS em PRESS: a própria mistura empurra a espuma.</li>
       <li>Ligue REST no gate de um ENVELOPE: um som só quando a espuma descansa.</li>
@@ -2673,7 +2673,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue HIT num DRUM com N em 3: um ritmo esparso e irregular. Suba N até 20: vira um chiado de choques.</li>
-      <li>Ligue um FUNCTION lento em VOL: quando o pistão comprime, o ritmo acelera e PRES sobe.</li>
+      <li>Ligue a saída BI de um FUNCTION lento em VOL: quando o pistão comprime, o ritmo acelera e PRES sobe.</li>
       <li>Ligue X e Y no PAN e no corte de um FILTER: a partícula desenha o timbre.</li>
       <li>Suba ATTR devagar: o gás condensa, os choques rareiam e a pressão cai.</li>
     </ol>
@@ -3473,7 +3473,7 @@
     <ol class="passos">
       <li>Ligue FRNG num DRUM com THIRD em 0: um pulso regular. Suba THIRD: os pulsos se agrupam e somem em ciclos.</li>
       <li>Ligue MOIRE no nível de um VCA: o som respira com o moiré.</li>
-      <li>Baixe COHER: o padrão nítido vira névoa e o ritmo se desfaz.</li>
+      <li>Leve COHER até zero: o pulso regular passa a vacilar.</li>
       <li>Ponha SPEED em 220 e ligue INT no MIXER: as franjas viram timbre.</li>
     </ol>
     <details class="tecnico">
@@ -3575,7 +3575,7 @@
       <li>Ligue NEW num DRUM e SUN num acorde: o pulso do mês, e de vez em quando um acontecimento raro.</li>
       <li>Ligue ALIGN no nível de uma voz: ela cresce quando a temporada de eclipses se aproxima.</li>
       <li>Ligue PHASE no corte de um FILTER: um LFO de um mês.</li>
-      <li>Mude DRAC para perto de SYN: os eclipses ficam frequentes; afaste: ficam raríssimos.</li>
+      <li>Leve DRAC para perto de SYN: os eclipses passam a vir em temporadas longas, um a cada lua nova, separadas por longos silêncios. Para ter mais ou menos eclipses, mude LIMIT.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -3980,7 +3980,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue a saída EUC do CLOCK em TRIG.</li>
-      <li>Ligue X na entrada CV de um QUANTIZER, PTCH em 1V/O de um OSC, e o OSC por um ENVELOPE até o MIXER. Ligue GATE do DECISION em GATE do envelope.</li>
+      <li>Ligue X na entrada CV de um QUANTIZER, PTCH em 1V/O de um OSC, e o OSC por um ENVELOPE até o MIXER. O GATE do DECISION fica aceso enquanto as decisões seguidas forem sim, então ponha um LOGIC entre os dois: EUC do CLOCK em A, GATE do DECISION em B e AND em GATE do envelope. Cada batida aceita vira uma nota.</li>
       <li>Baixe BIAS e ouça as notas ficarem esparsas, só às vezes.</li>
       <li>Suba DEJA aos poucos. A melodia começa a se repetir, e com DEJA no máximo fica presa num laço de LOOP passos.</li>
     </ol>
@@ -4036,8 +4036,8 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue GEIG na entrada GATE de um DRUM ligado ao MIXER e suba GEI. Você ouve golpes em momentos imprevisíveis.</li>
-      <li>Agora ligue uma voz que toque notas, como um OSC passando por um ENVELOPE, na entrada IN, com MODE na primeira posição e APER larga.</li>
-      <li>Ligue OUT na entrada CV1 de um VCA que controle outro som. O segundo som passa a seguir o volume da voz, sem tremer.</li>
+      <li>Agora ligue uma voz que toque notas, como um OSC passando por um ENVELOPE, na entrada IN, com MODE na primeira posição e APER no meio.</li>
+      <li>Ligue OUT na entrada CV1 de um VCA que controle outro som. O segundo som passa a seguir o volume da voz. Suba AVG para ele tremer menos.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -4139,7 +4139,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue a altura e o gate de um QUANTIZER que toca um SEQUENCE curto em PTCH e GATE.</li>
-      <li>Ligue COL no RST de um TURING que alimenta outra voz: quando a primeira linha se repete demais, a outra se refaz.</li>
+      <li>Ligue COL na entrada NEW de uma VOLTA que alimenta outra voz: quando a primeira linha se repete demais, a outra troca de laço.</li>
       <li>Ligue PRES no corte de um FILTER: o timbre abre enquanto a tensão cresce e fecha na ruptura.</li>
       <li>Ligue SURP no nível de um VCA: a nota rara soa mais forte.</li>
     </ol>
@@ -4240,7 +4240,7 @@
       <li>Toque uma linha de SEQUENCE por um QUANTIZER num OSC. Ligue a altura e o gate do QUANTIZER em PTCH e GATE.</li>
       <li>Ligue a saída VCA no CV1 do VCA da voz: a linha passa a respirar como uma frase.</li>
       <li>Passe o OSC por um LADDER e ligue SWP no FC dele: os acentos seguidos sobem a varredura, como num baixo ácido.</li>
-      <li>Ponha CICLO em 5 e ROT em 0,5: o tempo forte muda de lugar e as notas continuam as mesmas.</li>
+      <li>Ponha CICLO em 5 e ROT no máximo: o tempo forte muda de lugar e as notas continuam as mesmas.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -4298,7 +4298,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue o CLOCK em IN, SIG no gate de um ENVELOPE e CONF num DRUM: o sinal e a confirmação soam como dois sons.</li>
-      <li>Ligue RESP no CV1 do VCA de outra voz: ela responde enquanto confia.</li>
+      <li>Ligue RESP na entrada GATE do ENVELOPE de outra voz: ela responde enquanto confia.</li>
       <li>Comece com VERD em 0,9 e depois gire para 0,2. A voz que responde cresce, hesita e se cala.</li>
       <li>Ligue o EOS de um SEQUENCE em RST: a cada frase, a relação recomeça.</li>
     </ol>
@@ -4623,7 +4623,7 @@
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue a saída BI de um FUNCTION em IN1 e a saída A de um DRIFT em IN2.</li>
-      <li>Monte uma voz com FILTER e SPACE. Ligue OUT1 na entrada FC do FILTER e OUT2 na entrada FBK do SPACE.</li>
+      <li>Monte uma voz com FILTER e SPACE. Ligue OUT1 na entrada FC do FILTER e OUT2 na entrada TIME do SPACE.</li>
       <li>Abra e feche as células 11, 12, 21 e 22 e ouça cada fonte passar de um destino ao outro.</li>
       <li>Suba DRIFT e deixe a matriz se rearranjar sozinha.</li>
     </ol>
@@ -4848,13 +4848,13 @@
       <li><b>INT</b>: a intensidade da relação.</li>
       <li><b>TEMPO</b>: o atraso da sombra e a demora das outras relações.</li>
     </ul>
-    <p>Entradas: A e B recebem as duas vozes. Saídas: OA e OB são as vozes transformadas, MIX a soma delas, ENC o encontro, de 0 a 1.</p>
+    <p>Entradas: A e B recebem as duas vozes. Saídas: OA e OB são as vozes transformadas, MIX a soma delas, onde também soam o atrito e o anel (esses dois verbos só agem em MIX), ENC o encontro, de 0 a 1.</p>
     <h4>Experimente</h4>
     <ol class="passos">
       <li>Ligue a voz principal em A e a contravoz em B, e OA e OB em dois canais do MIXER.</li>
       <li>Com VERBO em hoqueto, ouça as vozes passarem a se revezar.</li>
       <li>Troque para sombra e suba TEMPO: a segunda voz vira o eco rítmico da primeira.</li>
-      <li>Ligue ENC no MIX de um SPACE: quando as duas se encontram, o espaço se abre.</li>
+      <li>Ligue ENC no TIME de um SPACE: quando as duas se encontram, os ecos se afastam.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -5267,10 +5267,10 @@
       <li><b>WEAR</b>: o desgaste do disco: estalos e pequenas irregularidades de rotação.</li>
       <li><b>LOOP</b>: desligado, o disco acaba e para; ligado, a leitura dá a volta e recomeça.</li>
     </ul>
-    <p>Entradas: TRIG, para recolocar a agulha; IN, o som a gravar; REC, o sinal que grava enquanto está ligado; SCR, a mão no disco; BRK, o freio. Saída: OUT.</p>
+    <p>Entradas: TRIG, para pôr a agulha e ligar o motor (sem um primeiro pulso aqui, o disco não gira); IN, o som a gravar; REC, o sinal que grava enquanto está ligado; SCR, a mão no disco; BRK, o freio. Saída: OUT.</p>
     <h4>Experimente</h4>
     <ol class="passos">
-      <li>Grave uma frase como no SAMPLER: a voz em IN e a saída DIV de um LOGIC, com DIV em 16, em REC. Ligue OUT no MIXER e LOOP.</li>
+      <li>Grave uma frase como no SAMPLER: a voz em IN e a saída DIV de um LOGIC, com DIV em 16, em REC e também em TRIG. Ligue OUT no MIXER e LOOP.</li>
       <li>Ligue a saída BI de um FUNCTION a uns 2 Hz em SCR e suba GRAB até o meio. O disco vai e volta, num scratch.</li>
       <li>Retire o cabo de SCR. Ligue a saída GATE de um DECISION com BIAS baixo em BRK. De vez em quando, o disco freia e volta a girar.</li>
     </ol>
@@ -5420,7 +5420,7 @@
       <li>Ligue a saída do MIXER em IN e OUT no MASTER.</li>
       <li>Ponha PROB em 0,3, MODO em corroída e IDADE em 30: de vez em quando, a peça de meio minuto atrás rasga o meio.</li>
       <li>Troque para o modo corte e ligue o COL do COHERENCE em CIT: quando a linha fica previsível demais, a peça corta para o passado.</li>
-      <li>Ligue a saída IDADE no corte de um FILTER: quanto mais antiga a citação, mais escura.</li>
+      <li>Passe a saída IDADE por um CONTROL com SCALE em −2 até a entrada FC de um FILTER: quanto mais antiga a citação, mais escura.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>
@@ -5503,7 +5503,7 @@
     <h4>O que é</h4>
     <p>O LENS é uma lente de câmera para o som. O espectro é dividido em oito faixas. A faixa em FOCUS fica nítida; as outras saem de foco: o ataque delas se espalha no tempo, como uma imagem borrada.</p>
     <h4>Como pensar nele</h4>
-    <p>Pense na foto de retrato: o rosto nítido e o fundo desfocado. DEPTH é a profundidade de campo, a abertura do diafragma: pequena, só a faixa do foco fica nítida; grande, quase tudo fica. BLUR diz quanto o desfocado borra. Com BLUR em 0, a lente não muda nada. O que sai de foco também se abre no estéreo, como o bokeh no fundo da foto.</p>
+    <p>Pense na foto de retrato: o rosto nítido e o fundo desfocado. DEPTH é a profundidade de campo, a abertura do diafragma: perto de 1,5 oitava, só a faixa do foco fica nítida; menor que isso, até ela borra; maior, o desfoque diminui. BLUR diz quanto o desfocado borra. Com BLUR em 0, a lente não muda nada. O que sai de foco também se abre no estéreo, como o bokeh no fundo da foto.</p>
     <h4>Controles</h4>
     <ul class="controles">
       <li><b>FOCUS</b>: a frequência em foco.</li>
@@ -5514,10 +5514,10 @@
     <p>Entradas: IN é o som, FOC move o foco em volts por oitava, BLUR soma no BLUR. Saídas: L e R, com o desfocado aberto no estéreo.</p>
     <h4>Experimente</h4>
     <ol class="passos">
-      <li>Ligue um DRUM em IN, FOCUS em 2000 e DEPTH pequeno: o estalo fica nítido e o corpo borra.</li>
+      <li>Ligue um DRUM em IN, FOCUS em 2000 e DEPTH em 1,5: o estalo fica nítido e o corpo borra.</li>
       <li>Ponha FOCUS no grave: agora o corpo fica nítido e o brilho vira névoa.</li>
       <li>Ligue um FUNCTION lento em FOC: a lente procura o foco, como uma câmera.</li>
-      <li>Ponha uma voz em IN e suba DEPTH devagar: o desfoque recua até sumir.</li>
+      <li>Ponha uma voz em IN e suba DEPTH devagar: o desfoque recua aos poucos.</li>
     </ol>
     <details class="tecnico">
       <summary>Dados técnicos</summary>

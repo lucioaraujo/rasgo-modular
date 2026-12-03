@@ -16,4 +16,4 @@ Entradas: CLK faz cada pulso valer um dia, RST volta ao dia 0. Saídas: SUN e MO
 1. Ligue NEW num DRUM e SUN num acorde: o pulso do mês, e de vez em quando um acontecimento raro.
 2. Ligue ALIGN no nível de uma voz: ela cresce quando a temporada de eclipses se aproxima.
 3. Ligue PHASE no corte de um FILTER: um LFO de um mês.
-4. Mude DRAC para perto de SYN: os eclipses ficam frequentes; afaste: ficam raríssimos.
+4. Leve DRAC para perto de SYN: os eclipses passam a vir em temporadas longas, um a cada lua nova, separadas por longos silêncios. Para ter mais ou menos eclipses, mude LIMIT.

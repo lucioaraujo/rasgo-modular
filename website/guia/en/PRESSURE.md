@@ -14,6 +14,6 @@ Inputs: HEAT gives a burst of heat to all of them, VOL and TEMP move volume and 
 
 ## Experimente
 1. Patch HIT into a DRUM with N at 3: a sparse, irregular rhythm. Raise N to 20: it becomes a hiss of collisions.
-2. Patch a slow FUNCTION into VOL: when the piston compresses, the rhythm speeds up and PRES rises.
+2. Patch the BI output of a slow FUNCTION into VOL: when the piston compresses, the rhythm speeds up and PRES rises.
 3. Patch X and Y into the PAN and the cutoff of a FILTER: the particle draws the timbre.
 4. Raise ATTR slowly: the gas condenses, the hits thin out and the pressure drops.

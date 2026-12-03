@@ -18,5 +18,5 @@ Inputs: IN, the signal to measure; TRIG, the pulse for each measurement; SWP, to
 
 ## Experimente
 1. Connect GEIG to the GATE input of a DRUM connected to the MIXER and raise GEI. You hear hits at unpredictable moments.
-2. Now connect a voice that plays notes, such as an OSC running through an ENVELOPE, to the IN input, with MODE in the first position and APER wide.
-3. Connect OUT to the CV1 input of a VCA that controls another sound. The second sound now follows the voice's volume, without trembling.
+2. Now connect a voice that plays notes, such as an OSC running through an ENVELOPE, to the IN input, with MODE in the first position and APER at the middle.
+3. Connect OUT to the CV1 input of a VCA that controls another sound. The second sound now follows the voice's volume. Raise AVG for it to tremble less.

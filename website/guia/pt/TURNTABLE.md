@@ -12,9 +12,9 @@ O SAMPLER salta de um ponto a outro na hora. O TURNTABLE tem inércia, e é isso
 - START: onde a agulha cai a cada pulso em TRIG.
 - WEAR: o desgaste do disco: estalos e pequenas irregularidades de rotação.
 - LOOP: desligado, o disco acaba e para; ligado, a leitura dá a volta e recomeça.
-Entradas: TRIG, para recolocar a agulha; IN, o som a gravar; REC, o sinal que grava enquanto está ligado; SCR, a mão no disco; BRK, o freio. Saída: OUT.
+Entradas: TRIG, para pôr a agulha e ligar o motor (sem um primeiro pulso aqui, o disco não gira); IN, o som a gravar; REC, o sinal que grava enquanto está ligado; SCR, a mão no disco; BRK, o freio. Saída: OUT.
 
 ## Experimente
-1. Grave uma frase como no SAMPLER: a voz em IN e a saída DIV de um LOGIC, com DIV em 16, em REC. Ligue OUT no MIXER e LOOP.
+1. Grave uma frase como no SAMPLER: a voz em IN e a saída DIV de um LOGIC, com DIV em 16, em REC e também em TRIG. Ligue OUT no MIXER e LOOP.
 2. Ligue a saída BI de um FUNCTION a uns 2 Hz em SCR e suba GRAB até o meio. O disco vai e volta, num scratch.
 3. Retire o cabo de SCR. Ligue a saída GATE de um DECISION com BIAS baixo em BRK. De vez em quando, o disco freia e volta a girar.

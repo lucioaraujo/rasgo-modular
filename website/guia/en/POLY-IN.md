@@ -12,6 +12,6 @@ SIGNAL-IN gives a single voice; POLY-IN gives a chord. The rack takes up to four
 Outputs: P1 to P4, the pitch of each voice; G1 to G4, the gate of each voice, open while the key or the pedal holds the note; V1 to V4, how hard each note was played.
 
 ## Experimente
-1. Turn ON on. Connect P1 to the 1V/O input of an OSC and G1 to the GATE input of an ENVELOPE that receives that OSC's sound.
+1. Turn ON on. Connect P1 to the 1V/O input of an OSC and G1 to the GATE input of an ENVELOPE that receives that OSC's sound. With the OSC's FREQ at 261.6 Hz, each key sounds at its right pitch.
 2. Add another OSC and another ENVELOPE and connect P2 and G2 to them. Play two notes together: each one sounds on its own pair.
 3. With four pairs and MODE on *Altura*, voice 1 is always the bass of the chord: give it a darker filter or more level on the MIXER.

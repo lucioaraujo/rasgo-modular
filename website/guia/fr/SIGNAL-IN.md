@@ -15,5 +15,5 @@ Sorties : L et R, l'audio entrant ; 1V/O, la hauteur de la touche jouée ; GATE,
 ## Experimente
 1. Avec un micro ou un instrument relié à l'ordinateur, branchez L sur une entrée du MIXER, allumez ON et réglez GAIN jusqu'à entendre le son.
 2. Faites passer ce son par un FILTER ou par SPACE avant le MIXER pour le transformer.
-3. Avec un clavier MIDI et ON allumé, branchez 1V/O sur l'entrée 1V/O d'un OSC, et GATE sur l'entrée GATE d'un ENVELOPE qui a le son de l'OSC sur son entrée IN. Le clavier joue maintenant le patch.
+3. Avec un clavier MIDI et ON allumé, branchez 1V/O sur l'entrée 1V/O d'un OSC, et GATE sur l'entrée GATE d'un ENVELOPE qui a le son de l'OSC sur son entrée IN. Le clavier joue maintenant le patch. Avec FREQ de l'OSC à 261,6 Hz, chaque touche sonne à la bonne hauteur.
 4. Dans un logiciel d'enregistrement, activez l'envoi de l'horloge MIDI vers Rasgo Modular. Branchez CLK sur l'entrée EXT du CLOCK et RST sur l'entrée RST du CLOCK, puis lancez la lecture : le patch avance à son tempo et commence sur le même temps.

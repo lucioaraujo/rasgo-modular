@@ -14,6 +14,6 @@ Entrées : HEAT donne un éclat de chaleur à toutes, VOL et TEMP bougent volume
 
 ## Experimente
 1. Branchez HIT sur un DRUM avec N à 3 : un rythme clairsemé et irrégulier. Montez N jusqu’à 20 : cela devient un grésillement de chocs.
-2. Branchez un FUNCTION lent sur VOL : quand le piston comprime, le rythme accélère et PRES monte.
+2. Branchez la sortie BI d'un FUNCTION lent sur VOL : quand le piston comprime, le rythme accélère et PRES monte.
 3. Branchez X et Y sur le PAN et la coupure d’un FILTER : la particule dessine le timbre.
 4. Montez ATTR lentement : le gaz se condense, les chocs se raréfient et la pression baisse.

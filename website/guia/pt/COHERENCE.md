@@ -13,6 +13,6 @@ Entradas: PTCH recebe a altura, GATE marca cada nota (sem ele, conta cada mudan�
 
 ## Experimente
 1. Ligue a altura e o gate de um QUANTIZER que toca um SEQUENCE curto em PTCH e GATE.
-2. Ligue COL no RST de um TURING que alimenta outra voz: quando a primeira linha se repete demais, a outra se refaz.
+2. Ligue COL na entrada NEW de uma VOLTA que alimenta outra voz: quando a primeira linha se repete demais, a outra troca de laço.
 3. Ligue PRES no corte de um FILTER: o timbre abre enquanto a tensão cresce e fecha na ruptura.
 4. Ligue SURP no nível de um VCA: a nota rara soa mais forte.

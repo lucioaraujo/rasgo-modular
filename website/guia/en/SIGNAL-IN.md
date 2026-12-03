@@ -15,5 +15,5 @@ Outputs: L and R, the incoming audio; 1V/O, the pitch of the key played; GATE, o
 ## Experimente
 1. With a microphone or instrument connected to the computer, connect L to a MIXER input, turn ON on, and adjust GAIN until you hear the sound.
 2. Run that sound through a FILTER or SPACE before the MIXER to transform it.
-3. With a MIDI keyboard and ON turned on, connect 1V/O to the 1V/O input of an OSC, and GATE to the GATE input of an ENVELOPE that has the OSC's sound on its IN input. The keyboard now plays the patch.
+3. With a MIDI keyboard and ON turned on, connect 1V/O to the 1V/O input of an OSC, and GATE to the GATE input of an ENVELOPE that has the OSC's sound on its IN input. The keyboard now plays the patch. With the OSC's FREQ at 261.6 Hz, each key sounds at its right pitch.
 4. In a recording program, turn on MIDI clock output to Rasgo Modular. Connect CLK to the CLOCK's EXT input and RST to the CLOCK's RST input, and press play in the program: the patch moves at its tempo and starts on the same beat.
