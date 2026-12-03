@@ -174,7 +174,11 @@ int cmdRenderPatch(int argc, char** argv) {
     if (!loadPatch(o.pos[0], g, err)) { std::fprintf(stderr, "patch inválido: %s\n", err.c_str()); return 1; }
     const auto sink = findSink(g);
     if (sink == static_cast<std::size_t>(-1)) { std::fprintf(stderr, "o patch não tem saída (OUT)\n"); return 1; }
-    g.prepare(o.sr, 2, 256);
+    // Um patch com ciclo sem cabo de realimentação falha no preparo: sair com
+    // a mensagem, como o `validate`, em vez de abortar (achado de 3/12/2026).
+    try { g.prepare(o.sr, 2, 256); } catch (const std::exception& e) {
+        std::fprintf(stderr, "patch inválido ao preparar: %s\n", e.what()); return 1;
+    }
     g.setActiveOutput(sink);
     return renderGraph(g, sink, o.dur, o.sr, o.pos[1]);
 }
