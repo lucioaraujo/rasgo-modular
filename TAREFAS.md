@@ -355,6 +355,15 @@ pelo `git log` e pela conversa.
   incluído), mas o código faz sinal·2^|speed| = 1× a 2× (medido: 0 → 220 Hz,
   ±1 → 490 Hz); nunca fica mais lento que o original. Ou o código vai ao
   desenho, ou os textos vão ao código.
+  **Push (4/12, autor "pode fazer o push"):** Modular `6efbae5` (CLI) e
+  `12ef613` (guias, LEARN, dossiês, páginas de módulos) no `main`; o deploy
+  do site rodou com sucesso (run 47227548230) e os guias corrigidos estão no
+  ar. `website/play/` NÃO republicado (pede `publicar_no_site.sh`); o manual
+  dos lotes 6–11 continua só na prova (`.local-build/lote6`), à espera da
+  escuta (7 de 55 aprovados). VCV regerado de `12ef613` e enviado
+  (`245cf35`, identidade do repositório "Lúcio de Araújo", sem tag: a CI só
+  roda com `v*`). Fora do commit: `dossies/propostas_paineis/` (29/11, não é
+  deste trabalho).
   **Saídas preparadas localmente (3/12, autor "ok"), sem push:** página de
   tocar: `bash apps/web/build.sh` → `.local-build/web/rasgo.wasm` (20:35),
   com o LEARN novo (conferido no binário); `website/play/` NÃO atualizado
