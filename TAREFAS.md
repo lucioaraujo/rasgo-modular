@@ -364,6 +364,11 @@ pelo `git log` e pela conversa.
   (`245cf35`, identidade do repositório "Lúcio de Araújo", sem tag: a CI só
   roda com `v*`). Fora do commit: `dossies/propostas_paineis/` (29/11, não é
   deste trabalho).
+  **Página de tocar (4/12, autor "publique a página de tocar"):** build
+  novo (`apps/web/build.sh`, MemoryMax 3G), testes `teste`, `teste_worklet`,
+  `teste_rack`, `teste_rec` passam; `publicar_no_site.sh` mudou só o
+  `rasgo.wasm` (o LEARN corrigido); commit `87da0b6`, deploy run
+  47389902865 com sucesso.
   **Saídas preparadas localmente (3/12, autor "ok"), sem push:** página de
   tocar: `bash apps/web/build.sh` → `.local-build/web/rasgo.wasm` (20:35),
   com o LEARN novo (conferido no binário); `website/play/` NÃO atualizado
