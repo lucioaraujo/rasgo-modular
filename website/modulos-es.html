@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/identity/favicon-256.png" />
 <link rel="stylesheet" href="styles.css" />
 <script src="assets/contact.js" defer></script>
+<script src="assets/busca-modulos.js" defer></script>
 <!-- SEO:INICIO — gerado por seo.py; editar lá, não aqui -->
 <link rel="canonical" href="https://lucioaraujo.github.io/rasgo-modular/modulos-es.html">
 <link rel="alternate" hreflang="pt-BR" href="https://lucioaraujo.github.io/rasgo-modular/modulos.html">
@@ -105,20 +106,148 @@
   <p class="lead">Los 105 módulos del Rasgo Modular, familia por familia. Cada entrada cuenta qué hace el módulo con el sonido, cómo se relaciona con sus vecinos, qué cambia cada control, y termina con unos pasos para probar en la aplicación. Los ejercicios parten de un patch en el que el MIXER ya está conectado al MASTER, como en todas las semillas. Dentro del instrumento, la caja LEARN muestra un resumen de cada módulo y de cada control al pasar el ratón sobre ellos.</p>
 </section>
 
+<div class="guia-menu">
 <nav class="familias" aria-label="Familias">
-  <a href="#fam-SOURCE">SOURCE <span>16</span></a>
-  <a href="#fam-TRANSFORM">TRANSFORM <span>18</span></a>
-  <a href="#fam-MODULATE">MODULATE <span>17</span></a>
-  <a href="#fam-TIME">TIME <span>16</span></a>
-  <a href="#fam-DECISION">DECISION <span>14</span></a>
-  <a href="#fam-ROUTE">ROUTE <span>7</span></a>
-  <a href="#fam-SPACE">SPACE <span>12</span></a>
-  <a href="#fam-OUT">OUT <span>5</span></a>
+  <a href="#fam-SOURCE" data-fam="SOURCE" aria-controls="lista-SOURCE">SOURCE <span>16</span></a>
+  <a href="#fam-TRANSFORM" data-fam="TRANSFORM" aria-controls="lista-TRANSFORM">TRANSFORM <span>18</span></a>
+  <a href="#fam-MODULATE" data-fam="MODULATE" aria-controls="lista-MODULATE">MODULATE <span>17</span></a>
+  <a href="#fam-TIME" data-fam="TIME" aria-controls="lista-TIME">TIME <span>16</span></a>
+  <a href="#fam-DECISION" data-fam="DECISION" aria-controls="lista-DECISION">DECISION <span>14</span></a>
+  <a href="#fam-ROUTE" data-fam="ROUTE" aria-controls="lista-ROUTE">ROUTE <span>7</span></a>
+  <a href="#fam-SPACE" data-fam="SPACE" aria-controls="lista-SPACE">SPACE <span>12</span></a>
+  <a href="#fam-OUT" data-fam="OUT" aria-controls="lista-OUT">OUT <span>5</span></a>
 </nav>
+<div class="busca-modulos" role="search" hidden data-n="%d de %d módulos" data-nada="Ningún módulo con esa palabra." data-total="105">
+  <label for="busca-modulo">Buscar módulo</label>
+  <input id="busca-modulo" type="search" autocomplete="off" spellcheck="false" placeholder="nombre o función: eco, filtro, reloj…" />
+  <p class="busca-status" aria-live="polite"></p>
+</div>
+<div class="familia-lista" id="lista-SOURCE" hidden>
+  <a href="manual/OSC-es.html">OSC</a>
+  <a href="manual/WAVETABLE-es.html">WAVETABLE</a>
+  <a href="manual/ADDITIVE-es.html">ADDITIVE</a>
+  <a href="manual/OPERATOR-es.html">OPERATOR</a>
+  <a href="manual/PULSAR-es.html">PULSAR</a>
+  <a href="manual/SPECTRA-es.html">SPECTRA</a>
+  <a href="manual/PLL-es.html">PLL</a>
+  <a href="manual/CHORD-es.html">CHORD</a>
+  <a href="manual/NOISE-es.html">NOISE</a>
+  <a href="manual/MATTER-es.html">MATTER</a>
+  <a href="manual/STRING-es.html">STRING</a>
+  <a href="manual/DRUM-es.html">DRUM</a>
+  <a href="#mod-SIGNAL-IN">SIGNAL-IN</a>
+  <a href="manual/GENDYN-es.html">GENDYN</a>
+  <a href="manual/RUNGLER-es.html">RUNGLER</a>
+  <a href="#mod-POLY-IN">POLY-IN</a>
+</div>
+<div class="familia-lista" id="lista-TRANSFORM" hidden>
+  <a href="manual/FILTER-es.html">FILTER</a>
+  <a href="manual/LADDER-es.html">LADDER</a>
+  <a href="manual/FORMANT-es.html">FORMANT</a>
+  <a href="manual/VOCODER-es.html">VOCODER</a>
+  <a href="manual/RESONATOR-es.html">RESONATOR</a>
+  <a href="manual/WASP-es.html">WASP</a>
+  <a href="manual/LPG-es.html">LPG</a>
+  <a href="manual/VCA-es.html">VCA</a>
+  <a href="manual/VCA4-es.html">VCA4</a>
+  <a href="manual/SHAPE-es.html">SHAPE</a>
+  <a href="#mod-SHIFTER">SHIFTER</a>
+  <a href="manual/CRUSH-es.html">CRUSH</a>
+  <a href="manual/PARAMETRIC-es.html">PARAMETRIC</a>
+  <a href="manual/GLIDE-es.html">GLIDE</a>
+  <a href="#mod-CONTROL">CONTROL</a>
+  <a href="manual/DYNAMICS-es.html">DYNAMICS</a>
+  <a href="#mod-ELASTIC">ELASTIC</a>
+  <a href="manual/TAPE-es.html">TAPE</a>
+</div>
+<div class="familia-lista" id="lista-MODULATE" hidden>
+  <a href="manual/ENVELOPE-es.html">ENVELOPE</a>
+  <a href="manual/FUNCTION-es.html">FUNCTION</a>
+  <a href="#mod-STAGES">STAGES</a>
+  <a href="#mod-DRIFT">DRIFT</a>
+  <a href="manual/CHAOS-es.html">CHAOS</a>
+  <a href="manual/SH-es.html">SH</a>
+  <a href="manual/BOUNCE-es.html">BOUNCE</a>
+  <a href="#mod-MOUSSE">MOUSSE</a>
+  <a href="manual/PENDULUM-es.html">PENDULUM</a>
+  <a href="manual/EPICYCLE-es.html">EPICYCLE</a>
+  <a href="#mod-SUPPLY">SUPPLY</a>
+  <a href="#mod-MAGNET">MAGNET</a>
+  <a href="manual/ORBIT-es.html">ORBIT</a>
+  <a href="#mod-PRESSURE">PRESSURE</a>
+  <a href="#mod-REFRACT">REFRACT</a>
+  <a href="#mod-PREDATOR">PREDATOR</a>
+  <a href="#mod-FORM">FORM</a>
+</div>
+<div class="familia-lista" id="lista-TIME" hidden>
+  <a href="manual/CLOCK-es.html">CLOCK</a>
+  <a href="manual/LOGIC-es.html">LOGIC</a>
+  <a href="manual/TURING-es.html">TURING</a>
+  <a href="manual/SEQUENCE-es.html">SEQUENCE</a>
+  <a href="#mod-TRIGSEQ">TRIGSEQ</a>
+  <a href="manual/ARP-es.html">ARP</a>
+  <a href="#mod-CELL">CELL</a>
+  <a href="#mod-TAP">TAP</a>
+  <a href="manual/POLYGON-es.html">POLYGON</a>
+  <a href="#mod-BUDGET">BUDGET</a>
+  <a href="#mod-INTERFERENCE">INTERFERENCE</a>
+  <a href="manual/SWARM-es.html">SWARM</a>
+  <a href="#mod-ECLIPSE">ECLIPSE</a>
+  <a href="#mod-SEASON">SEASON</a>
+  <a href="#mod-TEMPO">TEMPO</a>
+  <a href="#mod-VOLTA">VOLTA</a>
+</div>
+<div class="familia-lista" id="lista-DECISION" hidden>
+  <a href="manual/QUANTIZER-es.html">QUANTIZER</a>
+  <a href="#mod-HARMONY">HARMONY</a>
+  <a href="#mod-ABACUS">ABACUS</a>
+  <a href="#mod-DECISION">DECISION</a>
+  <a href="#mod-BOXCAR">BOXCAR</a>
+  <a href="#mod-MARKOV">MARKOV</a>
+  <a href="#mod-COHERENCE">COHERENCE</a>
+  <a href="#mod-KEY">KEY</a>
+  <a href="#mod-ACCENT">ACCENT</a>
+  <a href="#mod-BLEFE">BLEFE</a>
+  <a href="#mod-FRONTEIRA">FRONTEIRA</a>
+  <a href="#mod-VERSUS">VERSUS</a>
+  <a href="#mod-INTERPRET">INTERPRET</a>
+  <a href="#mod-PHRASE">PHRASE</a>
+</div>
+<div class="familia-lista" id="lista-ROUTE" hidden>
+  <a href="#mod-SWITCH">SWITCH</a>
+  <a href="#mod-MATRIX">MATRIX</a>
+  <a href="#mod-MULT">MULT</a>
+  <a href="#mod-PLANAR">PLANAR</a>
+  <a href="#mod-VIA">VIA</a>
+  <a href="#mod-RELATE">RELATE</a>
+  <a href="#mod-SUM">SUM</a>
+</div>
+<div class="familia-lista" id="lista-SPACE" hidden>
+  <a href="#mod-SPACE">SPACE</a>
+  <a href="manual/HALL-es.html">HALL</a>
+  <a href="#mod-LOOPER">LOOPER</a>
+  <a href="manual/SWIRL-es.html">SWIRL</a>
+  <a href="#mod-MEMORY">MEMORY</a>
+  <a href="#mod-SAMPLER">SAMPLER</a>
+  <a href="#mod-TURNTABLE">TURNTABLE</a>
+  <a href="manual/SPRING-es.html">SPRING</a>
+  <a href="#mod-PRISM">PRISM</a>
+  <a href="#mod-APOCRIFO">APOCRIFO</a>
+  <a href="#mod-CUTUP">CUTUP</a>
+  <a href="#mod-LENS">LENS</a>
+</div>
+<div class="familia-lista" id="lista-OUT" hidden>
+  <a href="manual/MIXER-es.html">MIXER</a>
+  <a href="manual/MASTER-es.html">MASTER</a>
+  <a href="#mod-SCOPE">SCOPE</a>
+  <a href="#mod-NOTE-OUT">NOTE-OUT</a>
+  <a href="#mod-LISTEN">LISTEN</a>
+</div>
+</div>
 
 <section class="section" id="fam-SOURCE">
   <h2>SOURCE <small>16 módulos</small></h2>
-  <article class="modulo" id="mod-OSC">
+  <article class="modulo" id="mod-OSC" data-busca="osc source osc es un oscilador: produce una nota continua y estable, la materia prima de casi todos los sonidos de sintetizador. entrega cinco formas de onda a la vez, cada una en su propia salida: senoidal, triangular, diente de sierra, pulso y una voz mas grave trabada en la fase el sub, desde una octava abajo hasta un dieciseisavo de la frecuencia . usted elige cual usar, o usa varias. oscilador sustractivo — la voz de partida. diente/cuadrada/triangulo/seno con pw y deriva organica; sigue 1 v/oct." data-manual="manual/OSC-es.html">
     <h3>OSC</h3>
     <figure class="painel"><img src="assets/modulos/OSC.webp" alt="Panel del módulo OSC" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/OSC-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -182,7 +311,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-WAVETABLE">
+  <article class="modulo" id="mod-WAVETABLE" data-busca="wavetable source wavetable es un oscilador que guarda una secuencia de 16 formas de onda distintas, como los fotogramas de una animacion, de la mas brillante una sierra a la mas suave una senoidal . la perilla pos elige en que punto de esa secuencia esta usted. al mover pos, el timbre cambia de forma continua, sin necesidad de filtro. oscilador de tabla de ondas — un pos barre un banco de formas de onda, de suave a espectral, con antialias." data-manual="manual/WAVETABLE-es.html">
     <h3>WAVETABLE</h3>
     <figure class="painel"><img src="assets/modulos/WAVETABLE.webp" alt="Panel del módulo WAVETABLE" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/WAVETABLE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -237,7 +366,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ADDITIVE">
+  <article class="modulo" id="mod-ADDITIVE" data-busca="additive source additive construye el sonido sumando 64 senoidales, cada una en una frecuencia distinta. esas senoidales se llaman parciales: juntas forman el timbre. en lugar de partir de un sonido rico y recortarlo, como hace un filtro, aqui usted decide cuanta fuerza recibe cada parcial. asi se llega a organos, campanas, vibrafonos y texturas. oscilador aditivo — suma hasta 64 parciales; tilt/odd-even/stretch esculpen el espectro directamente." data-manual="manual/ADDITIVE-es.html">
     <h3>ADDITIVE</h3>
     <figure class="painel"><img src="assets/modulos/ADDITIVE.webp" alt="Panel del módulo ADDITIVE" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/ADDITIVE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -298,7 +427,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-OPERATOR">
+  <article class="modulo" id="mod-OPERATOR" data-busca="operator source operator es un sintetizador fm con cuatro osciladores senoidales, llamados operadores. en fm, un operador no suena solo: empuja la frecuencia de otro hacia adelante y hacia atras muy rapido, y de eso nacen armonicos nuevos. asi se hacen pianos electricos, campanas, bajos chasqueantes y timbres metalicos, como en los sintetizadores digitales de los anos ochenta. fm de 4 operadores, 8 algoritmos, feedback estilo dx7 — metales, campanas y bajos que el sustractivo no hace." data-manual="manual/OPERATOR-es.html">
     <h3>OPERATOR</h3>
     <figure class="painel"><img src="assets/modulos/OPERATOR.webp" alt="Panel del módulo OPERATOR" width="154" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/OPERATOR-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -351,7 +480,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PULSAR">
+  <article class="modulo" id="mod-PULSAR" data-busca="pulsar source pulsar produce un tren de pequenos pulsos sonoros, cada uno seguido de un silencio. cuando los pulsos se repiten rapido, se oye una nota; cuando se vuelven lentos, un ritmo. la tecnica viene del compositor curtis roads y tiene una propiedad curiosa: la altura y el timbre se controlan por separado, asi que se puede cambiar el color del sonido sin desafinarlo. sintesis pulsar curtis roads — un tren de pulsarets grano + silencio con dos frecuencias independientes: freq es la altura, formant el timbre. entre lo granular y la sintesis por formantes." data-manual="manual/PULSAR-es.html">
     <h3>PULSAR</h3>
     <figure class="painel"><img src="assets/modulos/PULSAR.webp" alt="Panel del módulo PULSAR" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/PULSAR-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -405,7 +534,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SPECTRA">
+  <article class="modulo" id="mod-SPECTRA" data-busca="spectra source spectra escucha un sonido, encuentra sus frecuencias mas fuertes y las vuelve a tocar con un conjunto de osciladores senoidales. el resultado es una especie de sombra del sonido original: reconocible, pero hecha solo de tonos puros, que usted puede transponer, deformar o congelar. resintesis espectral — escucha un sonido, halla los parciales mas fuertes y vuelve a oscilar como un banco de senos que lo sigue. el puente analisis → sintesis panharmonium / vocoder de fase ." data-manual="manual/SPECTRA-es.html">
     <h3>SPECTRA</h3>
     <figure class="painel"><img src="assets/modulos/SPECTRA.webp" alt="Panel del módulo SPECTRA" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SPECTRA-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -460,7 +589,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PLL">
+  <article class="modulo" id="mod-PLL" data-busca="pll source pll es un oscilador que sabe seguir a otro. solo funciona como cualquier oscilador, con su propia altura y una forma de onda que usted elige. cuando recibe una segunda senal en la entrada ref, ajusta poco a poco su velocidad hasta andar junto a esa senal, como un musico que acompasa su paso con el de otro. lazo de enganche de fase — se engancha a la fase de una entrada y genera divisiones y multiplicaciones de ella; libre, auto-oscila." data-manual="manual/PLL-es.html">
     <h3>PLL</h3>
     <figure class="painel"><img src="assets/modulos/PLL.webp" alt="Panel del módulo PLL" width="166" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/PLL-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -521,7 +650,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CHORD">
+  <article class="modulo" id="mod-CHORD" data-busca="chord source chord convierte una nota en un acorde. usted le da una altura y toca de dos a cuatro voces afinadas sobre ella, con formas que van del unisono a acordes con novena. en un modular, un acorde normalmente exige varios osciladores y cuantizadores; aqui basta un modulo. voz de acorde — 3 o 4 osciladores afinados por un intervalo/inversion; entra una nota, sale un acorde." data-manual="manual/CHORD-es.html">
     <h3>CHORD</h3>
     <figure class="painel"><img src="assets/modulos/CHORD.webp" alt="Panel del módulo CHORD" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/CHORD-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -575,7 +704,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-NOISE">
+  <article class="modulo" id="mod-NOISE" data-busca="noise source noise produce ruido, el sonido de todas las frecuencias mezcladas al azar, en varios colores a la vez, cada uno en su salida: del blanco, siseante y brillante, al marron, grave como el mar. tambien produce valores aleatorios lentos, que sirven para que otros modulos cambien solos. ruido y azar continuo — blanco/rosa/brown/azul/violeta/bit + s&amp;h + una tension que pasea, 8 salidas a la vez." data-manual="manual/NOISE-es.html">
     <h3>NOISE</h3>
     <figure class="painel"><img src="assets/modulos/NOISE.webp" alt="Panel del módulo NOISE" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/NOISE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -627,7 +756,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MATTER">
+  <article class="modulo" id="mod-MATTER" data-busca="matter source matter simula un objeto que vibra cuando se lo golpea: una cuerda, una campana, una placa de metal, un tubo. por dentro tiene 24 resonancias que suenan juntas, como las de un objeto real. usted lo golpea y oye responder al objeto, con la afinacion y el material que haya elegido. voz de modelado fisico — materia excitada soplada/frotada/golpeada resonando; rigidez/tension/desgaste como mandos." data-manual="manual/MATTER-es.html">
     <h3>MATTER</h3>
     <figure class="painel"><img src="assets/modulos/MATTER.webp" alt="Panel del módulo MATTER" width="130" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/MATTER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -680,7 +809,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-STRING">
+  <article class="modulo" id="mod-STRING" data-busca="string source string simula una cuerda: pulsada, como en una guitarra; percutida, como en un piano; o frotada, como en un violin. recrea el comportamiento de una cuerda que vibra y va perdiendo energia, y por eso el ataque y el cuerpo del sonido suenan naturales aunque sean sinteticos. cuerda karplus-strong extendida — pulsada/con arco/con martillo en una linea de retardo con amortiguacion y material." data-manual="manual/STRING-es.html">
     <h3>STRING</h3>
     <figure class="painel"><img src="assets/modulos/STRING.webp" alt="Panel del módulo STRING" width="130" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/STRING-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -733,7 +862,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-DRUM">
+  <article class="modulo" id="mod-DRUM" data-busca="drum source drum es una voz de percusion lista para usar: con cada pulso en la entrada gate, toca un golpe. con pocas perillas va del bombo a la caja, al tom y al hi-hat, y cambia de caracter entre el sonido de las cajas de ritmos antiguas y un sonido mas acustico. voz de percusion — cuerpo con barrido de altura + chasquido de ataque; un mapa 808 ↔ 909 ↔ acustico, y roll." data-manual="manual/DRUM-es.html">
     <h3>DRUM</h3>
     <figure class="painel"><img src="assets/modulos/DRUM.webp" alt="Panel del módulo DRUM" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/DRUM-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -787,7 +916,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SIGNAL-IN">
+  <article class="modulo" id="mod-SIGNAL-IN" data-busca="signal-in source signal-in trae el mundo de fuera al patch. recibe el sonido de la entrada de audio del ordenador, como un microfono u otro instrumento, y las notas de un teclado o controlador midi, y lo convierte todo en senales que los demas modulos entienden. la entrada del mundo — audio en vivo alsa + midi en un solo adaptador; voz monofonica last-note con salidas pitch/gate/vel/cc, y el reloj midi clk/run/rst para seguir una daw.">
     <h3>SIGNAL-IN</h3>
     <figure class="painel"><img src="assets/modulos/SIGNAL-IN.webp" alt="Panel del módulo SIGNAL-IN" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -836,7 +965,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-GENDYN">
+  <article class="modulo" id="mod-GENDYN" data-busca="gendyn source gendyn es una fuente sonora en la que la onda es un poligono de pocos puntos. en cada vuelta, cada punto cambia un poco de altura y de distancia hasta el siguiente, al azar. la onda nunca se repite, pero tampoco se escapa: un sonido que vive. la sintesis estocastica dinamica de xenakis — la onda es un poligono cuyos puntos vagan al azar, reflejados en las barreras: un sonido que nunca se repite y nunca se escapa." data-manual="manual/GENDYN-es.html">
     <h3>GENDYN</h3>
     <figure class="painel"><img src="assets/modulos/GENDYN.webp" alt="Panel del módulo GENDYN" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/GENDYN-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -888,7 +1017,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-RUNGLER">
+  <article class="modulo" id="mod-RUNGLER" data-busca="rungler source rungler tiene dos osciladores y un registro de 8 bits. en cada vuelta del oscilador a, el registro avanza una casilla y guarda el estado del oscilador b en ese instante. los tres ultimos bits se vuelven una tension de 8 escalones, que sale en rung y vuelve a modular los dos osciladores. el corazon del benjolin — dos osciladores y un registro de 8 bits que se alimentan: los tres ultimos bits se vuelven 8 escalones que modulan los dos osciladores; entre el patron que se repite y el caos." data-manual="manual/RUNGLER-es.html">
     <h3>RUNGLER</h3>
     <figure class="painel"><img src="assets/modulos/RUNGLER.webp" alt="Panel del módulo RUNGLER" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/RUNGLER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -941,7 +1070,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-POLY-IN">
+  <article class="modulo" id="mod-POLY-IN" data-busca="poly-in source poly-in reparte las notas de un teclado midi o de una pista de la daw en hasta cuatro voces. cada voz tiene su altura, su gate y su velocidad, y cada una puede tocar su propio oscilador. el midi polifonico en hasta 4 voces — cada voz con altura, gate y velocidad; con 4 osc y 4 envelope, el teclado o la daw toca acordes.">
     <h3>POLY-IN</h3>
     <figure class="painel"><img src="assets/modulos/POLY-IN.webp" alt="Panel del módulo POLY-IN" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -993,7 +1122,7 @@
 </section>
 <section class="section section-dark" id="fam-TRANSFORM">
   <h2>TRANSFORM <small>18 módulos</small></h2>
-  <article class="modulo" id="mod-FILTER">
+  <article class="modulo" id="mod-FILTER" data-busca="filter transform filter deja pasar parte de las frecuencias de un sonido y corta el resto. tiene tres salidas que funcionan a la vez: lo, que deja pasar los graves; ctr, la banda del medio; y hi, los agudos. al girar el corte, oye el sonido oscurecerse o aclararse, como cuando uno se tapa la boca al hablar. filtro multimodo resonante — lp/bp/hp, con la resonancia llegando a la auto-oscilacion se vuelve un seno ." data-manual="manual/FILTER-es.html">
     <h3>FILTER</h3>
     <figure class="painel"><img src="assets/modulos/FILTER.webp" alt="Panel del módulo FILTER" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/FILTER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1043,7 +1172,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LADDER">
+  <article class="modulo" id="mod-LADDER" data-busca="ladder transform ladder es el filtro en escalera, el filtro del grave: cuatro etapas de 6 db en cascada, con la salida de la ultima devuelta a la entrada como resonancia. es el diseno que r. moog patento en 1969, aqui con un mando que va de la escalera de transistores, redonda, a la escalera de diodos, acida. el filtro del grave — una escalera de cuatro polos moog con la resonancia como realimentacion; diodo acopla los peldanos hasta la escalera de diodos acida . saturacion dentro del lazo, a 2×." data-manual="manual/LADDER-es.html">
     <h3>LADDER</h3>
     <figure class="painel"><img src="assets/modulos/LADDER.webp" alt="Panel del módulo LADDER" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/LADDER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1092,7 +1221,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-FORMANT">
+  <article class="modulo" id="mod-FORMANT" data-busca="formant transform formant hace que un sonido pronuncie vocales. la voz humana distingue una a de una i por la manera en que refuerza ciertas bandas de frecuencia, llamadas formantes. este modulo tiene cinco filtros colocados como los formantes de la voz y pasa de una vocal a otra cuando usted gira vowel. banco de 5 pasabanda en paralelo — las resonancias de las vocales; vowel hace el morfismo a→e→i→o→u. vocoder&gt;0 + el jack mod = un vocoder de 5 bandas las bandas siguen la envolvente del modulador en vez de la tabla de vocales ." data-manual="manual/FORMANT-es.html">
     <h3>FORMANT</h3>
     <figure class="painel"><img src="assets/modulos/FORMANT.webp" alt="Panel del módulo FORMANT" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/FORMANT-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1143,7 +1272,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VOCODER">
+  <article class="modulo" id="mod-VOCODER" data-busca="vocoder transform vocoder hace que un sonido hable con la voz de otro. escucha un sonido, normalmente una voz, y mide cuanta energia hay en cada banda de frecuencia; luego aplica ese dibujo a un segundo sonido, rico en armonicos. el resultado es el segundo sonido con el habla del primero: el efecto de voz robotica de tanta musica electronica. vocoder de n bandas 4–20 — la energia del modulador por banda controla la ganancia de esa misma banda en la portadora: la portadora «habla» el modulador. homer dudley, 1938." data-manual="manual/VOCODER-es.html">
     <h3>VOCODER</h3>
     <figure class="painel"><img src="assets/modulos/VOCODER.webp" alt="Panel del módulo VOCODER" width="130" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/VOCODER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1195,7 +1324,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-RESONATOR">
+  <article class="modulo" id="mod-RESONATOR" data-busca="resonator transform resonator es un cuerpo que resuena cuando algo lo golpea. usted conecta cualquier sonido a la entrada, un golpe de tambor, un ruido, una voz, y responde como una marimba, una copa o una campana, segun el ajuste. tiene tres salidas, graves, medios y agudos, que pueden ir a lugares distintos. banco de hasta 24 modos afinados a una serie, excitado por una senal externa usted golpea con lo que quiera . rings/elements en modo resonador." data-manual="manual/RESONATOR-es.html">
     <h3>RESONATOR</h3>
     <figure class="painel"><img src="assets/modulos/RESONATOR.webp" alt="Panel del módulo RESONATOR" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/RESONATOR-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1251,7 +1380,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-WASP">
+  <article class="modulo" id="mod-WASP" data-busca="wasp transform wasp es un filtro que distorsiona. inspirado en un sintetizador de finales de los anos setenta conocido por su sonido aspero, corta frecuencias como filter, pero ensucia el sonido cuando sube la resonancia. es el filtro de los bajos agresivos, los solos cortantes y los drones que rechinan. filtro-distorsion — el caracter sucio y chillon del edp wasp; la no linealidad esta en el camino del filtro." data-manual="manual/WASP-es.html">
     <h3>WASP</h3>
     <figure class="painel"><img src="assets/modulos/WASP.webp" alt="Panel del módulo WASP" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/WASP-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1303,7 +1432,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LPG">
+  <article class="modulo" id="mod-LPG" data-busca="lpg transform lpg, de low pass gate, es una compuerta que abre y cierra el sonido con cada golpe, bajando a la vez el volumen y el brillo. imita un componente antiguo, el vactrol, que reacciona rapido pero suelta despacio, y por eso cada nota suena golpeada: una marimba, una kalimba, una gota. low-pass gate — filtro + vca en un solo mando, con la asimetria del vactrol ataque rapido, cola lenta . el «bongo» buchla." data-manual="manual/LPG-es.html">
     <h3>LPG</h3>
     <figure class="painel"><img src="assets/modulos/LPG.webp" alt="Panel del módulo LPG" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/LPG-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1353,7 +1482,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VCA">
+  <article class="modulo" id="mod-VCA" data-busca="vca transform vca controla el volumen de un sonido mediante otra senal. tiene dos canales iguales: el sonido entra en in, una senal de control entra en cv, y el volumen de salida sube y baja segun ese control. es el modulo mas usado de cualquier modular. amplificador controlado por tension — el volumen/nivel como cv; respuesta lineal o exponencial." data-manual="manual/VCA-es.html">
     <h3>VCA</h3>
     <figure class="painel"><img src="assets/modulos/VCA.webp" alt="Panel del módulo VCA" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/VCA-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1407,7 +1536,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VCA4">
+  <article class="modulo" id="mod-VCA4" data-busca="vca4 transform vca4 reune cuatro controles de volumen en un solo panel, mas una salida que suma los cuatro. cada canal funciona como en vca: el sonido entra, una senal de control decide el volumen. banco de 4 vca mas un mezclador sumado mix . vca #20 es doble; este es el banco para un patch grande — mutable veils / intellijel quad vca." data-manual="manual/VCA4-es.html">
     <h3>VCA4</h3>
     <figure class="painel"><img src="assets/modulos/VCA4.webp" alt="Panel del módulo VCA4" width="214" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/VCA4-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1472,7 +1601,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SHAPE">
+  <article class="modulo" id="mod-SHAPE" data-busca="shape transform shape enriquece un sonido deformandolo de manera controlada. toma una onda simple, como una senoidal, y la pliega, la satura o la multiplica por otra, creando armonicos nuevos. la tecnica esta asociada a los sintetizadores de la costa oeste de estados unidos, que preferian anadir armonicos antes que quitarlos con filtros. waveshaper — pliega/satura/rectifica la forma de onda para crear armonicos; de un calor sutil a la destruccion." data-manual="manual/SHAPE-es.html">
     <h3>SHAPE</h3>
     <figure class="painel"><img src="assets/modulos/SHAPE.webp" alt="Panel del módulo SHAPE" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SHAPE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1526,7 +1655,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SHIFTER">
+  <article class="modulo" id="mod-SHIFTER" data-busca="shifter transform shifter desplaza todas las frecuencias de un sonido la misma cantidad de hercios. la diferencia con transponer esta en la cuenta: transponer multiplica las frecuencias y mantiene la relacion entre ellas; desplazar suma un valor fijo y deshace esa relacion. por eso un sonido afinado se vuelve metalico, de campana, y con desplazamientos pequenos adquiere un movimiento giratorio. desplazador de frecuencia — mueve el espectro entero tantos hz no por una razon . los parciales dejan de ser armonicos → metalico, de campana. blu: salidas up +δf y down −δf .">
     <h3>SHIFTER</h3>
     <figure class="painel"><img src="assets/modulos/SHIFTER.webp" alt="Panel del módulo SHIFTER" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -1573,7 +1702,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CRUSH">
+  <article class="modulo" id="mod-CRUSH" data-busca="crush transform crush ensucia el sonido a la manera digital. imita los defectos de los primeros samplers y videojuegos, y los de una mala conexion: menos muestras por segundo, menos escalones de volumen, numeros que se desbordan y vuelven por el otro lado, tramos que se traban o desaparecen. el resultado va de una leve aspereza a una voz de robot en pedazos. destructor lo-fi / diezmador — la basura digital: reduccion de frecuencia de muestreo aliasing , de bits, desborde que se envuelve, glitch dropout/trabado/tartamudeo y jitter de reloj." data-manual="manual/CRUSH-es.html">
     <h3>CRUSH</h3>
     <figure class="painel"><img src="assets/modulos/CRUSH.webp" alt="Panel del módulo CRUSH" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/CRUSH-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1627,7 +1756,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PARAMETRIC">
+  <article class="modulo" id="mod-PARAMETRIC" data-busca="parametric transform parametric es un ecualizador de cuatro bandas, la herramienta de estudio para ajustar el timbre con precision. cada banda puede cortar graves o agudos, realzar o bajar una region estrecha, o subir o bajar todo lo que esta por encima o por debajo de un punto. ecualizador parametrico — bandas de campana y de estante para esculpir el espectro con precision, sin resonancia de filtro." data-manual="manual/PARAMETRIC-es.html">
     <h3>PARAMETRIC</h3>
     <figure class="painel"><img src="assets/modulos/PARAMETRIC.webp" alt="Panel del módulo PARAMETRIC" width="261" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/PARAMETRIC-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1696,7 +1825,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-GLIDE">
+  <article class="modulo" id="mod-GLIDE" data-busca="glide transform glide hace que una nota se deslice hasta la siguiente en lugar de saltar. se coloca en el camino de la senal de altura, entre quien elige las notas, como sequence o quantizer, y el oscilador. ese deslizamiento, llamado portamento, es lo que da su canto a las lineas de bajo acidas y a los solos ligados. portamento/slew — desliza entre valores en vez de saltar; tiempo separado para la subida y la bajada, modo constante o proporcional." data-manual="manual/GLIDE-es.html">
     <h3>GLIDE</h3>
     <figure class="painel"><img src="assets/modulos/GLIDE.webp" alt="Panel del módulo GLIDE" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/GLIDE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1744,7 +1873,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CONTROL">
+  <article class="modulo" id="mod-CONTROL" data-busca="control transform control ajusta senales de control antes de que lleguen a su destino. puede achicar, agrandar o invertir una senal, desplazarla hacia arriba o hacia abajo, suavizar sus escalones y sumar dos senales. son operaciones discretas, pero aparecen en casi todos los patches que van mas alla de lo basico. utilidades de cv continua — atenuversor, desplazamiento, rectificacion como interpolacion, slew. la navaja del senal de control.">
     <h3>CONTROL</h3>
     <figure class="painel"><img src="assets/modulos/CONTROL.webp" alt="Panel del módulo CONTROL" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -1801,7 +1930,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-DYNAMICS">
+  <article class="modulo" id="mod-DYNAMICS" data-busca="dynamics transform dynamics es un compresor. sujeta los picos para que el sonido quede mas junto, y deja que un sonido baje a otro, como el pad que respira cuando entra el bombo. aqui hace una tercera cosa: lo que oye y cuanto reduce salen como senales de control, para mover cualquier otro modulo. compresor y gate con sidechain — baja lo que pasa del umbral o cierra lo que queda por debajo y devuelve lo que oye como senal: env el nivel y gr cuanto baja ." data-manual="manual/DYNAMICS-es.html">
     <h3>DYNAMICS</h3>
     <figure class="painel"><img src="assets/modulos/DYNAMICS.webp" alt="Panel del módulo DYNAMICS" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/DYNAMICS-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1862,7 +1991,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ELASTIC">
+  <article class="modulo" id="mod-ELASTIC" data-busca="elastic transform elastic es una cadena de masas unidas por resortes, fija en los dos extremos. el sonido que entra empuja una masa cerca de un extremo, y toda la cadena vibra. l y r escuchan dos puntos de la cadena. masas y resortes — una cadena elastica que el sonido hace vibrar: modos inarmonicos, cada vez mas apretados en el agudo; strch endurece el resorte y el sonido se tuerce.">
     <h3>ELASTIC</h3>
     <figure class="painel"><img src="assets/modulos/ELASTIC.webp" alt="Panel del módulo ELASTIC" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -1912,7 +2041,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TAPE">
+  <article class="modulo" id="mod-TAPE" data-busca="tape transform tape es una maquina de cinta. el sonido entra, se graba en la cinta y vuelve con su color: los picos redondeados, el agudo mas oscuro, una joroba en el grave, la altura que se balancea y un soplido por debajo. la cinta magnetica — saturacion, el cabezal que oscurece el agudo y engorda el grave, wow, flutter y soplido; wear gasta y arruga la cinta." data-manual="manual/TAPE-es.html">
     <h3>TAPE</h3>
     <figure class="painel"><img src="assets/modulos/TAPE.webp" alt="Panel del módulo TAPE" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/TAPE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -1966,7 +2095,7 @@
 </section>
 <section class="section" id="fam-MODULATE">
   <h2>MODULATE <small>17 módulos</small></h2>
-  <article class="modulo" id="mod-ENVELOPE">
+  <article class="modulo" id="mod-ENVELOPE" data-busca="envelope modulate envelope da forma a una nota en el tiempo: como empieza, como cae, cuanto se sostiene y como se apaga. recibe un pulso en la entrada gate y dibuja una curva con cada pulso. ya trae un control de volumen incorporado, asi que basta con hacer pasar un sonido por el para oir notas en lugar de un sonido continuo. generador de envolvente — ad/adsr/ar y bucles; la forma de la amplitud o de cualquier cv en el tiempo, disparada por un gate." data-manual="manual/ENVELOPE-es.html">
     <h3>ENVELOPE</h3>
     <figure class="painel"><img src="assets/modulos/ENVELOPE.webp" alt="Panel del módulo ENVELOPE" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/ENVELOPE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2024,7 +2153,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-FUNCTION">
+  <article class="modulo" id="mod-FUNCTION" data-busca="function modulate function genera una rampa que sube y baja sin parar. lenta, sirve para mover otros controles, lo que se llama lfo, oscilador de baja frecuencia; rapida, se vuelve un sonido audible; disparada por un pulso, funciona como una envolvente simple. es la fuente de movimiento mas usada de rasgo modular. generador de funcion estilo maths — rampa/envolvente/lfo deformable con salidas derivadas; suma, integra, dispara." data-manual="manual/FUNCTION-es.html">
     <h3>FUNCTION</h3>
     <figure class="painel"><img src="assets/modulos/FUNCTION.webp" alt="Panel del módulo FUNCTION" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/FUNCTION-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2071,7 +2200,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-STAGES">
+  <article class="modulo" id="mod-STAGES" data-busca="stages modulate stages dibuja una curva hecha de varios tramos encadenados, de dos a ocho. segun los ajustes, esa curva se vuelve una envolvente de varias etapas, un movimiento lento que nunca se repite exactamente, una secuencia de valores en escalones, o incluso un sonido de forma extrana. generador de n segmentos configurables 2–8 cuya funcion emerge de como se encadenan: rampas → envolvente/lfo, escalones → una secuencia de cv. mutable stages / rossum control forge.">
     <h3>STAGES</h3>
     <figure class="painel"><img src="assets/modulos/STAGES.webp" alt="Panel del módulo STAGES" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2126,7 +2255,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-DRIFT">
+  <article class="modulo" id="mod-DRIFT" data-busca="drift modulate drift produce movimientos muy lentos, en la escala de los minutos. conectado a algunos controles de un patch, hace que la musica cambie poco a poco por si sola: el timbre a los treinta segundos es otro a los cuatro minutos, sin saltos y sin volver al mismo punto. campo de deriva organica — varias cv correlacionadas que pasean despacio en escala de minutos , con inercia y anclaje a marcas grabadas.">
     <h3>DRIFT</h3>
     <figure class="painel"><img src="assets/modulos/DRIFT.webp" alt="Panel del módulo DRIFT" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2184,7 +2313,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CHAOS">
+  <article class="modulo" id="mod-CHAOS" data-busca="chaos modulate chaos genera un movimiento imprevisible a partir de un sistema fisico simulado: algo asi como una bola que rueda entre dos valles, a veces asentandose en uno, a veces saltando al otro. no se puede prever cuando va a saltar, pero con la misma semilla todo se repite igual. campo caotico de doble pozo — una edo determinista que se asienta en un pozo, oscila entre dos, o «caza» de forma imprevisible." data-manual="manual/CHAOS-es.html">
     <h3>CHAOS</h3>
     <figure class="painel"><img src="assets/modulos/CHAOS.webp" alt="Panel del módulo CHAOS" width="83" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/CHAOS-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2233,7 +2362,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SH">
+  <article class="modulo" id="mod-SH" data-busca="sh modulate sh, de sample and hold, captura el valor de una senal en el instante de un pulso y lo mantiene hasta el pulso siguiente. sin nada en la entrada, sortea un valor nuevo con cada pulso. es la manera tradicional de convertir el azar en escalones: cada pulso, una nota nueva, un timbre nuevo. sh tiene dos canales. sample &amp; hold doble — retiene un valor en el pulso; 2 canales con correlation gemelos ↔ espejo ↔ independientes y slew." data-manual="manual/SH-es.html">
     <h3>SH</h3>
     <figure class="painel"><img src="assets/modulos/SH.webp" alt="Panel del módulo SH" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SH-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2287,7 +2416,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-BOUNCE">
+  <article class="modulo" id="mod-BOUNCE" data-busca="bounce modulate bounce suelta pelotas que rebotan, cada vez mas bajo y mas rapido, hasta detenerse. son hasta tres pelotas. cada rebote es un gate, la fuerza del rebote es un acento, y la altura de cada pelota es una cv que sube y baja. pelotas que rebotan — hasta 3 pelotas caen por la gravedad y pierden energia en cada rebote: gates que se aceleran solos, un acento que cae y la altura de cada pelota como cv." data-manual="manual/BOUNCE-es.html">
     <h3>BOUNCE</h3>
     <figure class="painel"><img src="assets/modulos/BOUNCE.webp" alt="Panel del módulo BOUNCE" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/BOUNCE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2340,7 +2469,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MOUSSE">
+  <article class="modulo" id="mod-MOUSSE" data-busca="mousse modulate mousse es una espuma. apriete, y parte de ella se hunde enseguida y parte se escurre despacio; suelte, y vuelve sin prisa. la salida depth es cuanto esta hundida: una envolvente que no esta hecha de rectas, sino de materia. deformacion de un material blando — una espuma que se hunde con el golpe una parte al instante, otra despacio y vuelve sin prisa: una envolvente «blanda» que responde a lo que la golpea.">
     <h3>MOUSSE</h3>
     <figure class="painel"><img src="assets/modulos/MOUSSE.webp" alt="Panel del módulo MOUSSE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2392,7 +2521,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PENDULUM">
+  <article class="modulo" id="mod-PENDULUM" data-busca="pendulum modulate pendulum es un pendulo doble: un pendulo con otro colgado de su punta. con poca energia, oscila casi como un reloj; con mucha, el brazo de abajo da vueltas y el movimiento nunca se repite. las posiciones de las dos puntas salen como cv. pendulo doble — un pendulo colgado de otro: con poca energia oscila casi regular; con mucha, el brazo de abajo da vueltas y el movimiento se vuelve caos." data-manual="manual/PENDULUM-es.html">
     <h3>PENDULUM</h3>
     <figure class="painel"><img src="assets/modulos/PENDULUM.webp" alt="Panel del módulo PENDULUM" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/PENDULUM-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2446,7 +2575,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-EPICYCLE">
+  <article class="modulo" id="mod-EPICYCLE" data-busca="epicycle modulate epicycle dibuja con circulos: hasta ocho, cada uno girando en el borde del anterior. la punta del ultimo traza una figura, y sus coordenadas salen como senales. es una serie de fourier dibujada, la misma idea de los epiciclos de ptolomeo. circulos dentro de circulos — una serie de fourier dibujada: pocos circulos y lento, gesto y ritmo x, y, radio, angulo ; muchos y a velocidad de audio, timbre." data-manual="manual/EPICYCLE-es.html">
     <h3>EPICYCLE</h3>
     <figure class="painel"><img src="assets/modulos/EPICYCLE.webp" alt="Panel del módulo EPICYCLE" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/EPICYCLE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2497,7 +2626,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SUPPLY">
+  <article class="modulo" id="mod-SUPPLY" data-busca="supply modulate supply es la alimentacion del patch, puesta en un modulo con cables. en un circuito, cuando la bateria se debilita, todo cambia junto: el reloj se ralentiza, el sonido pierde cuerpo y los osciladores se desafinan unos de otros. supply trae esa causa comun al patch. la alimentacion variable, con cables — la energia del patch: la carga el sonido hace ceder el riel, y con el riel bajo las voces se desencuentran.">
     <h3>SUPPLY</h3>
     <figure class="painel"><img src="assets/modulos/SUPPLY.webp" alt="Panel del módulo SUPPLY" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2546,7 +2675,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MAGNET">
+  <article class="modulo" id="mod-MAGNET" data-busca="magnet modulate magnet es una rejilla de 8 por 8 pequenos imanes, cada uno apuntando hacia arriba o hacia abajo. cada iman quiere alinearse con sus vecinos, y la temperatura los agita. un cabezal recorre la rejilla, una casilla por pulso, y el iman bajo el da el gate. una rejilla de imanes — el modelo de ising: 8×8 imanes que quieren alinearse y la temperatura agita; cerca de la temperatura critica aparecen y desaparecen dominios de todos los tamanos.">
     <h3>MAGNET</h3>
     <figure class="painel"><img src="assets/modulos/MAGNET.webp" alt="Panel del módulo MAGNET" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2599,7 +2728,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ORBIT">
+  <article class="modulo" id="mod-ORBIT" data-busca="orbit modulate orbit es un pequeno sistema solar: un sol en el centro y dos o tres planetas en gravedad. las posiciones de los planetas salen como cv, y sus encuentros salen como pulsos. planetas en gravedad — un sol y 2 o 3 planetas por la ley de newton: posiciones como cv, conjunciones y perihelios como pulsos; con mass alta, las orbitas se vuelven caos." data-manual="manual/ORBIT-es.html">
     <h3>ORBIT</h3>
     <figure class="painel"><img src="assets/modulos/ORBIT.webp" alt="Panel del módulo ORBIT" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/ORBIT-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2654,7 +2783,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PRESSURE">
+  <article class="modulo" id="mod-PRESSURE" data-busca="pressure modulate pressure es una caja con gas. las particulas avanzan en linea recta y rebotan en las paredes. la pared de la derecha es un piston, y cada choque en ella da un gate en hit. la fuerza media de los choques es la presion, que sale en pres. un gas en una caja — particulas en linea recta que rebotan en las paredes: cada choque en el piston es un gate, y la presion se vuelve cv; comprimir calienta.">
     <h3>PRESSURE</h3>
     <figure class="painel"><img src="assets/modulos/PRESSURE.webp" alt="Panel del módulo PRESSURE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2705,7 +2834,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-REFRACT">
+  <article class="modulo" id="mod-REFRACT" data-busca="refract modulate refract es un rayo de luz que nace dentro de una capa de vidrio, atraviesa otras tres y sale al aire. en cada capa se desvia, y su angulo en cada una sale como cv en a1 a a4. un rayo de luz que atraviesa cuatro capas — la ley de snell: el angulo en cada capa sale como cv, y la reflexion total el brillo del diamante, la fibra optica da un pulso.">
     <h3>REFRACT</h3>
     <figure class="painel"><img src="assets/modulos/REFRACT.webp" alt="Panel del módulo REFRACT" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2757,7 +2886,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PREDATOR">
+  <article class="modulo" id="mod-PREDATOR" data-busca="predator modulate predator es un pequeno ecosistema: presas que crecen solas y depredadores que crecen comiendo. las dos poblaciones suben y bajan en ciclo, el depredador siempre un poco detras, y salen como cv en prey y pred. depredador y presa — las ecuaciones de lotka y volterra: dos poblaciones en orbita cerrada se vuelven cv; capturas y huidas se vuelven pulsos; el canon de la presa se aprieta hasta el stretto.">
     <h3>PREDATOR</h3>
     <figure class="painel"><img src="assets/modulos/PREDATOR.webp" alt="Panel del módulo PREDATOR" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2807,7 +2936,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-FORM">
+  <article class="modulo" id="mod-FORM" data-busca="form modulate form da forma a toda la pieza. cuatro capas de sonido entran, pasan por un arco con introduccion, subida, climax, caida y coda, y salen con crescendo, diminuendo, un silencio antes del climax y el morendo del final. la dinamica de la forma — un mezclador que conduce: cuatro capas pasan por el arco de la pieza introduccion, subida, climax, caida, coda y salen con crescendo, diminuendo, respiracion y morendo.">
     <h3>FORM</h3>
     <figure class="painel"><img src="assets/modulos/FORM.webp" alt="Panel del módulo FORM" width="214" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -2880,7 +3009,7 @@
 </section>
 <section class="section section-dark" id="fam-TIME">
   <h2>TIME <small>16 módulos</small></h2>
-  <article class="modulo" id="mod-CLOCK">
+  <article class="modulo" id="mod-CLOCK" data-busca="clock time clock es el reloj del patch. emite pulsos regulares al tempo que usted elija y, a partir de ellos, crea ritmos y acentos. casi todos los patches empiezan por el: sus pulsos hacen avanzar la secuencia, disparan las envolventes y tocan la percusion. reloj maestro euclidiano — un pulso con divisiones, relleno euclidiano, swing y deriva; el latido de todo el patch." data-manual="manual/CLOCK-es.html">
     <h3>CLOCK</h3>
     <figure class="painel"><img src="assets/modulos/CLOCK.webp" alt="Panel del módulo CLOCK" width="189" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/CLOCK-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -2948,7 +3077,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LOGIC">
+  <article class="modulo" id="mod-LOGIC" data-busca="logic time logic combina y transforma ritmos. divide un pulso para crear ritmos mas lentos, compara dos ritmos para generar un tercero y alterna un estado con cada pulso. son operaciones simples, de las que se usan en los circuitos digitales, aplicadas al tiempo musical. logica de reloj — divide/multiplica, and/or/xor de gates, retardo; recombina el tiempo." data-manual="manual/LOGIC-es.html">
     <h3>LOGIC</h3>
     <figure class="painel"><img src="assets/modulos/LOGIC.webp" alt="Panel del módulo LOGIC" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/LOGIC-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3000,7 +3129,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TURING">
+  <article class="modulo" id="mod-TURING" data-busca="turing time turing inventa melodias al azar y deja que usted guarde las que le gusten. mantiene un bucle de unos pocos valores que gira con cada pulso; en cada vuelta, cada valor puede quedarse o ser cambiado por otro. con el control lock usted decide cuanto cambia el bucle, del azar total a la repeticion fija. registro de desplazamiento aleatorio turing machine — un bucle de bits que lock retiene y mut vuelve a mezclar; melodia/ritmo que se repite con variacion." data-manual="manual/TURING-es.html">
     <h3>TURING</h3>
     <figure class="painel"><img src="assets/modulos/TURING.webp" alt="Panel del módulo TURING" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/TURING-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3053,7 +3182,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SEQUENCE">
+  <article class="modulo" id="mod-SEQUENCE" data-busca="sequence time sequence toca una frase corta que usted escribe: hasta ocho notas, cada una con su altura, cada una encendida o en silencio. con cada pulso en la entrada clk avanza un paso, entregando la altura en la salida ptch y el pulso de la nota en la salida gate. sirve para una linea de bajo, un riff, una figura que se repite. secuenciador de 8 pasos — deslizadores de altura + direccion adelante/atras/ping-pong/aleatorio/browniano , con un gate por paso." data-manual="manual/SEQUENCE-es.html">
     <h3>SEQUENCE</h3>
     <figure class="painel"><img src="assets/modulos/SEQUENCE.webp" alt="Panel del módulo SEQUENCE" width="237" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SEQUENCE-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3130,7 +3259,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TRIGSEQ">
+  <article class="modulo" id="mod-TRIGSEQ" data-busca="trigseq time trigseq genera ritmos de bateria en cuatro lineas a la vez, pensadas para bombo, caja, hi-hat y una percusion extra. usted no marca los golpes uno por uno: elige un estilo, decide la densidad de cada linea, y el crea el patron. al cargarse, ya esta tocando. secuenciador de triggers — 4 pistas de densidad euclidiana con chaos/ratchet/fill/swing; la percusion generativa.">
     <h3>TRIGSEQ</h3>
     <figure class="painel"><img src="assets/modulos/TRIGSEQ.webp" alt="Panel del módulo TRIGSEQ" width="189" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3194,7 +3323,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ARP">
+  <article class="modulo" id="mod-ARP" data-busca="arp time arp es un arpegiador: toca un acorde nota por nota, y asi un acorde se vuelve melodia. elige las notas una de las diez formas de acorde del chord, con inversion y octavas y el camino por ellas. sin nada conectado, toca con su propio reloj. arpegiador — recorre las notas de un acorde con el reloj: los 10 formatos del chord, inversion, hasta 4 octavas, 8 caminos sube, baja, ida y vuelta, aleatorio, barajado, divergir, converger ." data-manual="manual/ARP-es.html">
     <h3>ARP</h3>
     <figure class="painel"><img src="assets/modulos/ARP.webp" alt="Panel del módulo ARP" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/ARP-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3249,7 +3378,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CELL">
+  <article class="modulo" id="mod-CELL" data-busca="cell time cell es un automata celular: una fila de casillas encendidas o apagadas que se reescribe en cada pulso. cada casilla se mira a si misma y a sus dos vecinas, y una regla un numero de 0 a 255 decide si sigue encendida. el modulo lee ese dibujo con un cabezal: la casilla bajo el da el gate, y las tres siguientes eligen la nota. automata celular como secuenciador — una fila de celulas vivas/muertas renace en cada pulso segun una regla 0–255 ; la cabeza lee gates y notas.">
     <h3>CELL</h3>
     <figure class="painel"><img src="assets/modulos/CELL.webp" alt="Panel del módulo CELL" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3303,7 +3432,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TAP">
+  <article class="modulo" id="mod-TAP" data-busca="tap time tap da al patch el tempo de quien toca. golpee tres o mas veces en la entrada tap un boton, una tecla, palmas por el signal-in : mide el intervalo y empieza a dar un pulso en cada tiempo, solo, a su tempo. el primer golpe es el tiempo fuerte, el uno. el tempo golpeado por quien toca — tres golpes o mas fijan el tempo la mediana y el reloj sigue solo; el primer golpe es el «uno».">
     <h3>TAP</h3>
     <figure class="painel"><img src="assets/modulos/TAP.webp" alt="Panel del módulo TAP" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3346,7 +3475,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-POLYGON">
+  <article class="modulo" id="mod-POLYGON" data-busca="polygon time polygon es la polimetria dibujada como figura. hay un ciclo comun y hasta cuatro capas; cada capa es un poligono de n vertices inscrito en ese ciclo, y cada vertice es un pulso. un triangulo y un cuadrado en el mismo ciclo dan tres contra cuatro. poligonos inscritos en un ciclo — hasta 4 capas de n vertices, giradas por fase: el polimetro como figura, con coincidencias y realineacion." data-manual="manual/POLYGON-es.html">
     <h3>POLYGON</h3>
     <figure class="painel"><img src="assets/modulos/POLYGON.webp" alt="Panel del módulo POLYGON" width="166" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/POLYGON-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3403,7 +3532,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-BUDGET">
+  <article class="modulo" id="mod-BUDGET" data-busca="budget time budget da a las voces un presupuesto de eventos. cuatro gates entran y salen, pero por ciclo solo pasan teto eventos en total. cuando el presupuesto se acaba, los gates siguientes quedan fuera hasta que el ciclo vuelva a empezar. el presupuesto de eventos — cuatro voces se reparten un techo de eventos por ciclo: compiten quien llega primero se lo lleva o cooperan quien hablo mucho cede .">
     <h3>BUDGET</h3>
     <figure class="painel"><img src="assets/modulos/BUDGET.webp" alt="Panel del módulo BUDGET" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3453,7 +3582,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-INTERFERENCE">
+  <article class="modulo" id="mod-INTERFERENCE" data-busca="interference time interference es una pantalla iluminada por dos o tres fuentes de luz coherente. donde las ondas llegan juntas, la luz se suma y la franja es clara; donde llegan opuestas, se cancela y la franja es oscura. un punto recorre la pantalla, y cada franja clara da un pulso en frng, cada oscura en dark. franjas de interferencia — el experimento de young: fuentes coherentes se suman y se cancelan; cada franja clara y cada oscura da un pulso, y la tercera fuente crea el moire.">
     <h3>INTERFERENCE</h3>
     <figure class="painel"><img src="assets/modulos/INTERFERENCE.webp" alt="Panel del módulo INTERFERENCE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3503,7 +3632,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SWARM">
+  <article class="modulo" id="mod-SWARM" data-busca="swarm time swarm es un cardumen de seis peces, y cada pez es un reloj con su propio tempo. se escuchan y se arrastran unos a otros. cuatro de ellos salen en g1 a g4, y el pulso del cardumen entero en all. el cardumen — seis relojes que se escuchan kuramoto : cohes va de las voces sueltas heterofonia al cardumen cohesionado homorritmia ; sync dice cuan juntos estan." data-manual="manual/SWARM-es.html">
     <h3>SWARM</h3>
     <figure class="painel"><img src="assets/modulos/SWARM.webp" alt="Panel del módulo SWARM" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SWARM-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3554,7 +3683,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ECLIPSE">
+  <article class="modulo" id="mod-ECLIPSE" data-busca="eclipse time eclipse es la luna con sus dos meses. uno es el de las fases, de luna nueva a luna nueva. el otro es el regreso a los nodos, los dos puntos donde la orbita de la luna cruza el plano de la tierra. solo hay eclipse cuando las dos cosas coinciden, y cada eclipse da un gate en sun o en moon. dos ciclos que solo a veces se alinean — los meses sinodico y draconico de la luna: eclipses solo cuando la luna nueva o llena cae cerca de un nodo; la secuencia vuelve tras 223 meses el saros .">
     <h3>ECLIPSE</h3>
     <figure class="painel"><img src="assets/modulos/ECLIPSE.webp" alt="Panel del módulo ECLIPSE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3605,7 +3734,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SEASON">
+  <article class="modulo" id="mod-SEASON" data-busca="season time season es un reloj lentisimo: un dia con amanecer y ocaso, un ano con cuatro estaciones. la altura del sol sale en sun, el dia en light, y el modo y el tempo de cada estacion en scl y tempo. dia, noche y estacion — la altura del sol por la astronomia real declinacion, latitud : el dia, el amanecer, el ocaso, el modo y el tempo de cada estacion; forma larga para el patch.">
     <h3>SEASON</h3>
     <figure class="painel"><img src="assets/modulos/SEASON.webp" alt="Panel del módulo SEASON" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3655,7 +3784,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TEMPO">
+  <article class="modulo" id="mod-TEMPO" data-busca="tempo time tempo hace respirar el tempo. da al clock un tempo que se mueve: acelera hacia el climax, se ensancha al final de cada frase, presta y devuelve tiempo, sostiene una fermata y desacelera hasta detenerse al final. el tempo que respira — da al clock un tempo que se mueve: salto en los cambios de seccion, accelerando hacia el climax, arco de frase, rubato que devuelve el tiempo, fermata y ritardando final.">
     <h3>TEMPO</h3>
     <figure class="painel"><img src="assets/modulos/TEMPO.webp" alt="Panel del módulo TEMPO" width="189" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3718,7 +3847,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VOLTA">
+  <article class="modulo" id="mod-VOLTA" data-busca="volta time volta es un bucle de pasos que varia sin perderse. guarda una secuencia base y la transforma por encima; cuando usted vuelve el control, la secuencia original vuelve exactamente como era. el bucle que vuelve — el hermano reversible del turing: la secuencia base nunca se reescribe; mut transforma y erode calla pasos en un orden fijo, y volver el control devuelve el bucle exacto.">
     <h3>VOLTA</h3>
     <figure class="painel"><img src="assets/modulos/VOLTA.webp" alt="Panel del módulo VOLTA" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3780,7 +3909,7 @@
 </section>
 <section class="section" id="fam-DECISION">
   <h2>DECISION <small>14 módulos</small></h2>
-  <article class="modulo" id="mod-QUANTIZER">
+  <article class="modulo" id="mod-QUANTIZER" data-busca="quantizer decision quantizer ata una senal continua a las notas de una escala. un valor que sube y baja libremente, venido de un turing, de un sh o de un chaos, sale de el como una sucesion de notas afinadas. en la mayoria de los patches, es el quien convierte el azar en melodia. cuantizador de escala — encaja una cv en los grados de una escala y tonica; slew e histeresis para que no tiemble en el borde." data-manual="manual/QUANTIZER-es.html">
     <h3>QUANTIZER</h3>
     <figure class="painel"><img src="assets/modulos/QUANTIZER.webp" alt="Panel del módulo QUANTIZER" width="166" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/QUANTIZER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -3844,7 +3973,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-HARMONY">
+  <article class="modulo" id="mod-HARMONY" data-busca="harmony decision harmony decide por que tonalidades pasa la musica. de vez en cuando, o con cada pulso en la entrada adv, elige un nuevo centro tonal, siguiendo uno de siete movimientos que los musicos de jazz y de cine usan desde hace decadas. la salida root entrega la nueva tonica en la misma escala de altura que entienden los osciladores. armonizador — de una nota genera intervalos y acordes coherentes con una tonalidad y una conduccion de voces.">
     <h3>HARMONY</h3>
     <figure class="painel"><img src="assets/modulos/HARMONY.webp" alt="Panel del módulo HARMONY" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3897,7 +4026,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ABACUS">
+  <article class="modulo" id="mod-ABACUS" data-busca="abacus decision abacus trata las senales como numeros. hace cuentas entre dos entradas, cuenta pulsos y convierte la cuenta en ritmos y escaleras, y corta o refleja la parte negativa de una senal. incluso sin nada en las entradas a y b, su contador interno genera patrones que sirven de ritmo y de melodia. aritmetica de cv — suma/resta/multiplicacion/modulo y and/or/xor bit a bit entre dos senales, mas un contador binario cuyos bits se vuelven ritmo numeric repetitor .">
     <h3>ABACUS</h3>
     <figure class="painel"><img src="assets/modulos/ABACUS.webp" alt="Panel del módulo ABACUS" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -3958,7 +4087,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-DECISION">
+  <article class="modulo" id="mod-DECISION" data-busca="decision decision decision es la fuente de elecciones del patch. con cada pulso decide si dispara o no una senal en la salida gate, y sortea dos valores en las salidas x e y. usted controla la probabilidad de disparar, el tamano y la forma de los sorteos, y cuanto recuerda de lo que ya hizo. fuente de azar estructurado, estilo marbles — distribucion bias/spread/shape , deja-vu repite el patron , steps y slew; hace cv y gates con «intencion».">
     <h3>DECISION</h3>
     <figure class="painel"><img src="assets/modulos/DECISION.webp" alt="Panel del módulo DECISION" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4013,7 +4142,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-BOXCAR">
+  <article class="modulo" id="mod-BOXCAR" data-busca="boxcar decision boxcar mide una senal en ventanas cortas y promedia muchas mediciones seguidas. la tecnica viene de instrumentos de laboratorio usados para encontrar una senal debil escondida en el ruido. en el patch, sirve como seguidor de volumen muy estable, como reconstructor de formas de onda y como oscilador hecho de lo que midio. promediador de puerta boxcar averager — una ventana muestrea un punto del periodo, y el promedio de n capturas revela la senal dentro del ruido; scan reconstruye la onda; geig = gates de poisson.">
     <h3>BOXCAR</h3>
     <figure class="painel"><img src="assets/modulos/BOXCAR.webp" alt="Panel del módulo BOXCAR" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4069,7 +4198,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MARKOV">
+  <article class="modulo" id="mod-MARKOV" data-busca="markov decision markov es una cadena de markov: aprende de donde se va a donde en una melodia despues de esta nota vino aquella tres veces, aquella otra una vez e improvisa sorteando la nota siguiente segun lo que aprendio. sin nada conectado, ya toca, empezando por un paseo pentatonico. cadena de markov que aprende e improvisa — cuenta las transiciones entre las notas que oye 12 clases de altura y toca sorteando la siguiente segun las transiciones de la actual.">
     <h3>MARKOV</h3>
     <figure class="painel"><img src="assets/modulos/MARKOV.webp" alt="Panel del módulo MARKOV" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4121,7 +4250,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-COHERENCE">
+  <article class="modulo" id="mod-COHERENCE" data-busca="coherence decision coherence mide cuan previsible es una melodia y rompe cuando se vuelve demasiado ordenada. guarda las ultimas notas y calcula su entropia de shannon: una nota repetida da orden 1, las doce notas por igual dan 0. cuando el orden se mantiene por encima del umbral el tiempo suficiente, dispara un pulso de ruptura. el orden que se rompe — escucha una linea de alturas, mide cuan previsible es entropia de shannon de las ultimas notas y, cuando queda demasiado ordenada por demasiado tiempo, se rompe: un pulso en collapse.">
     <h3>COHERENCE</h3>
     <figure class="painel"><img src="assets/modulos/COHERENCE.webp" alt="Panel del módulo COHERENCE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4169,7 +4298,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-KEY">
+  <article class="modulo" id="mod-KEY" data-busca="key decision key escucha a quien toca, estima la tonalidad y entrega la tonica y la escala al quantizer. asi el patch pasa a responder en la tonalidad de quien canta o toca encima, en lugar de quedarse en la escala que eligio la seed. la tonalidad de quien toca — escucha una linea de alturas y estima la tonalidad tonica, mayor o menor con los perfiles de krumhansl y kessler, con las notas largas pesando mas.">
     <h3>KEY</h3>
     <figure class="painel"><img src="assets/modulos/KEY.webp" alt="Panel del módulo KEY" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4213,7 +4342,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-ACCENT">
+  <article class="modulo" id="mod-ACCENT" data-busca="accent decision accent da fraseo a una linea. un interprete no acentua solo con el volumen: la nota acentuada es mas fuerte, mas brillante y mas corta, y hay muchas razones para acentuarla. accent reune esas causas, cada una con su peso, en un enfasis de 0 a 1, y entrega ese enfasis a varias salidas a la vez: nivel, brillo, duracion, barrido. el campo de acento — varias causas metrica, salto, apice, acento externo, agogico, sincopa sumadas en una sola enfasis, entregada a varias salidas a la vez: volumen, brillo, articulacion y el apilamiento de la 303.">
     <h3>ACCENT</h3>
     <figure class="painel"><img src="assets/modulos/ACCENT.webp" alt="Panel del módulo ACCENT" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4279,7 +4408,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-BLEFE">
+  <article class="modulo" id="mod-BLEFE" data-busca="blefe decision blefe es un juego de confianza hecho de senales. cada disparo se vuelve una senal, que suena siempre igual, sea verdad o farol. una ventana despues, la verdad se confirma y el farol no. con cada resolucion, la confianza se mueve: sube con las verdades, baja con los faroles. cuando la confianza construida se derrumba, es traicion, y la respuesta se niega hasta el perdon. el juego de la senal — cada disparo se vuelve una senal que suena siempre igual, verdad o farol; la verdad se confirma tras una ventana, el farol no. la confianza se mueve, y la traicion una vez construida la confianza hace que la respuesta se niegue.">
     <h3>BLEFE</h3>
     <figure class="painel"><img src="assets/modulos/BLEFE.webp" alt="Panel del módulo BLEFE" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4330,7 +4459,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-FRONTEIRA">
+  <article class="modulo" id="mod-FRONTEIRA" data-busca="fronteira decision fronteira escucha una melodia y marca donde empieza una idea nueva. oimos una frontera donde algo cambia: un salto tras grados conjuntos, una nota larga tras notas cortas, una pausa. el modulo mide esos tres cambios nota a nota y pulsa cuando su fuerza pasa del umbral. donde empieza la idea de quien toca — mide salto, intervalo entre ataques y pausa nota a nota y marca el comienzo de cada celula melodica; el silencio cierra la frase.">
     <h3>FRONTEIRA</h3>
     <figure class="painel"><img src="assets/modulos/FRONTEIRA.webp" alt="Panel del módulo FRONTEIRA" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4377,7 +4506,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VERSUS">
+  <article class="modulo" id="mod-VERSUS" data-busca="versus decision versus mezcla dos senales con polaridad y decide cuando la mezcla pasa de un umbral. los mandos a y b tienen el cero en el centro: hacia la derecha la entrada suma, hacia la izquierda entra invertida. la salida comp es un gate que queda alto mientras la mezcla esta por encima del umbral. el umbral como acontecimiento — mezcla dos senales con el cero en el centro sumar, oponer, anular y convierte la relacion entre ellas en un gate con histeresis.">
     <h3>VERSUS</h3>
     <figure class="painel"><img src="assets/modulos/VERSUS.webp" alt="Panel del módulo VERSUS" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4426,7 +4555,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-INTERPRET">
+  <article class="modulo" id="mod-INTERPRET" data-busca="interpret decision interpret toca las notas que llegan como lo haria un interprete. no inventa notas: recibe la altura y el gate de cualquier secuenciador y devuelve la nota tocada, con glide por el intervalo, un pequeno exceso en los saltos, vibrato que crece en la nota larga, articulacion segun el contexto, aliento y brillo. el interprete — recibe las notas de cualquier secuenciador y devuelve la nota tocada: glide, overshoot, vibrato progresivo, articulacion por el contexto, aliento y brillo; con tres ejes de caracter.">
     <h3>INTERPRET</h3>
     <figure class="painel"><img src="assets/modulos/INTERPRET.webp" alt="Panel del módulo INTERPRET" width="154" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4481,7 +4610,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PHRASE">
+  <article class="modulo" id="mod-PHRASE" data-busca="phrase decision phrase propone un motivo y lo toca cuando recibe pulsos en clk. la idea vuelve con cada frase, con cambios de direccion, pausas y acentos que usted regula. sus salidas controlan otras voces; conecte un oscilador y una envolvente para escucharlo. motivo de 2–16 pasos tocado por clk externo. conserva un dibujo, crea variantes y vuelve a la altura de apoyo. pitch a quantizer con range=1 para elegir escala, o directo a una voz 1 v/oct.">
     <h3>PHRASE</h3>
     <figure class="painel"><img src="assets/modulos/PHRASE.webp" alt="Panel del módulo PHRASE" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4543,7 +4672,7 @@
 </section>
 <section class="section section-dark" id="fam-ROUTE">
   <h2>ROUTE <small>7 módulos</small></h2>
-  <article class="modulo" id="mod-SWITCH">
+  <article class="modulo" id="mod-SWITCH" data-busca="switch route switch es un selector comandado por el patch. puede elegir una de cuatro fuentes y mandarla a una salida, o tomar una sola fuente y mandarla a una de cuatro salidas. el cambio ocurre con cada pulso, en orden o al azar, o sigue una senal de control. conmutador/enrutador — n entradas → 1 salida o 1 → n , por paso de reloj, cv o al azar; secuencia fuentes en vez de notas.">
     <h3>SWITCH</h3>
     <figure class="painel"><img src="assets/modulos/SWITCH.webp" alt="Panel del módulo SWITCH" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4602,7 +4731,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MATRIX">
+  <article class="modulo" id="mod-MATRIX" data-busca="matrix route matrix conecta cuatro entradas con cuatro salidas por todos los caminos posibles a la vez. en el panel hay una cuadricula de 16 celdas, y cada una decide cuanto de una entrada va a una salida. es una mesa de distribucion: en lugar de un cable por conexion, todas las conexiones estan ahi, cada una con su nivel. matriz de enrutamiento 4×4 — cualquier entrada a cualquier salida con una ganancia por celda; un mezclador de cv/audio programable.">
     <h3>MATRIX</h3>
     <figure class="painel"><img src="assets/modulos/MATRIX.webp" alt="Panel del módulo MATRIX" width="237" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4672,7 +4801,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MULT">
+  <article class="modulo" id="mod-MULT" data-busca="mult route mult toma una senal de control y la distribuye a cuatro salidas, cada una con su propio ajuste de tamano y desplazamiento. sin nada en la entrada, se vuelve un banco de cuatro valores fijos que usted ajusta a mano. multiple con bufer — copia una senal a varios destinos sin caida de nivel; modo doble y slew opcional.">
     <h3>MULT</h3>
     <figure class="painel"><img src="assets/modulos/MULT.webp" alt="Panel del módulo MULT" width="130" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4724,7 +4853,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PLANAR">
+  <article class="modulo" id="mod-PLANAR" data-busca="planar route planar mezcla cuatro sonidos colocados en las esquinas de un cuadrado. un punto se mueve dentro del cuadrado, y el sonido que sale es la mezcla de los cuatro, ponderada por la distancia del punto a cada esquina. al mover el punto despacio, el timbre se transforma de un sonido en otro. la tecnica se llama sintesis vectorial. morfismo vectorial xy — desliza entre 4 fuentes en un plano; el gesto el camino en el plano se graba y se reproduce.">
     <h3>PLANAR</h3>
     <figure class="painel"><img src="assets/modulos/PLANAR.webp" alt="Panel del módulo PLANAR" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4778,7 +4907,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VIA">
+  <article class="modulo" id="mod-VIA" data-busca="via route via es el camino de la senal tratado como materia. hay siete puertas por donde puede pasar el sonido: resistencia, diodo, condensador, pulso, transistor, reflujo y altavoz. las abiertas se combinan por su media. cada una deja en el sonido la marca de un componente. el cable con materia — siete puertas resistencia, diodo, condensador, pulso, transistor, reflujo, altavoz para cualquier cable; las abiertas hacen la media.">
     <h3>VIA</h3>
     <figure class="painel"><img src="assets/modulos/VIA.webp" alt="Panel del módulo VIA" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4835,7 +4964,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-RELATE">
+  <article class="modulo" id="mod-RELATE" data-busca="relate route relate recibe dos voces y las devuelve transformadas por la relacion entre ellas. un seguidor de envolvente mide cuando suena cada una, y un verbo decide que hace esa relacion. los actos entre dos voces — sombra, hoqueto, contagio, friccion y anillo: las voces salen transformadas por su relacion.">
     <h3>RELATE</h3>
     <figure class="painel"><img src="assets/modulos/RELATE.webp" alt="Panel del módulo RELATE" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4880,7 +5009,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SUM">
+  <article class="modulo" id="mod-SUM" data-busca="sum route sum junta senales. cuatro entradas, cada una con su atenuversor, se vuelven una sola salida: la suma, la suma invertida y la media. suma de senales — cuatro entradas con atenuversor, offset, la suma, la suma invertida y la media; para juntar cv o audio en una sola entrada.">
     <h3>SUM</h3>
     <figure class="painel"><img src="assets/modulos/SUM.webp" alt="Panel del módulo SUM" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4931,7 +5060,7 @@
 </section>
 <section class="section" id="fam-SPACE">
   <h2>SPACE <small>12 módulos</small></h2>
-  <article class="modulo" id="mod-SPACE">
+  <article class="modulo" id="mod-SPACE" data-busca="space space space coloca el sonido en un lugar. repite el sonido con retardo, una o varias veces, y puede esparcir esas repeticiones hasta que se fundan en una cola continua. con pocos ajustes, va de un eco nitido a una sala amplia. reverberacion — una red schroeder/dattorro multitap, de una ambiencia corta a una cola larga; pre-delay y amortiguacion.">
     <h3>SPACE</h3>
     <figure class="painel"><img src="assets/modulos/SPACE.webp" alt="Panel del módulo SPACE" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4985,7 +5114,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-HALL">
+  <article class="modulo" id="mod-HALL" data-busca="hall space hall es una reverberacion estereo, el sonido de una sala grande, de una iglesia o de una placa de estudio. a diferencia de las repeticiones que se distinguen en space, aqui la cola es lisa y densa desde el principio. tambien puede congelar el sonido y mantenerlo sonando indefinidamente. reverb fdn de 8 lineas con matriz de householder — una cola densa y estereo, con freeze retencion infinita y pre-delay." data-manual="manual/HALL-es.html">
     <h3>HALL</h3>
     <figure class="painel"><img src="assets/modulos/HALL.webp" alt="Panel del módulo HALL" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/HALL-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -5037,7 +5166,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LOOPER">
+  <article class="modulo" id="mod-LOOPER" data-busca="looper space looper es un eco que imita la cinta magnetica. repite el sonido con retardo, y las repeticiones pueden envejecer en cada vuelta, perdiendo brillo y ganando ruido. tambien puede congelar un tramo y repetirlo sin fin, o tocarlo al reves. linea de retardo con hold congela y repite , reverse lee al reves sin clic , age caracter de cinta/bbd y heads eco multicabeza, estilo space echo .">
     <h3>LOOPER</h3>
     <figure class="painel"><img src="assets/modulos/LOOPER.webp" alt="Panel del módulo LOOPER" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5090,7 +5219,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SWIRL">
+  <article class="modulo" id="mod-SWIRL" data-busca="swirl space swirl reune cuatro efectos de movimiento: chorus, flanger, ensemble y phaser. todos hacen que el sonido ondule, se ensanche o parezca girar, sin crear ecos audibles. recibe un sonido y lo devuelve en estereo. efectos de modulacion — chorus, flanger, ensemble y phaser en un solo modulo type . retardos cortos modulados por lfo mas el phaser, una cascada de pasa-todo , con caracter bbd en age." data-manual="manual/SWIRL-es.html">
     <h3>SWIRL</h3>
     <figure class="painel"><img src="assets/modulos/SWIRL.webp" alt="Panel del módulo SWIRL" width="142" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SWIRL-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -5145,7 +5274,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MEMORY">
+  <article class="modulo" id="mod-MEMORY" data-busca="memory space memory graba de forma continua los ultimos tres segundos de lo que entra en el y vuelve a tocar ese material en pedacitos, llamados granos. cada grano es un fragmento corto, y muchos granos juntos forman una nube de sonido que se puede transponer, esparcir en el tiempo o congelar. la tecnica se llama sintesis granular. granular — un bufer picado en granos grano/nube/spray , con posicion, tamano, densidad y freeze; texturas y time-stretch.">
     <h3>MEMORY</h3>
     <figure class="painel"><img src="assets/modulos/MEMORY.webp" alt="Panel del módulo MEMORY" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5199,7 +5328,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SAMPLER">
+  <article class="modulo" id="mod-SAMPLER" data-busca="sampler space sampler graba un tramo de lo que entra en el, hasta unos ocho segundos, lo divide en rebanadas y las toca cuando recibe pulsos. es el gesto de los samplers del hip-hop y de la musica electronica: tomar una grabacion, trocearla y tocarla en otro orden, mas rapida, mas lenta o al reves. reproductor de rodajas mpc/akai — trig dispara un pasaje grabado en vivo gate rec o de archivo; varispeed, rodajas + pos, repitch, desgaste.">
     <h3>SAMPLER</h3>
     <figure class="painel"><img src="assets/modulos/SAMPLER.webp" alt="Panel del módulo SAMPLER" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5250,7 +5379,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-TURNTABLE">
+  <article class="modulo" id="mod-TURNTABLE" data-busca="turntable space turntable toca una grabacion como si estuviera en un disco de vinilo. graba un tramo, como sampler, pero la lectura imita un plato de verdad: el disco tiene peso, tarda en tomar velocidad, frena poco a poco y se puede empujar hacia adelante y hacia atras, como en el scratch de un dj. tocadiscos con un plato que tiene masa — el bufer del sampler leido por una velocidad angular con inercia: el motor tira despacio torq , la mano empuja scr , el freno lo deja rodar brk .">
     <h3>TURNTABLE</h3>
     <figure class="painel"><img src="assets/modulos/TURNTABLE.webp" alt="Panel del módulo TURNTABLE" width="166" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5302,7 +5431,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SPRING">
+  <article class="modulo" id="mod-SPRING" data-busca="spring space spring es una reverberacion de muelle. en un amplificador, un muelle de verdad lleva el sonido de un extremo al otro, y cada ida y vuelta llega con los graves retrasados respecto de los agudos: es el &quot;boing&quot;. el modulo lo imita con un lazo de retardo y filtros que reparten las frecuencias en el tiempo. reverb de muelle — el sonido del tanque de un amplificador: el impulso se vuelve un chirp los graves despues de los agudos que se repite en cada ida y vuelta por el muelle." data-manual="manual/SPRING-es.html">
     <h3>SPRING</h3>
     <figure class="painel"><img src="assets/modulos/SPRING.webp" alt="Panel del módulo SPRING" width="119" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/SPRING-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -5351,7 +5480,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-PRISM">
+  <article class="modulo" id="mod-PRISM" data-busca="prism space prism separa el sonido en colores, como un prisma separa la luz. son seis bandas, del grave al agudo, cada una retrasada por su propio indice y colocada en un lugar del estereo. un golpe se vuelve un arcoiris que se escurre en el tiempo. el sonido a traves de un prisma — separa la entrada en 6 colores bandas , retrasa cada uno por su «indice de refraccion» y abre los colores en abanico estereo: un arco iris en el tiempo y el espacio.">
     <h3>PRISM</h3>
     <figure class="painel"><img src="assets/modulos/PRISM.webp" alt="Panel del módulo PRISM" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5398,7 +5527,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-APOCRIFO">
+  <article class="modulo" id="mod-APOCRIFO" data-busca="apocrifo space apocrifo trae el pasado lejano al presente, como una ruptura. el looper repite el ahora; el apocrifo cita lo que sono hace al menos idade segundos. graba la entrada, nunca su propia salida: el apocrifo no se cita a si mismo. el patch cita su propio pasado — guarda hasta 60 s de lo que pasa y, por disparo o azar, devuelve un pasaje lejano: corroido y al reves, como un corte de montaje limpio, o un parentesis que tartamudea el ahora.">
     <h3>APOCRIFO</h3>
     <figure class="painel"><img src="assets/modulos/APOCRIFO.webp" alt="Panel del módulo APOCRIFO" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5448,7 +5577,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CUTUP">
+  <article class="modulo" id="mod-CUTUP" data-busca="cutup space cutup recorta el propio sonido del patch a tempo. guarda los ultimos cuatro segundos y, cuando se lo llama, hace un gesto de montaje sobre los ultimos tiempos del reloj: un tartamudeo, una rafaga barajada, una repeticion microscopica o un silencio. el recorte del navalha sobre el sonido en vivo — stut, burst, micro y gap sobre los ultimos tiempos del reloj, con bordes sin clic.">
     <h3>CUTUP</h3>
     <figure class="painel"><img src="assets/modulos/CUTUP.webp" alt="Panel del módulo CUTUP" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5497,7 +5626,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LENS">
+  <article class="modulo" id="mod-LENS" data-busca="lens space lens es una lente de camara para el sonido. el espectro se divide en ocho bandas. la banda en focus queda nitida; las demas salen de foco: su ataque se esparce en el tiempo, como una imagen borrosa. foco y desenfoque — una lente de camara para el sonido: la banda en foco queda nitida, las demas se desenfocan en el tiempo; depth es la profundidad de campo.">
     <h3>LENS</h3>
     <figure class="painel"><img src="assets/modulos/LENS.webp" alt="Panel del módulo LENS" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5546,7 +5675,7 @@
 </section>
 <section class="section section-dark" id="fam-OUT">
   <h2>OUT <small>5 módulos</small></h2>
-  <article class="modulo" id="mod-MIXER">
+  <article class="modulo" id="mod-MIXER" data-busca="mixer out mixer junta hasta cuatro sonidos en una salida estereo. cada canal tiene su volumen, su posicion entre los altavoces izquierdo y derecho, y un interruptor para silenciarlo. es por el que las voces del patch llegan al master y de ahi a sus oidos. mezclador de 4 canales — nivel deslizador , paneo y mute por canal, mas una salida general, y el escenario: trayectos de paneo equilibrados por un movil que pesa el sonido de cada canal." data-manual="manual/MIXER-es.html">
     <h3>MIXER</h3>
     <figure class="painel"><img src="assets/modulos/MIXER.webp" alt="Panel del módulo MIXER" width="214" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/MIXER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -5616,7 +5745,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-MASTER">
+  <article class="modulo" id="mod-MASTER" data-busca="master out master es la ultima etapa antes de la tarjeta de sonido. fija el volumen final, ajusta el ancho del estereo y protege la salida contra los picos, para que nada llegue distorsionado o demasiado fuerte a los altavoces. su salida ya esta conectada al sonido del ordenador: no hay donde cablearla. etapa de salida estereo — anchura, guarda de cuerpo y limitador true-peak; el techo del patch." data-manual="manual/MASTER-es.html">
     <h3>MASTER</h3>
     <figure class="painel"><img src="assets/modulos/MASTER.webp" alt="Panel del módulo MASTER" width="95" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/MASTER-es.html">Página del módulo, con un patch para escuchar →</a></p>
@@ -5666,7 +5795,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SCOPE">
+  <article class="modulo" id="mod-SCOPE" data-busca="scope out scope muestra la forma de onda de una senal, como un osciloscopio, y mide lo que oye: el volumen, el brillo, la altura y el comienzo de cada nota. esas mediciones salen por cables, como senales de control. asi el patch puede reaccionar a su propio sonido. osciloscopio y medidor que devuelve como cv — altura yin , envolvente, centroide espectral, onset un pulso en el ataque ; el patch se oye a si mismo.">
     <h3>SCOPE</h3>
     <figure class="painel"><img src="assets/modulos/SCOPE.webp" alt="Panel del módulo SCOPE" width="178" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5721,7 +5850,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-NOTE-OUT">
+  <article class="modulo" id="mod-NOTE-OUT" data-busca="note-out out note-out anota las notas de una voz. colocado en el camino de las senales de altura y de disparo, registra cada nota que pasa, con altura, duracion, intensidad y acento, en la partitura que la aplicacion graba junto con el audio. no tiene controles y no cambia el sonido. salida midi — convierte gate + 1 v/oct en note on/off, con canal, velocidad y un registro de partitura.">
     <h3>NOTE-OUT</h3>
     <figure class="painel"><img src="assets/modulos/NOTE-OUT.webp" alt="Panel del módulo NOTE-OUT" width="83" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5754,7 +5883,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-LISTEN">
+  <article class="modulo" id="mod-LISTEN" data-busca="listen out listen sigue la energia de un sonido en tres regiones: graves, medios y agudos. cada region ofrece un nivel continuo y un pulso cuando detecta un ataque. puede usar estas senales para que otra voz responda a lo que esta sonando. escucha en tres bandas: niveles y ataques se vuelven cv. thru conserva el audio. low/mid/high son regiones de frecuencia, no instrumentos aislados. prueba l-hit en clk del phrase y high en un filtro.">
     <h3>LISTEN</h3>
     <figure class="painel"><img src="assets/modulos/LISTEN.webp" alt="Panel del módulo LISTEN" width="142" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>

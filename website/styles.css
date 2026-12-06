@@ -256,6 +256,54 @@ th { color: var(--muted); font: 700 .72rem "DejaVu Sans Mono", monospace; letter
 }
 .familias a:hover { border-color: var(--accent); color: var(--accent); }
 .familias a span { color: var(--muted); font-weight: 400; }
+.familias a[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* o menu do guia (6/12/2026): famílias, busca e a lista da família aberta
+   numa barra só; no computador ela acompanha a rolagem, logo abaixo do
+   cabeçalho (o `top` vem do script, que mede o cabeçalho) */
+.guia-menu {
+  display: grid; grid-template-columns: 1fr 19rem; gap: .7rem 1.2rem;
+  align-items: end; margin: 0 0 2.5rem; padding: .8rem 0;
+  background: var(--ground); border-bottom: 1px solid var(--line);
+  /* o fundo vai de borda a borda da janela, sobre as seções escuras */
+  box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax);
+}
+.guia-menu .familias { margin: 0; }
+@media (min-width: 60rem) {
+  .guia-menu { position: sticky; top: 5.6rem; z-index: 5; }
+  .modulo, section[id^="fam-"] { scroll-margin-top: 12rem; }
+}
+.busca-modulos label {
+  display: block; margin-bottom: .35rem; color: var(--muted);
+  font: 700 .7rem "DejaVu Sans Mono", monospace; letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.busca-modulos input {
+  box-sizing: border-box; width: 100%; padding: .5rem .7rem;
+  background: var(--recessed); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 0;
+  font: 400 .95rem "DejaVu Sans", sans-serif;
+}
+.busca-modulos input::placeholder { color: var(--muted); }
+.busca-modulos input:focus { outline: none; border-color: var(--accent); }
+.busca-status {
+  min-height: 1.1em; margin: .3rem 0 0; color: var(--muted);
+  font: 400 .75rem "DejaVu Sans Mono", monospace;
+}
+.familia-lista {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  padding: .6rem; border: 1px solid var(--accent);
+}
+.familia-lista[hidden] { display: none; }
+.familia-lista a {
+  padding: .3rem .6rem; border: 1px solid var(--line); color: var(--ink);
+  text-decoration: none; font: 700 .72rem "DejaVu Sans Mono", monospace; letter-spacing: .05em;
+}
+.familia-lista a:hover, .familia-lista a:focus { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 60rem) {
+  .guia-menu { grid-template-columns: 1fr; }
+}
 
 .section h2 small {
   margin-left: .6rem; color: var(--muted);
@@ -376,3 +424,5 @@ table.ref th { color: var(--ink); font-weight: 400; width: 30%; }
   .manual .modulo { display: block; }
   .manual .modulo figure.painel img { height: auto; max-height: 420px; max-width: 100%; margin: 0 auto 1rem; }
 }
+/* o atributo hidden da busca vale sobre o display das seções e dos cartões */
+.modulo[hidden], section[hidden] { display: none !important; }

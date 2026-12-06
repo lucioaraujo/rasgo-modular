@@ -21,6 +21,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 AQUI = pathlib.Path(__file__).parent
 
@@ -53,6 +54,7 @@ IDIOMAS = {
                 "do instrumento, a caixa LEARN mostra um resumo de cada módulo e de "
                 "cada controle quando você passa o mouse sobre eles.",
         "indice": "Famílias",
+        "busca_rotulo": "Buscar módulo", "busca_dica": "nome ou função: eco, filtro, relógio…", "busca_n": "%d de %d módulos", "busca_nada": "Nenhum módulo com essa palavra.",
         "n_modulos": "%d módulos",
         "rodape_1": "<strong>Rasgo Modular</strong> — Lúcio de Araújo, 2026. "
                     "Código sob GNU AGPL-3.0-or-later. Os módulos de DSP também sob GPL-3.0-or-later.",
@@ -91,6 +93,7 @@ IDIOMAS = {
                 "instrument, the LEARN box shows a summary of each module and each "
                 "control when you hover over them.",
         "indice": "Families",
+        "busca_rotulo": "Find a module", "busca_dica": "name or job: echo, filter, clock…", "busca_n": "%d of %d modules", "busca_nada": "No module with that word.",
         "n_modulos": "%d modules",
         "rodape_1": "<strong>Rasgo Modular</strong> — Lúcio de Araújo, 2026. "
                     "Code under GNU AGPL-3.0-or-later. The DSP modules also under GPL-3.0-or-later.",
@@ -130,6 +133,7 @@ IDIOMAS = {
                 "un résumé de chaque module et de chaque réglage quand vous les "
                 "survolez avec la souris.",
         "indice": "Familles",
+        "busca_rotulo": "Chercher un module", "busca_dica": "nom ou fonction : écho, filtre, horloge…", "busca_n": "%d modules sur %d", "busca_nada": "Aucun module avec ce mot.",
         "n_modulos": "%d modules",
         "rodape_1": "<strong>Rasgo Modular</strong> — Lúcio de Araújo, 2026. "
                     "Code sous GNU AGPL-3.0-or-later. Les modules DSP aussi sous GPL-3.0-or-later.",
@@ -168,6 +172,7 @@ IDIOMAS = {
                 "semillas. Dentro del instrumento, la caja LEARN muestra un resumen "
                 "de cada módulo y de cada control al pasar el ratón sobre ellos.",
         "indice": "Familias",
+        "busca_rotulo": "Buscar módulo", "busca_dica": "nombre o función: eco, filtro, reloj…", "busca_n": "%d de %d módulos", "busca_nada": "Ningún módulo con esa palabra.",
         "n_modulos": "%d módulos",
         "rodape_1": "<strong>Rasgo Modular</strong> — Lúcio de Araújo, 2026. "
                     "Código bajo GNU AGPL-3.0-or-later. Los módulos de DSP también bajo GPL-3.0-or-later.",
@@ -445,6 +450,15 @@ def html_tecnico(codigo, tipo, familia, tec):
     L.append("    </details>")
     return L
 
+def chave_busca(*textos):
+    """Texto de busca (6/12/2026, autor: "falta no site um campo de busca de
+    módulo"): minúsculo e sem acento, para "relogio" achar "relógio"."""
+    t = " ".join(x for x in textos if x)
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", re.sub(r"[`*_\[\]()]", " ", t)).strip()
+
+
 def pagina(codigo, dados, familias, marca):
     total = sum(len(f["modulos"]) for f in familias)
     t = dict(dados)
@@ -464,6 +478,7 @@ def pagina(codigo, dados, familias, marca):
     L.append('<link rel="apple-touch-icon" href="assets/identity/favicon-256.png" />')
     L.append('<link rel="stylesheet" href="styles.css" />')
     L.append('<script src="assets/contact.js" defer></script>')
+    L.append('<script src="assets/busca-modulos.js" defer></script>')
     L.append("</head>")
     L.append("<body>")
     L.append('<div class="rasgo-strip"><a href="https://rasgoinstruments.arquiviagem.net/">%s</a></div>'
@@ -497,11 +512,36 @@ def pagina(codigo, dados, familias, marca):
     L.append("</section>")
     L.append("")
     # índice das famílias: uma página longa precisa de atalhos
+    # o menu do guia (6/12/2026, autor: "algo como um menu específico dentro
+    # da guia de módulos, onde também poderia ficar a busca"): famílias e
+    # busca juntas, numa barra que acompanha a rolagem no computador
+    L.append('<div class="guia-menu">')
     L.append('<nav class="familias" aria-label="%s">' % e(t["indice"]))
     for fam in familias:
-        L.append('  <a href="#fam-%s">%s <span>%d</span></a>'
-                 % (fam["familia"], e(fam["familia"]), len(fam["modulos"])))
+        L.append('  <a href="#fam-%s" data-fam="%s" aria-controls="lista-%s">%s <span>%d</span></a>'
+                 % (fam["familia"], fam["familia"], fam["familia"], e(fam["familia"]), len(fam["modulos"])))
     L.append("</nav>")
+    # a busca (6/12/2026): filtra enquanto se digita; Enter com um só
+    # resultado abre a página dele. Sem script, a lista inteira continua lá.
+    L.append('<div class="busca-modulos" role="search" hidden data-n="%s" data-nada="%s" data-total="%d">'
+             % (html.escape(t["busca_n"]), html.escape(t["busca_nada"]), total))
+    L.append('  <label for="busca-modulo">%s</label>' % e(t["busca_rotulo"]))
+    L.append('  <input id="busca-modulo" type="search" autocomplete="off" spellcheck="false" placeholder="%s" />'
+             % html.escape(t["busca_dica"]))
+    L.append('  <p class="busca-status" aria-live="polite"></p>')
+    L.append("</div>")
+    # (6/12/2026, autor: "no botão das famílias de módulos poderiam abrir a
+    # lista dos módulos da família") a lista curta de cada família: o nome
+    # leva ao manual, se houver, ou ao cartão. Sem script, o botão pula para
+    # a família como antes.
+    for fam in familias:
+        L.append('<div class="familia-lista" id="lista-%s" hidden>' % fam["familia"])
+        for mod in fam["modulos"]:
+            alvo = ("manual/%s%s.html" % (mod["tipo"], "" if codigo == "pt" else "-" + codigo)
+                    if mod["tipo"] in MANUAL else "#mod-" + mod["tipo"])
+            L.append('  <a href="%s">%s</a>' % (alvo, e(mod["tipo"])))
+        L.append("</div>")
+    L.append("</div>")
     L.append("")
     escuro = False
     for fam in familias:
@@ -512,13 +552,20 @@ def pagina(codigo, dados, familias, marca):
                  % (e(fam["familia"]), e(t["n_modulos"] % len(fam["modulos"]))))
         for mod in fam["modulos"]:
             verbete = mod[codigo] or mod["pt"]
-            L.append('  <article class="modulo" id="mod-%s">' % mod["tipo"])
+            didatico = ler_verbete(codigo, mod["tipo"])
+            manual = ("manual/%s%s.html" % (mod["tipo"], "" if codigo == "pt" else "-" + codigo)
+                      if mod["tipo"] in MANUAL else "")
+            busca = chave_busca(mod["tipo"], fam["familia"],
+                                " ".join(didatico["O que é"]) if didatico else "",
+                                verbete[0] if verbete else "")
+            L.append('  <article class="modulo" id="mod-%s" data-busca="%s"%s>'
+                     % (mod["tipo"], html.escape(busca),
+                        ' data-manual="%s"' % manual if manual else ""))
             L.append("    <h3>%s</h3>" % e(mod["tipo"]))
             L.extend(figura_painel(codigo, mod["tipo"]))
             if mod["tipo"] in MANUAL:   # a página própria (gerar_manual.py)
                 L.append('    <p class="pagina-modulo"><a href="manual/%s%s.html">%s</a></p>'
                          % (mod["tipo"], "" if codigo == "pt" else "-" + codigo, e(ROTULOS_MANUAL[codigo]["pagina"])))
-            didatico = ler_verbete(codigo, mod["tipo"])
             tecnico = html_tecnico(codigo, mod["tipo"], fam["familia"], mod.get("tec"))
             if didatico is not None:
                 L.extend(html_verbete(codigo, didatico))
