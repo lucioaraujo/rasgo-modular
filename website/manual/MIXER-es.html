@@ -43,8 +43,8 @@
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Modular synthesizer",
   "operatingSystem": "Linux, Windows, macOS",
-  "softwareVersion": "0.1.16",
-  "downloadUrl": "https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16",
+  "softwareVersion": "0.1.17",
+  "downloadUrl": "https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -112,14 +112,19 @@
     <p>MIXER junta hasta cuatro sonidos en una salida estéreo. Cada canal tiene su volumen, su posición entre los altavoces izquierdo y derecho, y un interruptor para silenciarlo. Es por él que las voces del patch llegan al MASTER y de ahí a sus oídos.</p>
     <h4>Cómo pensarlo</h4>
     <p>En Rasgo Modular, cada entrada acepta un solo cable, así que los sonidos no se suman por casualidad: para juntar voces hace falta un MIXER. También es el lugar donde se equilibra el patch, decidiendo qué va delante y qué va al fondo, y donde se abre el estéreo, colocando cada voz en un punto entre la izquierda y la derecha. Casi todos los patches terminan con un MIXER conectado al MASTER, y las semillas ya vienen así.</p>
+    <p>El MIXER también puede hacer que las voces viajen solas por el estéreo. De eso se encarga el escenario, la columna de la derecha. En el modo Manual, cada voz se queda donde la puso su PAN. En los otros modos, el PAN marca la casa de la voz, y la voz pasea alrededor de ella. En Roda (rueda), las voces giran en torno a sus casas, cada una en un punto distinto de la vuelta. En Cânone (canon), todas hacen el mismo trayecto lento, una detrás de otra, en espejo. En Gesto, de vez en cuando una voz se desliza a un lugar nuevo. En Pêndulo (péndulo), lo que mueve las voces llega por las entradas P1 a P4. Mientras tanto, el MIXER equilibra el escenario como un móvil: la voz que suena más fuerte se mueve menos, y cuando el sonido se inclina hacia un lado, la más ligera se mueve para compensar.</p>
+    <p>La pantalla en la parte de arriba del módulo muestra dónde está cada voz ahora, de izquierda (I) a derecha (D). Cada canal es un punto con su número, que crece cuando el canal suena más fuerte y deja hacia arriba el rastro de su camino. En el borde de cada perilla PAN, un puntito del mismo color muestra el mismo lugar.</p>
     <h4>Controles</h4>
     <ul class="controles">
       <li><b>CH1, CH2, CH3, CH4</b>: el volumen de cada canal, del silencio a 12 dB por encima de lo normal.</li>
-      <li><b>PAN</b>: la posición de cada canal entre izquierda y derecha.</li>
+      <li><b>PAN</b>: la posición de cada canal entre izquierda y derecha. Fuera del modo Manual, marca la casa alrededor de la cual pasea el canal, y el puntito de color en el borde de la perilla muestra dónde está ahora.</li>
       <li><b>MUTE</b>: silencia el canal sin tocar el volumen, para comparar el patch con y sin esa voz.</li>
       <li><b>OUT</b>: el volumen de salida, después de la suma.</li>
+      <li><b>MODO</b>: elige cómo se mueven las voces en el estéreo: Manual, Roda, Cânone, Gesto o Pêndulo.</li>
+      <li><b>VELOC</b>: la velocidad del paseo, de una vuelta por minuto a una vuelta cada 6 segundos.</li>
+      <li><b>ABERT</b>: hasta dónde se alejan las voces de sus casas.</li>
     </ul>
-    <p>Entradas: 1, 2, 3 y 4, los canales. Salida: L+R, la mezcla estéreo.</p>
+    <p>Entradas: 1, 2, 3 y 4, los canales; P1 a P4, que empujan cada canal hacia la izquierda o hacia la derecha; FRASE, que en el modo Gesto hace que una voz cambie de lugar con cada pulso. Salida: L+R, la mezcla estéreo.</p>
     <section class="exemplo">
       <h4>Patch de ejemplo</h4>
       <p>Un OSC a la izquierda y una STRING a la derecha, equilibrados por el MIXER.</p>
@@ -139,6 +144,7 @@
       <li>Equilibre los dos volúmenes hasta que ninguna voz tape a la otra.</li>
       <li>Lleve el PAN de un canal a la izquierda y el del otro a la derecha. Las voces se separan en el espacio.</li>
       <li>Use MUTE para oír cada voz sola y luego las dos juntas.</li>
+      <li>Gire MODO hasta Roda y oiga cómo las voces empiezan a pasear. Sígalas en la pantalla y en los puntitos de las perillas PAN.</li>
     </ol>
     <details class="tecnico" open>
       <summary>Datos técnicos</summary>

@@ -10,7 +10,7 @@
 // pixel limitada a 1,5; nada de sombra borrada; o canvas tem o tamanho da
 // janela, não do rack, e só os módulos à vista são desenhados.
 
-import { VISOR, desenharVisor } from './visores.js';
+import { VISOR, NL, NS, desenharVisor } from './visores.js';
 
 const T = {
   bg: '#131a1a', surface: '#262b36', recessed: '#0e1015', line: '#485060',
@@ -236,6 +236,7 @@ export class Rack {
     const bordas = new Path2D(), brilhos = new Path2D(), pegas = [];
     const cheios = new Map();   // cor da família → retângulos dos sliders
     const arcos = new Map();    // cor da família → arcos dos atenuverters
+    const pontosPan = [];       // o lugar de agora de cada canal do MIXER
     for (const m of this.vistos) {
       if (m.by + m.bh < topo || m.by > topo + vh) continue;
       if (!m.cromo) m.cromo = this.cromo(m);
@@ -260,6 +261,7 @@ export class Rack {
               pa.arc(cx, cy, ra, a0, a1, a1 < a0);
             }
           }
+          if (m.tipo === 'MIXER' && /^pan[1-4]$/.test(w.b)) pontosPan.push(this.pontoPan(m, w, cx, cy, r, a));
         } else if (w.k === K.Slider) {
           const bw = this.mmpx(6), bh = this.mmpx(30), fundo = wy + bh;
           const fill = Math.round(bh * this.norma(m, w));
@@ -289,6 +291,10 @@ export class Rack {
     g.strokeStyle = T.bg; g.stroke(escuros);
     g.lineWidth = Math.max(1.3, this.mmpx(0.45));
     for (const [fam, p] of arcos) { g.strokeStyle = corFamilia(fam); g.stroke(p); }
+    for (const p of pontosPan) {
+      if (!p) continue;
+      g.fillStyle = p.cor; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 2 * Math.PI); g.fill();
+    }
     this.visiveis(topo, vh);
     const agora = performance.now();
     for (const m of this.vistos) {
@@ -309,7 +315,7 @@ export class Rack {
         desenharVisor(g, { T, wx, wy, dw, dh: this.mmpx(w.h), tipo: m.tipo, v, rotulo: w.l,
           traco: !m.familia || m.familia === 'OUT' ? T.prata : corFamilia(m.familia),
           espectro: this.espectro.has(m.id), clip: (this.clipAte.get(m.id) || 0) > agora,
-          escala: this.escalas[m.id] });
+          escala: this.escalas[m.id], ladoE: this.tx('stageLeft'), ladoD: this.tx('stageRight') });
         g.restore();
       }
     }
@@ -932,6 +938,25 @@ export class Rack {
   valor(w) {
     if (w.v === undefined || !this.valores) return w.def ?? 0;
     return this.valores[w.v];
+  }
+
+  // O lugar de AGORA de um canal do MIXER, na borda do knob PAN (5/12/2026,
+  // autor: "faça o visor e o ponto nos knobs"): o ponteiro é a CASA, que a
+  // mão ajusta; o ponto anda com o palco (RODA, CÂNONE, GESTO) e com as
+  // entradas P1–P4 (o PENDULUM), na cor do canal no visor. Some quando o
+  // canal está em silêncio ou parado na casa.
+  pontoPan(m, w, cx, cy, r, aCasa) {
+    const v = this.visores.get(m.id);
+    if (!v) return null;
+    const ch = Number(w.b[3]) - 1;
+    if (!(v[NS + 4 * NL + ch] > 0)) return null;
+    const p = clamp(v[NS + ch * NL + NL - 1], -1, 1);
+    const a = (-135 + 270 * (p + 1) / 2) * Math.PI / 180;
+    if (Math.abs(a - aCasa) < 0.05) return null;
+    const traco = !m.familia || m.familia === 'OUT' ? T.prata : corFamilia(m.familia);
+    const cor = [T.textPrimary, traco, T.warning, T.textSecondary][ch];
+    const rp = r + this.mmpx(1.5);
+    return { x: cx + Math.sin(a) * rp, y: cy - Math.cos(a) * rp, r: Math.max(1.6, this.mmpx(0.55)), cor };
   }
 
   norma(m, w) {

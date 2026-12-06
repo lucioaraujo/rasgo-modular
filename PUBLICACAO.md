@@ -1,5 +1,15 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.17 — 6 dez. 2026 (publicada)
+
+Execução `47687644743`: Linux, Windows, macOS, arranque em Arch, Debian,
+Fedora e Ubuntu, e a release com os nove anexos. Baixados e conferidos: `.deb`,
+`.tar.gz` e AppImage com `v0.1.17 · 537489f`, o app do `.tar.gz` sem
+dependência faltando; zips de Windows e macOS com 0.1.17. A janela do app não
+foi aberta aqui (o autor ouvia a prova). Windows e macOS não foram abertos por
+ninguém. Site virado para a 0.1.17 (página de tocar, guias do MIXER,
+módulos, manual). VCV 2.1.3 no mesmo dia.
+
 ## Release v0.1.17 — preparação (6 dez. 2026)
 
 Autor: "se tudo estiver bem pode publicar". Conferido antes: suíte 140/140,

@@ -8,7 +8,7 @@
 //   [732, 748)  extras por tipo (ver `rw_visor` em rasgo_web.cpp)
 
 export const VISOR = 220 + 4 * 128 + 16;
-const NL = 128, NS = 220;
+export const NL = 128, NS = 220;
 const NOTAS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const fonte = (px, negrito) => `${negrito ? 'bold ' : ''}${px * 0.86}px system-ui, sans-serif`;
@@ -275,10 +275,17 @@ export function desenharVisor(g, c) {
       rotulo = '';
     } else if (tipo === 'MIXER') {
       // PALCO: o tempo desce; cada canal deixa o rastro do seu lugar
-      const x0 = wx + 2, ww = dw - 4;
-      const px = (p) => x0 + (clamp(p / 0.55, -1, 1) * 0.5 + 0.5) * ww;
+      // a escala inteira do PAN (−1..+1): com as entradas P1–P4 (o PENDULUM)
+      // o canal passa do teto 0,55 do palco automático (5/12/2026)
+      const x0 = wx + 8, ww = dw - 16;
+      const px = (p) => x0 + (clamp(p, -1, 1) * 0.5 + 0.5) * ww;
       const top = wy + 2, bot = wy + dh - 6;
       g.fillStyle = T.line; g.fillRect(Math.floor(px(0)), top, 1, bot + 4 - top);
+      // as bordas (E/D na língua da página) e o número de cada canal
+      g.font = fonte(8); g.textBaseline = 'top'; g.fillStyle = T.textSecondary;
+      g.textAlign = 'left'; g.fillText(c.ladoE || 'L', wx + 2, wy + 2);
+      g.textAlign = 'right'; g.fillText(c.ladoD || 'R', wx + dw - 2, wy + 2);
+      g.textAlign = 'center'; g.textBaseline = 'bottom';
       const cols = [T.textPrimary, traco, T.warning, T.textSecondary];
       for (let ch = 0; ch < 4; ch++) {
         const wgt = ex(ch);
@@ -286,9 +293,10 @@ export function desenharVisor(g, c) {
         const pts = [];
         for (let k = 0; k < NL; k++) pts.push(px(lane(ch, k)), top + (bot - top) * k / (NL - 1));
         linha(pts, comAlfa(cols[ch], 0.6), 1);
-        const r = 1.5 + 3.5 * clamp(wgt, 0, 1);
+        const r = 1.5 + 3.5 * clamp(wgt, 0, 1), x = px(lane(ch, NL - 1));
         g.fillStyle = cols[ch];
-        g.beginPath(); g.arc(px(lane(ch, NL - 1)), bot, r, 0, 2 * Math.PI); g.fill();
+        g.beginPath(); g.arc(x, bot, r, 0, 2 * Math.PI); g.fill();
+        g.fillText(String(ch + 1), x, bot - r - 1);
       }
       if (ex(5) >= 0.5) {
         const cx = px(ex(4));
