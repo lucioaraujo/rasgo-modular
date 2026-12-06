@@ -115,16 +115,25 @@ public:
         const AudioBlock* freqMod = inputs[2];
         const AudioBlock* dampMod = inputs[3];
 
+        // (6/12/2026, sugestão da sessão aceita pelo autor) FRQ e DMP são
+        // lidos no começo do bloco e DE NOVO no instante de cada pinçada:
+        // uma nota nova nasce com a altura e o abafamento daquele instante
+        // (antes, uma pinçada no meio do bloco tocava com os valores de
+        // até um bloco atrás, e um DMP que muda a cada nota quase não se
+        // ouvia).
+        float lpA = 0.0f, apCoeff = 0.0f;
+        int intDelay = 2;
+        auto tune = [&](const std::size_t at) noexcept {
         float f0 = freqParam;
         if (freqMod)
-            f0 *= std::exp2(freqMod->at(0, 0));
+            f0 *= std::exp2(freqMod->at(0, at));
         f0 = clampf(f0, 15.0f, sampleRate_ * 0.45f);
         float damping = dampingParam;
         if (dampMod)
-            damping = clampf(damping + dampMod->at(0, 0), 0.0f, 1.0f);
+            damping = clampf(damping + dampMod->at(0, at), 0.0f, 1.0f);
 
         // filtro de perda no laço: 1-polo LP, mais fechado com `damping`
-        const float lpA = 0.05f + (1.0f - damping) * 0.9f;
+        lpA = 0.05f + (1.0f - damping) * 0.9f;
 
         // atraso total do laço = sr/f0 = D (inteiro) + frac + atraso do
         // filtro de perda; frac via all-pass de 1ª ordem (Jaffe & Smith).
@@ -139,7 +148,7 @@ public:
         const float lpDelay =
             std::atan2(lpB * std::sin(w0), 1.0f - lpB * std::cos(w0)) / w0;
         const float loopDelay = std::max(2.5f, sampleRate_ / f0 - lpDelay);
-        int intDelay = static_cast<int>(loopDelay - 0.5f);
+        intDelay = static_cast<int>(loopDelay - 0.5f);
         if (intDelay < 2) intDelay = 2;
         if (static_cast<std::size_t>(intDelay) >= bufLen_ - 2)
             intDelay = static_cast<int>(bufLen_) - 3;
@@ -148,9 +157,11 @@ public:
         // (a forma (1−d)/(1+d) só vale perto de ω = 0 e deixava ~+10 cents
         // nas notas agudas): c = sin(ω0(1−d)/2) / sin(ω0(1+d)/2)
         const float apDen = std::sin(0.5f * w0 * (1.0f + frac));
-        const float apCoeff = std::fabs(apDen) > 1e-6f
+        apCoeff = std::fabs(apDen) > 1e-6f
             ? clampf(std::sin(0.5f * w0 * (1.0f - frac)) / apDen, -0.99f, 0.99f)
             : (1.0f - frac) / (1.0f + frac);
+        };
+        tune(0);
         // ganho de realimentação (sustain), sempre < 1
         // o DRIVE também alonga a nota, sem o laço passar de 1
         const float fbBase = 0.86f + decay * 0.139f;
@@ -169,8 +180,10 @@ public:
         for (std::size_t frame = 0; frame < frames; ++frame) {
             if (pluck) {
                 const float pk = pluck->at(0, frame);
-                if (prevPluck_ < 0.5f && pk >= 0.5f)
+                if (prevPluck_ < 0.5f && pk >= 0.5f) {
+                    if (frame > 0 && (freqMod || dampMod)) tune(frame);
                     excite(intDelay, position, exciter);
+                }
                 prevPluck_ = pk;
             }
 

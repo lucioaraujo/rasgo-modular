@@ -369,6 +369,121 @@ pelo `git log` e pela conversa.
   `teste_rack`, `teste_rec` passam; `publicar_no_site.sh` mudou só o
   `rasgo.wasm` (o LEARN corrigido); commit `87da0b6`, deploy run
   47389902865 com sucesso.
+  **Escuta (4/12, autor "todos funcionaram"):** CELL, POLY-IN (sem teclado
+  MIDI: ouviu o WAV com díades enviadas pelo worklet,
+  `.local-build/lote6/escuta/POLY-IN_com_notas.wav`), SAMPLER, REFRACT,
+  DECISION, TURNTABLE. Aprovados agora 13 de 55. O SPEED do TURNTABLE
+  continua decisão pendente (a aprovação é do exemplo, não do alcance).
+  **Auditoria das seeds (4/12, autor "verifique se todos os módulos estão
+  funcionando" / "se não clipa"):** 139 testes do motor passam. Seeds: tirar
+  os cabos de um módulo e medir a diferença na saída (30 s, < −60 dB =
+  morto). Em 83 seeds (3 do autor + 80 sorteadas): 79 têm módulo morto;
+  32 % dos módulos colocados não mudam o som (12 % até 14 módulos, 24 % de
+  15 a 21, 38 % com 22+). Sempre mortos: STAGES, SCOPE, SIGNAL-IN, TAP, FRONTEIRA;
+  quase sempre: WASP, KEY, ORBIT, BUDGET, PHRASE, PLL, INTERFERENCE,
+  LISTEN, HARMONY (24/35). Causas vistas: módulo sem entrada (FILTER, WASP,
+  MATTER, SCOPE, KEY), destino que não chega ao som (PW sem a saída pulse,
+  SUB_CV sem o sub, FM de OSC usado como CV), porta desligada por parâmetro
+  (ACCENT EXTERNAL 0), gatilho esparso em entrada de nível (DRUM ACC zera
+  os golpes). Clipping: nenhum (pico máx. 0,42 na saída, 0,89 no MIXER).
+  Gerador em `apps/panel/PatchSeed.hpp`, `SeedGrammar.hpp`,
+  `PatchGenetics.hpp`; correção é mecânica, espera o autor. Ferramenta:
+  `.local-build/manual-ferramentas/auditoria_seeds.py`.
+  **Correção (4–5/12, autor "melhore isso, em todas as saídas" e "explore o
+  potencial dos módulos"):** etapa VIDA em `seedPatch` (reanima, abre portas
+  com knob, poda o que não vive), mapa medido em `SeedLife.hpp` +
+  `SeedLifeMap.hpp` (gerado: `vida_modulos.py` → `vida_modulos.json` →
+  `gerar_vida.py`), `test_seed_life`. Auditoria das mesmas 83 seeds: mortos
+  32 % → 15 %, seeds sem nenhum 4 → 24, sem clipping
+  (`auditoria_seeds_5dez_vida.jsonl`). Compilados: CLI, web
+  (`.local-build/web`, testes da página ok), app JUCE, painel, LV2; suíte 140
+  ok. **Sem commit, sem push; website/play não atualizado.** Mortos que
+  sobram mais: STAGES 7/7, SCOPE 8/10, TAP 8/11, TRIGSEQ 10/14, SUPPLY 9/13,
+  LISTEN, FRONTEIRA, KEY (quase sempre modulação fraca num destino que pouco
+  muda) — próxima rodada, se o autor quiser. Os valores de abertura (FM
+  AMOUNT 0,05–0,25, RING 0,2–0,7, SIDE MIX 0,4–0,9, SYNC, LEVEL 0,3–0,7)
+  passam pela escuta do autor.
+  **Segunda rodada (5/12, autor "avance"):** checagem de trás pra frente (a
+  ligação tem de chegar ao som; corta correntes que acabam em porta inerte,
+  PAN de canal vazio), ACC do DRUM só do ACCENT. Medida cabo a cabo em 40
+  seeds (`ligacoes_inertes.py` → `ligacoes_inertes_5dez.jsonl`). Auditoria
+  83 seeds: 15,0 % → 13,7 % (`auditoria_seeds_5dez_vida2.jsonl`); régua
+  11,1 %, teto 13 %; 3083 seeds geram sem erro. Compilados: CLI, web (teste
+  do motor ok), painel, LV2 (teste ok), app JUCE. Sem commit. O que sobra é
+  modulação fraca (reset junto do clock, CV que o QUANTIZER absorve, KICK do
+  SPRING; STAGES 7/7, SUPPLY 9/11, TAP 8/11): reforçar ou tirar é escolha
+  do autor.
+  **Terceira rodada (6/12, autor "corrija os furos técnicos" e "faça o
+  2b"):** SUB da voz ≥ 30 Hz, corte da passa-alta/banda perto da nota,
+  WAVETABLE capture/grab, PLANAR X'/Y', SWITCH step, 24 entradas fracas e 8
+  saídas raras fora (medida cabo a cabo, 53 seeds:
+  `ligacoes_inertes_6dez.jsonl`). Auditoria 83 seeds 13,7 % → 9,5 %
+  (`auditoria_seeds_6dez_2b.jsonl`); régua 9,9 %. Compilados: CLI, web
+  (teste ok, na prova local), app JUCE, painel. LV2 e VCV não recompilados.
+  Sem commit. Abertos: (1) nível — o alvo de −26 LUFS
+  (`kSeedTargetLufs`) é do autor, sobram 6–12 dB até o teto de pico;
+  subir é escolha dele; (2) o FUNCTION sumiu da amostra de 83 seeds (só
+  entrava pelo SYNC/portas fracas?) — conferir; (3) STRING ainda é o mais
+  morto (11×) — 8 de 9 são vozes que o FORM ainda segura nos 30 s
+  (escolha de forma, do autor). Depois: STAGES sem gate corre livre, GESTO
+  do PLANAR, SUPPLY D2–D4. Sobra modulação fraca que acaba no TRANSPOSE do
+  QUANTIZER, no LOCK do TURING (lido só no clock) e no TIME do ENVELOPE;
+  seeds muito densas (34 módulos, 17198495436922140657) acumulam essas.
+  Medido (6/12, 83 seeds): até 15 módulos 4,4 % mortos (0,5 por seed);
+  16–19: 9,8 %; 20–23: 8,9 %; 24+: 13,9 % (3,9 por seed); correlação
+  0,62. Limitar a densidade (ou a profundidade das cadeias de modulação) é
+  decisão do autor — proposta à espera. LV2: testes passam (100 plugins),
+  não usa o gerador.
+  **Quarta rodada (6/12, autor "avance nas suas sugestões" e "siga o
+  caminho 1"):** profundidade do passeio ≤ 2 elos do que já soa
+  (`kSeedMaxWalkDepth`), alvo de nível −26 → −23 LUFS (`SeedBalance.hpp`),
+  cópias de voz no FORM com SEG 0,5, 3 portas fracas e 9 saídas raras a
+  mais. Auditoria 83 seeds: 9,5 % → 6,8 %
+  (`auditoria_seeds_6dez_caminho1.jsonl`); por densidade: até 15 3,5 %,
+  16–19 5,1 %, 20–23 11,9 %, 24+ 9,9 % (2,6 por seed, eram 3,9). Régua da
+  vida 8,3 % → 6,7 % (14 de 208). **O que sobra:** a STRING é o maior caso (13 de
+  98) — ela sai ~−37 dBFS RMS com pico −11 (fator de crista de 26 dB: o
+  pinçado some rápido, DECAY 0,7) e, num canal a −10/−16 dB, fica abaixo
+  da régua; subir o DECAY ou o ganho da STRING nas seeds é estética, do
+  autor. Também: o TIME do ENVELOPE com DRIFT lento (meio fraco, meio
+  audível), FRONTEIRA/LISTEN/COHERENCE (escutam quem toca), o NOTE-OUT
+  (saída MIDI, não soa por definição). Sem commit.
+  **A corda (6/12, autor "o 1 com um pouco do 2", "faça a sua
+  sugestão"):** canal de corda +8 dB (até 0 dB), DAMPING de apoio 0,2–0,55,
+  STRING lê FRQ/DMP na pinçada, TURING.cv2 → DMP (ganho 0,12) em ~60 %
+  das seeds com TURING. 26 seeds com corda: cordas mortas 13 → 7; régua
+  da vida 5,8 %. Sobram cordas em canais que passam por outra cadeia
+  (HALL, OSC.pwm) e a corda como voz principal (o SeedBalance acerta o
+  geral). O knob de variação (VAR) não foi feito: o autor perguntou pelo
+  caminho sem knob novo e escolheu este. Plugin VCV: o DSP da STRING mudou, recompilar na
+  próxima publicação. Sem commit.
+  **Seeds ouvidas (6/12, noite):** RESET do LOGIC fora do passeio, SWITCH
+  parado/1→N, MULT dual, CV lento em gatilho (ver CHANGELOG). Régua 5,3 %.
+  Web na prova; app/painel/LV2 ainda não recompilados com isto. Sobram
+  ligações fracas (DRIFT.a em VCA/ENVELOPE, REFRACT, KEY.root no SPREAD) e
+  saídas de evento (POLYGON.coinc/eos, APOCRIFO.active) — candidatas a uma
+  próxima medida cabo a cabo. Sem commit.
+  **v0.1.17 (6/12, autor "se tudo estiver bem pode publicar"):** medida
+  filtrada (VERSUS.comp raro; CV lento no TRANSPOSE/ROOT); auditoria final
+  83 seeds 5,2 % (`auditoria_seeds_6dez_final.jsonl`), suíte 140/140, LV2 ok.
+  Versão 0.1.17, CHANGELOG/README/PUBLICACAO. Sequência: commit do código →
+  push → tag → CI → abrir anexos → commit do site (play, guias MIXER,
+  modulos, estado/seo 0.1.17) → VCV 2.1.3 (STRING). Fora do commit:
+  `dossies/propostas_paineis/`.
+  **MIXER, referência do PAN em tempo real (5/12, autor "faça o visor e o
+  ponto nos knobs"):** visor do PALCO com escala −1..+1, E/D e número do
+  canal; ponto do lugar de agora na borda de cada knob PAN. App e web
+  compilados; prévia conferida; na prova local. O plugin VCV não leva o
+  MIXER (nem MASTER, SIGNAL-IN, POLY-IN, NOTE-OUT: o Rack tem os seus), então
+  não há o que acompanhar lá (conferido em 6/12). PANs
+  medidos (seed 340530, solo de cada canal, 40 s): ch2 +0,04..+0,63, ch4
+  −0,61..+0,16 (PENDULUM), ch3 parado na casa, ch1 no centro — como
+  concebido. Textos do PALCO/PAN (6/12): guia público 4 línguas, guia
+  técnico e LEARN do PAN atualizados; na prova local (página de tocar e
+  `modulos*.html` regerados em `.local-build/lote6`). `website/modulos*.html`
+  do repositório NÃO regerado (vai com a publicação). `OUT.json` e
+  `LearnWidgetI18n.hpp` editados juntos à mão — conferir na próxima vez que
+  o autor rodar o `gerar.py` que o resultado é idêntico.
   **Saídas preparadas localmente (3/12, autor "ok"), sem push:** página de
   tocar: `bash apps/web/build.sh` → `.local-build/web/rasgo.wasm` (20:35),
   com o LEARN novo (conferido no binário); `website/play/` NÃO atualizado

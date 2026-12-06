@@ -191,6 +191,10 @@ inline const L4 learnCableHead {"CABLE  \xc2\xb7  click to open", "CABO  \xc2\xb
                                  "CÂBLE  \xc2\xb7  cliquer pour ouvrir", "CABLE  \xc2\xb7  clic para abrir"};
 inline const L4 inspRemove    {"UNPLUG",    "DESPLUGAR",  "DÉBRANCHER",  "DESENCHUFAR"};
 inline const L4 inspFeedback  {"FEEDBACK",  "REALIMENTA", "RÉTROACTION", "REALIMENTA"};
+// as bordas do visor do PALCO no MIXER (5/12/2026, autor: "preciso de uma
+// referência da direção em que canal está tocando")
+inline const L4 stageLeft     {"L", "E", "G", "I"};
+inline const L4 stageRight    {"R", "D", "D", "D"};
 inline const L4 openPatch     {"Open patch","Abrir patch","Ouvrir un patch","Abrir patch"};
 inline const L4 builtOn       {"built",     "compilado",  "compilé",     "compilado"};
 

@@ -54,7 +54,11 @@ namespace rasgo::panel {
 // Nível inicial de referência, em LUFS. É a mediana medida dos seeds com
 // o MASTER no seu padrão de −24 dB: o alvo é fazer TODOS soarem como o
 // seed mediano já soava, não mais alto que isso.
-inline constexpr float kSeedTargetLufs = -26.0f;
+//
+// (6/12/2026, autor "avance nas suas sugestões") −26 → −23 LUFS, a
+// referência EBU R128: sobravam 6–12 dB até o teto de pico, e o teto
+// (kSeedPeakCeilingDb) continua decidindo nas seeds esparsas.
+inline constexpr float kSeedTargetLufs = -23.0f;
 
 // Teto do PICO depois da correção. É esta a régua que decide quanto se
 // pode elevar, e não um número fixo de dB — a primeira versão usava

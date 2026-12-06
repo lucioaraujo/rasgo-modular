@@ -22,17 +22,17 @@
   "MIXER",
   "pan1",
   [
-   "Stereo position of channel 1 (constant-power law).",
+   "Stereo position of channel 1 (constant-power law). Outside the STAGE's MANUAL, it is the channel's home; the dot on the knob's rim shows where it is now.",
    "",
    ""
   ],
   [
-   "Position stéréo du canal 1 (loi de puissance constante).",
+   "Position stéréo du canal 1 (loi de puissance constante). Hors du MANUAL de la SCÈNE, c’est la maison du canal ; le point sur le bord du bouton montre où il est maintenant.",
    "",
    ""
   ],
   [
-   "Posición estéreo del canal 1 (ley de potencia constante).",
+   "Posición estéreo del canal 1 (ley de potencia constante). Fuera del MANUAL del ESCENARIO, es la casa del canal; el punto en el borde de la perilla muestra dónde está ahora.",
    "",
    ""
   ]
@@ -98,17 +98,17 @@
   "MIXER",
   "pan2",
   [
-   "Stereo position of channel 2.",
+   "Stereo position of channel 2. Outside MANUAL, it is the home; the dot on the rim shows where it is now.",
    "",
    ""
   ],
   [
-   "Position stéréo du canal 2.",
+   "Position stéréo du canal 2. Hors du MANUAL, c’est la maison ; le point sur le bord montre où il est maintenant.",
    "",
    ""
   ],
   [
-   "Posición estéreo del canal 2.",
+   "Posición estéreo del canal 2. Fuera de MANUAL, es la casa; el punto en el borde muestra dónde está ahora.",
    "",
    ""
   ]
@@ -174,17 +174,17 @@
   "MIXER",
   "pan3",
   [
-   "Stereo position of channel 3.",
+   "Stereo position of channel 3. Outside MANUAL, it is the home; the dot on the rim shows where it is now.",
    "",
    ""
   ],
   [
-   "Position stéréo du canal 3.",
+   "Position stéréo du canal 3. Hors du MANUAL, c’est la maison ; le point sur le bord montre où il est maintenant.",
    "",
    ""
   ],
   [
-   "Posición estéreo del canal 3.",
+   "Posición estéreo del canal 3. Fuera de MANUAL, es la casa; el punto en el borde muestra dónde está ahora.",
    "",
    ""
   ]
@@ -250,17 +250,17 @@
   "MIXER",
   "pan4",
   [
-   "Stereo position of channel 4.",
+   "Stereo position of channel 4. Outside MANUAL, it is the home; the dot on the rim shows where it is now.",
    "",
    ""
   ],
   [
-   "Position stéréo du canal 4.",
+   "Position stéréo du canal 4. Hors du MANUAL, c’est la maison ; le point sur le bord montre où il est maintenant.",
    "",
    ""
   ],
   [
-   "Posición estéreo del canal 4.",
+   "Posición estéreo del canal 4. Fuera de MANUAL, es la casa; el punto en el borde muestra dónde está ahora.",
    "",
    ""
   ]

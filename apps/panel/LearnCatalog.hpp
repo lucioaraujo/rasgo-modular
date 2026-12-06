@@ -1634,10 +1634,15 @@ inline const LearnTable& learnTable() {
             {"gain3", {"Ganho do canal 3, em dB.", "", ""}},
             {"gain4", {"Ganho do canal 4, em dB.", "", ""}},
             {"pan1", {"Posição estéreo do canal 1 (lei de potência "
-                      "constante).", "", ""}},
-            {"pan2", {"Posição estéreo do canal 2.", "", ""}},
-            {"pan3", {"Posição estéreo do canal 3.", "", ""}},
-            {"pan4", {"Posição estéreo do canal 4.", "", ""}},
+                      "constante). Fora do MANUAL do PALCO, é a casa do "
+                      "canal; o ponto na borda do knob mostra onde ele "
+                      "está agora.", "", ""}},
+            {"pan2", {"Posição estéreo do canal 2. Fora do MANUAL, é a "
+                      "casa; o ponto na borda mostra o lugar de agora.", "", ""}},
+            {"pan3", {"Posição estéreo do canal 3. Fora do MANUAL, é a "
+                      "casa; o ponto na borda mostra o lugar de agora.", "", ""}},
+            {"pan4", {"Posição estéreo do canal 4. Fora do MANUAL, é a "
+                      "casa; o ponto na borda mostra o lugar de agora.", "", ""}},
             {"mute1", {"Silencia o canal 1 sem mexer no GAIN.", "", ""}},
             {"mute2", {"Silencia o canal 2.", "", ""}},
             {"mute3", {"Silencia o canal 3.", "", ""}},

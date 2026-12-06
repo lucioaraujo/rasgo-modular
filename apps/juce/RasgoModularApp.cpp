@@ -4136,6 +4136,29 @@ private:
                 g.setColour(familyColour(familyOfType(node.type())));
                 g.strokePath(arco, juce::PathStrokeType(std::max(1.3f, static_cast<float>(mmpx(ui::kArcWidth)))));
             }
+            // o lugar de AGORA do canal do MIXER, na borda do knob PAN
+            // (5/12/2026, autor: "faça o visor e o ponto nos knobs"): o
+            // ponteiro é a CASA, que a mão ajusta; o ponto anda com o palco e
+            // com as entradas P1–P4 (o PENDULUM), na cor do canal no visor.
+            // Some com o canal em silêncio ou parado na casa.
+            if (node.type() == "MIXER" && w.bind.size() == 4 && w.bind.rfind("pan", 0) == 0
+                && w.bind[3] >= '1' && w.bind[3] <= '4') {
+                const int ch = w.bind[3] - '1';
+                if (const auto* mx = dynamic_cast<const rasgo::modular::Mixer*>(&node);
+                    mx && mx->stageWeight(ch) > 0.0f) {
+                    const float p = juce::jlimit(-1.0f, 1.0f, mx->stagePosition(ch));
+                    const float ap = juce::degreesToRadians(-135.0f + 270.0f * (p + 1.0f) * 0.5f);
+                    if (std::fabs(ap - a) >= 0.05f) {
+                        const std::string famT = familyOfType(node.type());
+                        const juce::Colour traco = famT.empty() || famT == "OUT" ? kPrata : familyColour(famT);
+                        const juce::Colour cols[4] = {T.textPrimary, traco, T.warning, T.textSecondary};
+                        const float rp = static_cast<float>(r) + static_cast<float>(mmpx(1.5f));
+                        const float rd = std::max(1.6f, static_cast<float>(mmpx(0.55f)));
+                        g.setColour(cols[ch]);
+                        g.fillEllipse(c.x + std::sin(ap) * rp - rd, c.y - std::cos(ap) * rp - rd, 2 * rd, 2 * rd);
+                    }
+                }
+            }
             break;
         }
         case Widget::Kind::Slider: {
@@ -4767,12 +4790,23 @@ private:
                 // PALCO: o tempo desce; cada canal deixa o rastro do seu
                 // lugar (esquerda–direita); embaixo, o agora — o ponto cresce
                 // com o peso — e o traço do centro de gravidade (o móbile).
+                // (5/12/2026, autor: "preciso de uma referência da direção
+                // em que canal está tocando") a escala inteira do PAN, −1..+1
+                // — com as entradas P1–P4 (o PENDULUM) o canal passa do teto
+                // 0,55 do palco automático —, as bordas E/D e o número de
+                // cada canal sobre o ponto (era sem texto, 10/11)
                 const std::size_t nL = rasgo::ui::kLaneLen;
-                const float x0 = static_cast<float>(wx + 2), ww = static_cast<float>(dw - 4);
-                auto px = [&](float p) { return x0 + (juce::jlimit(-1.0f, 1.0f, p / 0.55f) * 0.5f + 0.5f) * ww; };
+                const float x0 = static_cast<float>(wx + 8), ww = static_cast<float>(dw - 16);
+                auto px = [&](float p) { return x0 + (juce::jlimit(-1.0f, 1.0f, p) * 0.5f + 0.5f) * ww; };
                 const float top = static_cast<float>(wy + 2), bot = static_cast<float>(wy + dh - 6);
                 g.setColour(T.line);
                 g.drawVerticalLine(static_cast<int>(px(0.0f)), top, bot + 4.0f);
+                g.setFont(juce::FontOptions(8.0f));
+                g.setColour(T.textSecondary);
+                g.drawText(u8(rasgo::panel::tr(rasgo::panel::strings::stageLeft, lang_)),
+                           wx + 2, wy + 2, 10, 9, juce::Justification::topLeft, false);
+                g.drawText(u8(rasgo::panel::tr(rasgo::panel::strings::stageRight, lang_)),
+                           wx + dw - 12, wy + 2, 10, 9, juce::Justification::topRight, false);
                 const juce::Colour cols[4] = {T.textPrimary, traco, T.warning, T.textSecondary};
                 const auto* mx = dynamic_cast<const rasgo::modular::Mixer*>(&node);
                 for (int c = 0; c < 4; ++c) {
@@ -4787,8 +4821,11 @@ private:
                     g.setColour(cols[c].withAlpha(0.6f));
                     g.strokePath(path, juce::PathStrokeType(1.0f));
                     const float r = 1.5f + 3.5f * juce::jlimit(0.0f, 1.0f, wgt);
+                    const float xx = px(sc.lane(static_cast<std::size_t>(c), nL - 1));
                     g.setColour(cols[c]);
-                    g.fillEllipse(px(sc.lane(static_cast<std::size_t>(c), nL - 1)) - r, bot - r, 2 * r, 2 * r);
+                    g.fillEllipse(xx - r, bot - r, 2 * r, 2 * r);
+                    g.drawText(juce::String(c + 1), juce::roundToInt(xx) - 5, juce::roundToInt(bot - r) - 10,
+                               10, 9, juce::Justification::centredBottom, false);
                 }
                 if (mx && node.parameterValue("stage") >= 0.5f) {
                     const float cx = px(mx->stageCentre());

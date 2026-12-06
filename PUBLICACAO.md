@@ -1,5 +1,13 @@
 # Rasgo Modular — prontidão para publicação
 
+## Release v0.1.17 — preparação (6 dez. 2026)
+
+Autor: "se tudo estiver bem pode publicar". Conferido antes: suíte 140/140,
+LV2 (100 plugins), auditoria de 83 seeds (5,2 % sem mudar o som, sem
+clipping), web na prova local ouvida pelo autor (seeds e MIXER/PALCO). O site
+fica na 0.1.16 até os pacotes serem baixados e abertos. VCV: a STRING mudou,
+2.1.3 depois.
+
 ## Release v0.1.16 — 1 dez. 2026 (publicada)
 
 Execução `46611899883`: o macOS foi cancelado por falta de máquina no GitHub e

@@ -78,7 +78,10 @@ perto de `resonance`=1.
   laço). **Plugue aqui:** `QUANTIZER.pitch`, `SEQUENCE.pitch`,
   `TURING.cv`.
 - **`DMP`** (controle) — soma ao knob `DAMP` (damping). **Plugue aqui:**
-  um `ENVELOPE` (a corda escurece na cauda), um LFO lento.
+  um `ENVELOPE` (a corda escurece na cauda), um LFO lento. A cada
+  pinçada a corda lê o `DMP` (e o `1V/O`) naquele instante: com um
+  `TURING.cv2` (pouco ganho no cabo), cada nota nasce com um abafamento
+  diferente, como a mão que não pinça duas vezes igual.
 
 ### Saída
 

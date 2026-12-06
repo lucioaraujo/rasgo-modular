@@ -1085,6 +1085,8 @@ SignalGraph* rw_web_grafo() { return g_grafo.get(); }
     X(learnCableHead) \
     X(inspRemove) \
     X(inspFeedback) \
+    X(stageLeft) \
+    X(stageRight) \
     X(openPatch) \
     X(builtOn) \
     X(rdModules) \

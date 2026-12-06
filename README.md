@@ -1,6 +1,12 @@
 # Rasgo Modular
 
-A **v0.1.16** (1 dez. 2026) é a atual. Muda o som de três módulos: a STRING
+A **v0.1.17** (6 dez. 2026) é a atual. As seeds dão a cada módulo o que ele
+precisa para soar, ou o deixam de fora, e abrem a −23 LUFS. O MIXER ganha o
+PALCO (cinco jeitos de mover os canais no estéreo), com visor e um ponto em
+cada PAN. A STRING lê a altura e o DMP no instante de cada pinçada. A mesma
+seed abre outro patch; os `.rmp` salvos não mudam.
+
+A **v0.1.16** (1 dez. 2026) foi a anterior. Muda o som de três módulos: a STRING
 (POS e DRIVE), a SPRING (TENS também muda a cor) e o RESONATOR (o ataque em IN
 vira maço); patches salvos que os usam soam diferente. Corrige textos do LEARN.
 
@@ -51,7 +57,7 @@ quatro idiomas.
 ![Rasgo Modular running: a three-row rack of modules, each with a gradient stripe in its family colour, silver knobs and the RASGO wordmark at the base, crossed by dozens of orange and blue cables](screenshots/rack-completo-2026-11-24.png)
 
 **Website:** [lucioaraujo.github.io/rasgo-modular](https://lucioaraujo.github.io/rasgo-modular/) ·
-**Download:** [v0.1.16 release](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16) ·
+**Download:** [v0.1.17 release](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17) ·
 **VCV Rack:** [rasgo-modular-vcv](https://github.com/lucioaraujo/rasgo-modular-vcv) (100 modules) ·
 **Contact:** **rasgo.instruments@gmail.com**
 
@@ -72,7 +78,7 @@ hand, or take it all apart and start from scratch. Every patch comes from a
 number, the seed, and the same number always brings back the same sound.
 
 **Authorship:** Lúcio Araújo · **Family:** [RASGO](https://rasgoinstruments.arquiviagem.net/) ·
-**Version:** v0.1.16 · **License:** GNU AGPL-3.0-or-later (see [`LICENSE`](LICENSE)
+**Version:** v0.1.17 · **License:** GNU AGPL-3.0-or-later (see [`LICENSE`](LICENSE)
 and [`CREDITS_AND_SOURCES.md`](CREDITS_AND_SOURCES.md)); the DSP modules
 (`src/dsp/`, `src/core/`) are also offered under GPL-3.0-or-later, for VCV Rack
 and Cardinal (see [`LICENSING.md`](LICENSING.md))
@@ -126,7 +132,7 @@ saved as `.rmp` files.
 
 ### Download
 
-[**v0.1.16 release**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16) —
+[**v0.1.17 release**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17) —
 Linux `.deb`, AppImage and `.tar.gz`, Windows `.exe` and portable `.zip`,
 macOS `.dmg`, all built and packaged by continuous integration. The
 **VST3/LV2 plugin** (the same instrument inside a DAW) has its own download in
@@ -176,7 +182,7 @@ cabos à mão ou desmontar tudo e começar do zero. Cada patch nasce de um
 número, a semente, e o mesmo número traz sempre o mesmo som.
 
 **Autoria:** Lúcio Araújo · **Família:** [RASGO](https://rasgoinstruments.arquiviagem.net/) ·
-**Versão:** v0.1.16 · **Licença:** GNU AGPL-3.0-or-later (ver [`LICENSE`](LICENSE)
+**Versão:** v0.1.17 · **Licença:** GNU AGPL-3.0-or-later (ver [`LICENSE`](LICENSE)
 e [`CREDITS_AND_SOURCES.md`](CREDITS_AND_SOURCES.md)); os módulos de DSP
 (`src/dsp/`, `src/core/`) também são oferecidos sob GPL-3.0-or-later, para o VCV
 Rack e o Cardinal (ver [`LICENSING.md`](LICENSING.md))
@@ -231,7 +237,7 @@ arquivos `.rmp`.
 
 ### Download
 
-[**Release v0.1.16**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16) —
+[**Release v0.1.17**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17) —
 Linux `.deb`, AppImage e `.tar.gz`; Windows `.exe` e `.zip` portátil; macOS
 `.dmg` — todos construídos e empacotados pela integração contínua. O
 **plugin VST3/LV2** (o mesmo instrumento dentro de uma DAW) tem download
@@ -281,7 +287,7 @@ patch naît d'un nombre, la graine, et le même nombre redonne toujours le même
 son.
 
 **Auteur :** Lúcio Araújo · **Famille :** [RASGO](https://rasgoinstruments.arquiviagem.net/) ·
-**Version :** v0.1.16 · **Licence :** GNU AGPL-3.0-or-later (voir [`LICENSE`](LICENSE)
+**Version :** v0.1.17 · **Licence :** GNU AGPL-3.0-or-later (voir [`LICENSE`](LICENSE)
 et [`CREDITS_AND_SOURCES.md`](CREDITS_AND_SOURCES.md)) ; les modules DSP
 (`src/dsp/`, `src/core/`) sont aussi proposés sous GPL-3.0-or-later, pour VCV
 Rack et Cardinal (voir [`LICENSING.md`](LICENSING.md))
@@ -339,7 +345,7 @@ sont enregistrés dans des fichiers `.rmp`.
 
 ### Téléchargement
 
-[**Version v0.1.16**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16) —
+[**Version v0.1.17**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17) —
 `.deb` pour Linux, `.exe` pour Windows, `.dmg` pour macOS, tous construits et
 empaquetés par l'intégration continue. Le **plugin VST3/LV2** (le même
 instrument dans une DAW) a son propre téléchargement dans la même version,
@@ -389,7 +395,7 @@ los cables a mano o desarmarlo todo y empezar de cero. Cada patch nace de un
 número, la semilla, y el mismo número trae siempre el mismo sonido.
 
 **Autoría:** Lúcio Araújo · **Familia:** [RASGO](https://rasgoinstruments.arquiviagem.net/) ·
-**Versión:** v0.1.16 · **Licencia:** GNU AGPL-3.0-or-later (ver [`LICENSE`](LICENSE)
+**Versión:** v0.1.17 · **Licencia:** GNU AGPL-3.0-or-later (ver [`LICENSE`](LICENSE)
 y [`CREDITS_AND_SOURCES.md`](CREDITS_AND_SOURCES.md)); los módulos de DSP
 (`src/dsp/`, `src/core/`) también se ofrecen bajo GPL-3.0-or-later, para VCV
 Rack y Cardinal (ver [`LICENSING.md`](LICENSING.md))
@@ -444,7 +450,7 @@ archivos `.rmp`.
 
 ### Descarga
 
-[**Versión v0.1.16**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.16) —
+[**Versión v0.1.17**](https://github.com/lucioaraujo/rasgo-modular/releases/tag/v0.1.17) —
 `.deb` para Linux, `.exe` para Windows, `.dmg` para macOS, todos construidos
 y empaquetados por la integración continua. El **plugin VST3/LV2** (el mismo
 instrumento dentro de una DAW) tiene descarga propia en la misma versión,

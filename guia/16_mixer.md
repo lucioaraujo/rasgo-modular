@@ -69,7 +69,9 @@ passando pelo centro sem esse "buraco" de volume.
 **CH1–CH4** (gain, slider, −60 a +12 dB) — o nível de cada canal.
 
 **PAN** (−1..1) — a posição estéreo de cada canal (lei de potência
-constante).
+constante). Fora do MANUAL do PALCO, é a **casa** do canal, o centro do
+movimento; o ponto colorido na borda do knob mostra onde o canal está
+agora (some com o canal em silêncio ou parado na casa).
 
 **MUTE** (chave) — silencia o canal sem mexer no `GAIN`.
 
@@ -101,9 +103,11 @@ mais pesado anda menos. Quando o palco pende para um lado, quem corrige é
 o leve, e o palco balança e assenta (cerca de 2,5 s). É uma regra de
 composição inspirada nos móbiles de Calder, não uma simulação física.
 
-O visor embaixo mostra o palco. O tempo desce, cada canal deixa o rastro
-do lugar, o ponto cresce com o peso, e o traço embaixo é o centro de
-gravidade.
+O visor no alto do módulo mostra o palco na escala inteira do PAN, da
+esquerda (E) à direita (D; L/R, G/D, I/D nas outras línguas). O tempo
+desce, cada canal deixa o rastro do lugar e termina num ponto com o seu
+número, que cresce com o peso; o traço embaixo é o centro de gravidade. Na
+borda de cada knob PAN, um ponto da mesma cor mostra o mesmo lugar (5/12/2026).
 
 ## Como cabear
 

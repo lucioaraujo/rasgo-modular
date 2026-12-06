@@ -7,6 +7,163 @@ pronto.
 
 ---
 
+## v0.1.17 — 2026-12-06
+
+> **English summary.** Seeds now give every module they place what it needs to
+> sound, or leave it out: in an audit of 83 seeds, the share of placed modules
+> that did not change the sound went from 32 % to 5.2 %, and seeds with no such
+> module from 4 to 46. Seeds open at −23 LUFS (was −26). The MIXER gains a
+> STAGE (five ways of moving the channels in the stereo field) with a display
+> and a live dot on each PAN knob. STRING reads its pitch and DAMP inputs at
+> the moment of each pluck. The same seed number now opens a different patch;
+> saved `.rmp` files are unchanged.
+
+- **Seeds: todo módulo do patch soa** (autor: "verifique se todos os módulos
+  estão funcionando", "melhore isso, em todas as saídas", "explore o potencial
+  dos módulos"). A poda antiga só olhava o grafo; agora `seedPatch` olha a
+  vida, saída a saída, com um mapa medido de cada módulo
+  (`apps/panel/SeedLife.hpp`, `SeedLifeMap.hpp`, gerado por
+  `.local-build/manual-ferramentas/vida_modulos.py` + `gerar_vida.py`):
+  - um módulo mudo é **reanimado** com o que já vive na seed: o FILTER filtra a
+    voz, o SCOPE e o LISTEN a ouvem, o KEY e o FRONTEIRA ouvem a melodia, o
+    TAP e o HARMONY seguem o CLOCK;
+  - porta que só age com um knob aberto **abre** quando o cabo chega: FM AMOUNT
+    0,05–0,25 (OSC, ADDITIVE, WAVETABLE, PLL), RING 0,2–0,7 (SHAPE), SIDE MIX
+    0,4–0,9 (DYNAMICS), SYNC (OSC, FUNCTION), LEVEL 0,3–0,7 no canal do VCA;
+  - o ACC do DRUM não recebe mais gatilho esparso (zerava os golpes); o
+    EXTERNAL do ACCENT abre quando a entrada ACCENT é usada;
+  - o que ainda assim não vive, ou entra numa porta que não muda nada do que
+    se ouve, sai do patch (cabos e modulações).
+- **Medida** (83 seeds, 30 s, tirar os cabos de cada módulo): módulos sem
+  mudar o som 32 % → 15 % (594 de 1847 → 241 de 1615); seeds sem nenhum 4 →
+  24; nas seeds grandes (22+ módulos) 40 % → 21 %. Nenhum clipping (pico 0,54
+  na saída, 0,89 no MIXER). O que sobra é sobretudo modulação fraca ou lenta.
+  SAMPLER, SWIRL e VCA4 deixaram de aparecer: antes só apareciam mortos.
+- **Testes:** `test_seed_life` (mapa confere com os módulos; régua de 12
+  seeds, teto 15 %, medida 13,6 %); `test_seed_quality` passa. Suíte: 140.
+- **Seeds, segunda rodada (5/12, autor: "avance"):** a vida olhava se o sinal
+  ENTRA num módulo; agora olha também, de trás pra frente a partir do
+  barramento, se o que SAI dele chega ao som. Uma corrente que termina numa
+  porta sem efeito (o RESET do ADDITIVE, um FM com FM AMOUNT em 0, o PAN de
+  um canal vazio do MIXER) sai inteira — na seed 4310417757982941984,
+  SCOPE→FORMANT→TAPE→INTERFERENCE→ADDITIVE.reset. O ACC do DRUM só fica
+  quando vem do ACCENT: uma CV bipolar (DRIFT, TURING) zerava os golpes
+  metade do tempo (seed 5927432802200630593, DRUM mudo). Medida cabo a cabo
+  em 40 seeds (`manual-ferramentas/ligacoes_inertes.py`,
+  `ligacoes_inertes_5dez.jsonl`): 187 de 903 ligações não mudavam o som.
+  Régua da vida 13,6 % → 11,1 % (teto baixou para 13 %); auditoria de 83
+  seeds (30 s): 15,0 % → 13,7 % (218 de 1590), sem clipping (pico 0,54). Ficam, para a escuta do autor, as modulações
+  fracas: reset no mesmo instante do clock (LOGIC, SEQUENCE, MARKOV), CV que
+  o QUANTIZER absorve (SCALE, TRANSPOSE, RANGE), o KICK do SPRING.
+- **Seeds, terceira rodada (6/12, autor "corrija os furos técnicos"; "faça
+  o 2b"):**
+  - a voz pelo SUB fica em ≥ 30 Hz (era 10 Hz na seed 3341217161504443168:
+    40 Hz ÷ 4) — SUBD 2 e, se preciso, a oitava de cima do OSC; o par de OSC
+    pelo SUB vira o intervalo para cima;
+  - passa-alta/banda do FILTER na voz com o corte a poucos harmônicos da
+    nota (≤ 6× a fundamental na alta, 12× na banda; a seed 3341 tinha 5 kHz
+    sobre um sub de 10 Hz e a voz sumia);
+  - mapa de vida: a CAPTURA do WAVETABLE sem GRAB não age; os cantos do
+    PLANAR só entram no OUT (X'/Y' são a posição); as entradas do SWITCH não
+    movem o STEP (lidos no DSP);
+  - portas fracas (2b): 24 entradas que, cortadas uma a uma em 53 seeds ×
+    30 s num módulo vivo, não mudaram o som em 2/3 ou mais das vezes (KICK
+    do SPRING, SCALE do QUANTIZER, resets de SEASON/TRIGSEQ/POLYGON/ARP/
+    BLEFE/PHRASE/TAP/STAGES, GATE e SLIDE do GLIDE, QUENCH do MAGNET, CATCH
+    do PREDATOR, NUDGE do ORBIT…) e 8 saídas de evento raro (COLLAPSE do
+    COHERENCE, CHANGED do KEY, CONJ do ORBIT, FLIP do PENDULUM, FAIL do
+    SUPPLY, ALIGN do ECLIPSE, MID/HIGH HIT do LISTEN) deixam de ser ligadas
+    (`ligacoes_inertes_6dez.jsonl`).
+  Auditoria de 83 seeds (30 s): 13,7 % → **9,5 %** de módulos sem mudar o
+  som (141 de 1490; 30 seeds sem nenhum); sem clipping; 94 tipos (o FUNCTION
+  saiu da amostra); 18,0 módulos por seed (era 19,2). Régua da vida 11,1 % →
+  9,9 %. O nível (MASTER) ficou como está: o alvo de −26 LUFS é decisão do
+  autor (`SeedBalance.hpp`).
+  Depois, das seeds do autor: o STAGES com LOOP desligado e sem cabo no
+  GATE passa a correr livre (o padrão do módulo; ficava parado para
+  sempre, seed 12181866691238665008); o GESTO do PLANAR sem CV em X/Y e
+  sem DRIFT não age; as demandas D2–D4 do SUPPLY (perto de zero) deixam de
+  ser ligadas.
+- **Seeds, quarta rodada (6/12, autor "avance nas suas sugestões"; "siga o
+  caminho 1"):**
+  - profundidade do passeio: um cabo novo só entra num módulo a no máximo
+    2 elos do que já soava (`kSeedMaxWalkDepth` = 3); cadeias longas
+    diluíam a modulação;
+  - nível inicial: o alvo do SeedBalance sobe de −26 para **−23 LUFS**
+    (EBU R128); o teto de pico de −6 dBFS continua valendo;
+  - FORM: as cópias de voz (STRING/MATTER) seguem o arco pela metade
+    (SEG 0,5) e não somem nos 30 s iniciais;
+  - portas fracas: LOAD do SUPPLY, RESET do ABACUS, TAP do TAP; saídas
+    raras: SURPRISE do COHERENCE, EOC/STEP do STAGES, CARRY do ABACUS,
+    CLOCK/LOCKED do TAP, SPEED do MOUSSE, DUSK do SEASON, BETRAYAL do BLEFE.
+  Auditoria de 83 seeds (30 s, antes das duas últimas saídas raras):
+  9,5 % → **6,8 %** de módulos sem mudar o som (98 de 1435; 6,0 % com a
+  régua deslocada pelos 3 dB de nível); 41 seeds sem nenhum (eram 30);
+  17,3 módulos por seed (máx. 30, era 34); sem clipping; RMS mediano
+  −28,2 → −25,2 dBFS (`auditoria_seeds_6dez_caminho1.jsonl`); régua da vida 8,3 % → 6,7 %.
+- **A corda (6/12, autor "faça o 1 com um pouco do 2"; "faça a sua
+  sugestão"):**
+  - STRING: FRQ (1V/O) e DMP são lidos também no instante de cada pinçada
+    — a nota nasce com a altura e o abafamento daquele momento (antes,
+    uma pinçada no meio do bloco usava os valores de até um bloco atrás);
+    o uso contínuo (ENVELOPE no DMP) segue igual;
+  - seeds: o canal do MIXER que recebe uma corda (direto ou pelo FORM),
+    fora a voz principal, ganha +8 dB até 0 dB — a corda pinçada tem fator
+    de crista de ~26 dB e sumia ao lado das outras vozes; o DAMPING das
+    cordas de apoio fica em 0,2–0,55 (era até 0,65–0,7);
+  - seeds: em ~60 % das que têm TURING no relógio, o CV2 do TURING entra
+    no DMP da corda com ganho 0,12 — cada nota com um abafamento; o DMP
+    sai da lista de entradas fracas.
+  Nas 26 seeds da auditoria com corda: cordas sem mudar o som 13 → 7,
+  módulos sem mudar o som 42 → 37 (de 519), sem clipping
+  (`auditoria_seeds_6dez_corda_dmp.jsonl`); régua da vida 6,7 % → 5,8 %.
+- **Seeds ouvidas pelo autor (6/12, noite):** quatro furos técnicos
+  - o passeio não liga no RESET do LOGIC (um gatilho mais rápido que a
+    divisão zerava a contagem; na seed 5556938585949004919 a cadeia
+    LOGIC→MARKOV→BLEFE→MATTER ficava parada e o MATTER mudo);
+  - SWITCH: em DIR 1→N, ou sem ADDR e sem CLOCK (ou no modo 3), só o A
+    passa — B/C/D deixam de contar como vivos;
+  - MULT: com o IN2 ligado, O3/O4 seguem o IN2 e o IN só chega a O1/O2;
+  - CV lento numa entrada de gatilho (SEASON; ORBIT e DRIFT contínuos) não
+    conta como ligação (YEAR no CLOCK do CELL, DIST no RESEED do CHAOS,
+    LIGHT no RESET do MARKOV).
+  8 seeds do autor: 5556938585949004919 de 5 módulos mortos para 0; o que
+  sobra é modulação fraca (−60 a −76 dB) e eventos raros. Régua da vida
+  5,3 %. Web atualizada na prova local.
+  Por fim (medida cabo a cabo filtrada, 30 seeds,
+  `ligacoes_inertes_6dez_filtro.jsonl`): o COMP do VERSUS entra nas saídas
+  raras, e um CV lento no TRANSPOSE/ROOT do QUANTIZER (que arredondam a
+  semitons) deixa de contar. **Auditoria final de 83 seeds:** 5,2 % de
+  módulos sem mudar o som (74 de 1433; eram 32 % antes de 5/12), 46 seeds
+  sem nenhum, sem clipping (pico máximo −5,7 dBFS), RMS mediano −25,2 dBFS
+  (`auditoria_seeds_6dez_final.jsonl`). Suíte 140/140, LV2 ok.
+- **MIXER: onde cada canal está agora** (5/12, autor: "preciso de uma
+  referência da direção em que canal está tocando em tempo real"; "faça o
+  visor e o ponto nos knobs"). App e web juntos:
+  - o visor do PALCO usa a escala inteira do PAN (−1..+1; era ±0,55, e o
+    PENDULUM levava o canal além da borda), com as bordas E/D (L/R, G/D, I/D
+    nas outras línguas, `stageLeft`/`stageRight` em `UiLanguage.hpp`) e o
+    número de cada canal sobre o ponto (era sem texto, 10/11);
+  - na borda de cada knob PAN, um ponto na cor do canal mostra o lugar de
+    agora (palco ou entradas P1–P4); o ponteiro continua a ser a CASA, que a
+    mão ajusta. O ponto some com o canal em silêncio ou parado na casa.
+  Conferido na prévia da página (Chrome isolado, seed 340530, PÊNDULO, pt e
+  en). O plugin VCV não leva o MIXER (o Rack tem o seu).
+  Textos (6/12, autor "avance nas correções"): o guia público do MIXER
+  (`website/guia/{pt,en,fr,es}/MIXER.md`) ganhou o palco (os cinco modos,
+  a casa, o móbile, o visor e o ponto), MODO/VELOC/ABERT, as entradas
+  P1–P4 e FRASE e um passo no "Experimente"; o guia técnico
+  (`guia/16_mixer.md`) descreve o visor atual (no alto, E/D, número) e o
+  ponto no PAN; a LEARN do PAN dos 4 canais diz casa + ponto nas 4 línguas
+  (`LearnCatalog.hpp`; `OUT.json` e `LearnWidgetI18n.hpp` com o mesmo
+  texto, à mão, sem rodar o `gerar.py`). `checar_guia.py` sem queixa do
+  MIXER; testes da LEARN passam.
+- **`SignalGraph`:** `disconnectParameterLinks`, `disconnectParameterLinksFrom`,
+  `parameterLinkCount`, `parameterLink` (leitura e remoção de modulações).
+- **A mesma seed abre outro patch.** Os `.rmp` salvos não mudam.
+
+---
+
 ## v0.1.16 — 2026-12-01
 
 > **English summary.** Sound changes in three modules, so saved patches that

@@ -39,6 +39,8 @@
 
 #include "core/SignalGraph.hpp"
 #include "panel/SeedGrammar.hpp"
+#include "panel/SeedLife.hpp"
+#include "panel/SeedLifeMap.hpp"
 
 #include <array>
 #include <cstdint>
@@ -132,6 +134,14 @@ inline SeedIdentity seedIdentity(std::uint64_t seed) {
 // (painel X11, CRUZA), nada muda: uma instância de cada, como antes.
 using SeedModuleFactory =
     std::function<std::unique_ptr<rasgo::modular::Signal>(const std::string&)>;
+// (6/12/2026) piso do SUB da voz: abaixo disto o OSC pelo SUB é infrassom
+inline constexpr float kSubFloorHz = 30.0f;
+// (6/12/2026, autor "avance nas suas sugestões") profundidade máxima do
+// passeio: um cabo novo só entra num módulo a no máximo (kSeedMaxWalkDepth−1)
+// elos do que já soava antes do passeio. Cadeias mais longas diluíam a
+// modulação até ela não mudar o som (medido: 24+ módulos, 13,9 % mortos).
+inline constexpr int kSeedMaxWalkDepth = 3;
+
 inline const char* const kSeedCopyPool[] = {"OSC", "VCA", "ENVELOPE", "LPG", "STRING", "MATTER"};
 
 // Gene Heisenberg (11/11/2026): −1 = não entra; senão o equilíbrio b ∈ [0,1).
@@ -375,6 +385,15 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
         setP(voiceNode, "pw", rng(0.25f, 0.75f));   // não vira trem de picos
         setP(voiceNode, "drift", rng(0.0f, 0.4f));
         setP(voiceNode, "sub_div", chance(0.4f) ? 4.0f : 2.0f);   // = a antiga chave SUB2
+        // (6/12/2026) a voz pelo SUB: um 40 Hz ÷ 4 = 10 Hz é infrassom, a
+        // voz some (seed 3341217161504443168). O sub fica em ≥ 30 Hz: primeiro
+        // divide por 2, depois sobe a oitava do OSC (sem novo sorteio)
+        if (std::string(voiceOutNm) == "sub") {
+            if (voiceHz / g.node(voiceNode).parameterValue("sub_div") < kSubFloorHz)
+                setP(voiceNode, "sub_div", 2.0f);
+            while (voiceHz / 2.0f < kSubFloorHz) voiceHz *= 2.0f;
+            setP(voiceNode, "freq", voiceHz);
+        }
         if (pIn(voiceNode, "pitch") >= 0)
             connectByName("QUANTIZER", "pitch", "OSC", "pitch");
     } else if (std::string(vc.mod) == "CHORD") {
@@ -494,6 +513,10 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                 const float v[3] = {0.5f, 2.0f, 1.5f};
                 factor = v[rnd() % 3];
             }
+            // pela saída SUB, o intervalo para baixo vira para cima (o sub
+            // do segundo OSC também fica em ≥ 30 Hz; SUBD dele = 2)
+            if (std::string(voiceOutNm) == "sub" && voiceHz * factor / 2.0f < kSubFloorHz)
+                factor = factor < 1.0f ? 1.0f / factor : factor * 2.0f;
             setP(o2, "freq", std::clamp(voiceHz * factor, 20.0f, 700.0f));
             setP(o2, "pw", rng(0.25f, 0.75f));
             setP(o2, "drift", rng(0.0f, 0.3f));
@@ -543,6 +566,17 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
             setP(bodyNode, "spread", rng(0.0f, 0.5f));
             setP(bodyNode, "drive", chance(0.3f) ? rng(0.1f, 0.6f) : 0.0f);
             bodyOut = pickS5("all", "all", "low", "center", "high");
+            // (6/12/2026) passa-alta ou banda muito acima da nota apaga a
+            // voz (seed 3341217161504443168: sub a 10 Hz numa passa-alta de
+            // 5 kHz). O corte fica a poucos harmônicos da fundamental.
+            const float f0 = voiceHz <= 0.0f ? 0.0f
+                : std::string(voiceOutNm) == "sub"
+                    ? voiceHz / g.node(voiceNode).parameterValue("sub_div") : voiceHz;
+            const bool hp = std::string(bodyOut) == "high", bp = std::string(bodyOut) == "center";
+            if (f0 > 0.0f && (hp || bp)) {
+                const float top = std::max(150.0f, f0 * (hp ? 6.0f : 12.0f));
+                if (g.node(bodyNode).parameterValue("cutoff") > top) setP(bodyNode, "cutoff", top);
+            }
         } else if (std::string(pr) == "SHAPE") {
             setP(bodyNode, "fold", rng(0.1f, 0.8f));
             setP(bodyNode, "symmetry", rng(-0.6f, 0.6f));
@@ -894,7 +928,9 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
             if (!sg->lpg) {
                 if (std::string(sg->mod) == "STRING") {
                     setP(sn, "decay", rng(0.5f, 0.9f));
-                    setP(sn, "damping", rng(0.2f, 0.65f));
+                    // (6/12/2026, autor "o 1 com um pouco do 2") 0,2–0,55:
+                    // acima disso a corda abafa e some no mix
+                    setP(sn, "damping", rng(0.2f, 0.55f));
                 } else {
                     setP(sn, "structure", rng(0.0f, 0.8f));
                     setP(sn, "brightness", rng(0.25f, 0.6f));
@@ -991,8 +1027,25 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
     // Recalculado a cada cabo (O(nós+cabos), microssegundos).
     std::vector<char> feeds = haveSink ? g.nodesFeeding(sink)
                                        : std::vector<char>(N, 1);
+    // distância (em cabos) de cada nó até o que já soava antes do passeio
+    const std::vector<char> walkBase = feeds;
+    std::vector<int> walkDepth(N, 0);
+    auto computeWalkDepth = [&]() {
+        std::fill(walkDepth.begin(), walkDepth.end(), 1 << 20);
+        std::vector<std::size_t> q;
+        for (std::size_t n = 0; n < N; ++n)
+            if (n < walkBase.size() && walkBase[n]) { walkDepth[n] = 0; q.push_back(n); }
+        for (std::size_t h = 0; h < q.size(); ++h)
+            for (std::size_t i = 0; i < g.cableCount(); ++i) {
+                const std::size_t t = g.cable(i).target().node, f = g.cable(i).source().node;
+                if (t == q[h] && f < N && walkDepth[f] > walkDepth[t] + 1) {
+                    walkDepth[f] = walkDepth[t] + 1; q.push_back(f);
+                }
+            }
+    };
     for (int c = 0; c < nCables; ++c) {
         if (haveSink) feeds = g.nodesFeeding(sink);
+        computeWalkDepth();
         // 1) escolhe uma classe de destino, depois um destino livre nela
         float dw[5] = {3.0f, 1.5f, 6.0f, 4.0f, 1.5f};
         // mais cedo prioriza gate/pitch/audio; mais tarde, mod
@@ -1012,6 +1065,13 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                 continue;
             if (cand.node < feeds.size() && !feeds[cand.node])
                 continue;   // destino não soa — cabo seria sem função
+            if (cand.node < N && walkDepth[cand.node] >= kSeedMaxWalkDepth - 1)
+                continue;   // longe demais da voz: a modulação se diluiria
+            // (6/12/2026, seed 5556938585949004919) o RESET do LOGIC fica
+            // fora do passeio: um gatilho mais rápido que a divisão zera a
+            // contagem e o DIV nunca sai — calava a cadeia inteira depois dele
+            if (typ(cand.node) == "LOGIC" && pIn(cand.node, "reset") == static_cast<int>(cand.port))
+                continue;
             if (cand.node < N && cand.port < inUsed[cand.node].size()
                 && !inUsed[cand.node][cand.port]) { d = cand; okD = true; }
         }
@@ -1665,7 +1725,8 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                     const bool isStr = typ(v) == "STRING";
                     const float reg = copies == 0 ? 0.5f : 2.0f;
                     setP(v, "freq", std::clamp(voiceHz * reg, 30.0f, 1200.0f));
-                    setP(v, "damping", 0.3f + 0.4f * w(75 + k));
+                    // (6/12/2026) a corda 0,2–0,55 (era 0,3–0,7); o MATTER como era
+                    setP(v, "damping", isStr ? 0.2f + 0.35f * w(75 + k) : 0.3f + 0.4f * w(75 + k));
                     if (!isStr) setP(v, "structure", 0.5f * w(80 + k));
                     const char* gate = kGate[static_cast<int>(w(85 + k) * 3.0f) % 3];
                     if (connectIds(ck, gate, v, isStr ? "pluck" : "strike")
@@ -1701,6 +1762,11 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                     const std::size_t s = sourceOf(mx, kCh[k], sp);
                     if (s >= N) continue;
                     freeIn2(mx, kCh[k]);
+                    // (6/12/2026) as cópias de voz seguem o arco pela metade:
+                    // com SEG 1 elas abriam até −11 dB abaixo, somados aos
+                    // −12/−16 dB do canal, e mal se ouviam nos 30 s iniciais
+                    if (typ(s) == "STRING" || typ(s) == "MATTER")
+                        setP(fo, (std::string("follow") + kCh[k][2]).c_str(), 0.5f);
                     if (connect({s, sp}, {fo, static_cast<std::size_t>(pIn(fo, kIn[k]))})
                         && connectIds(fo, kOut[k], mx, kCh[k])) ++layers;
                     else connect({s, sp}, {mx, static_cast<std::size_t>(pIn(mx, kCh[k]))});   // como era
@@ -1715,6 +1781,50 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                     }
                 }
             }
+        }
+    }
+
+    // ================ a corda no mix (6/12/2026, autor "faça o 1 com um
+    // pouco do 2") ===================================================
+    // A STRING pinçada tem fator de crista de ~26 dB (pico −11, RMS −37 a
+    // ganho 1): no mesmo ganho de canal das outras vozes, ela some. O canal
+    // que recebe uma corda — direto ou pelo FORM — ganha +8 dB, até 0 dB.
+    // A voz principal fica de fora: o SeedBalance já acerta o ch1.
+    if (hasT("MIXER")) {
+        const std::size_t mxS = firstT("MIXER");
+        auto srcInto = [&](std::size_t n, int port) -> std::size_t {
+            for (std::size_t i = 0; i < g.cableCount(); ++i)
+                if (g.cable(i).target().node == n && static_cast<int>(g.cable(i).target().port) == port)
+                    return g.cable(i).source().node;
+            return N;
+        };
+        static const char* kChS[4] = {"ch1", "ch2", "ch3", "ch4"};
+        for (int k = 0; k < 4; ++k) {
+            const int pi = pIn(mxS, kChS[k]);
+            if (pi < 0) continue;
+            std::size_t s = srcInto(mxS, pi);
+            if (s < N && typ(s) == "FORM") {
+                const std::string fin = std::string("in") + kChS[k][2];
+                const int fp = pIn(s, fin.c_str());
+                s = fp < 0 ? N : srcInto(s, fp);
+            }
+            if (s >= N || typ(s) != "STRING") continue;
+            // (6/12/2026, "faça a sua sugestão") o timbre de cada nota: o CV2
+            // do TURING (muda a cada passo) no DMP da corda, ±0,12 de
+            // abafamento — a corda lê o DMP na pinçada. Só com o TURING já
+            // no relógio, e em ~60 % das seeds: é escolha do patch.
+            if (hasT("TURING") && seedUnit(seedS, 400u + static_cast<std::uint64_t>(k)) < 0.6f) {
+                const std::size_t tu = firstT("TURING");
+                const int tclk = pIn(tu, "clock");
+                const int dm = pIn(s, "damp_mod");
+                if (tclk >= 0 && dm >= 0 && srcInto(tu, tclk) < N && srcInto(s, dm) >= N
+                    && connectIds(tu, "cv2", s, "damp_mod"))
+                    g.cable(g.cableCount() - 1).setGain(0.12f);
+            }
+            if (s == voiceNode) continue;
+            const std::string gk = std::string("gain") + kChS[k][2];
+            const float gv = g.node(mxS).parameterValue(gk);
+            setP(mxS, gk.c_str(), std::min(0.0f, gv + 8.0f));
         }
     }
 
@@ -1738,6 +1848,15 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
                 }
             }
             if (!cut) break;
+        }
+        // modulação num módulo que já não chega à saída (os cabos dele
+        // foram podados) também não tem função sonora
+        const std::vector<char> pf = g.nodesFeeding(sink);
+        for (std::size_t i = g.parameterLinkCount(); i-- > 0;) {
+            if (i >= g.parameterLinkCount()) continue;   // a remoção anterior levou mais de um
+            const ParameterLink l = g.parameterLink(i);
+            if (l.targetNode < pf.size() && !pf[l.targetNode])
+                g.disconnectParameterLinks(l.targetNode, l.parameterId);
         }
     }
 
@@ -1808,6 +1927,576 @@ inline void seedPatch(rasgo::modular::SignalGraph& g, std::uint64_t seed,
             setP(n, nm.c_str(), v);
         }
     }
+
+    // A VIDA roda DEPOIS do sorteio de parâmetros: as portas que dependem
+    // de um knob (FM AMOUNT, RING, LEVEL2…) são julgadas com o valor final.
+    // ================ VIDA: todo módulo do patch soa (4/12/2026) =======
+    // A auditoria de 83 seeds: 32 % dos módulos postos não mudavam o som —
+    // chegavam à saída pelo grafo, mas eram mudos (FILTER sem entrada, SCOPE
+    // sem ouvir nada, KEY sem notas), saíam por uma saída parada (o LOCK de
+    // um PLL sem referência) ou entravam numa porta que não age (PW de um
+    // OSC cujo pulso ninguém ouve). Autor: "melhore isso" e "explore o
+    // potencial dos módulos". Então, antes da poda, SAÍDA A SAÍDA, com o
+    // mapa medido de cada módulo (`SeedLife.hpp`, `SeedLifeMap.hpp`):
+    //   (1) três correções de papel (ACCENT externo, ACC do DRUM);
+    //   (2) REANIMAR: um módulo do patch cuja saída usada está parada recebe
+    //       o que a acorda, tirado do que já vive na seed — a voz, os
+    //       gatilhos do CLOCK, a altura do QUANTIZER, uma CV lenta;
+    //   (3) o que ainda assim não vive, ou entra numa porta que não muda
+    //       nenhuma saída usada, sai.
+    // Correntes próprias (300…), sem consumir `rnd()`.
+    if (haveSink) {
+        auto lu = [&](std::uint64_t k) { return seedUnit(seedS, 300 + k); };
+        std::uint64_t draw = 0;
+        auto cableInto = [&](std::size_t n, int port) -> long {
+            if (port < 0) return -1;
+            for (std::size_t i = 0; i < g.cableCount(); ++i)
+                if (g.cable(i).target().node == n
+                    && static_cast<int>(g.cable(i).target().port) == port)
+                    return static_cast<long>(i);
+            return -1;
+        };
+        auto drop = [&](std::size_t n, int pi) {
+            if (pi < 0) return;
+            g.disconnect(n, static_cast<std::size_t>(pi));
+            inUsed[n][static_cast<std::size_t>(pi)] = 0;
+        };
+        auto isBus = [&](std::size_t n) {
+            const std::string t = typ(n);
+            return t == "MIXER" || t == "MASTER" || t == "OUT";
+        };
+        // (1) papéis e portas que pedem um knob aberto (o FM só age com FM
+        // AMOUNT > 0, que o sorteio de parâmetros nunca mexe; o MOD do SHAPE
+        // só com RING > 0): o cabo que chega abre a porta, contido
+        for (std::size_t n = 0; n < N; ++n) {
+            const std::string t = typ(n);
+            if ((t == "OSC" || t == "ADDITIVE" || t == "WAVETABLE" || t == "PLL")
+                && cableInto(n, pIn(n, "fm")) >= 0 && g.node(n).parameterValue("fm_amount") <= 0.0f)
+                setP(n, "fm_amount", 0.05f + 0.2f * lu(draw++));
+            if (t == "SHAPE" && cableInto(n, pIn(n, "mod")) >= 0 && g.node(n).parameterValue("ring") <= 0.0f)
+                setP(n, "ring", 0.2f + 0.5f * lu(draw++));
+            if (t == "DYNAMICS" && cableInto(n, pIn(n, "side")) >= 0 && g.node(n).parameterValue("side_mix") <= 0.0f)
+                setP(n, "side_mix", 0.4f + 0.5f * lu(draw++));
+            if ((t == "OSC" || t == "FUNCTION") && cableInto(n, pIn(n, "sync")) >= 0
+                && g.node(n).parameterValue("sync_enable") < 0.5f)
+                setP(n, "sync_enable", 1.0f);
+            if (t == "VCA" || t == "VCA4")   // canal com sinal e sem CV: o nível abre
+                for (int k = 1; k <= (t == "VCA" ? 2 : 4); ++k) {
+                    const std::string c = std::to_string(k);
+                    if (cableInto(n, pIn(n, ("in" + c).c_str())) >= 0
+                        && cableInto(n, pIn(n, ("cv" + c).c_str())) < 0
+                        && g.node(n).parameterValue("level" + c) <= 0.0f)
+                        setP(n, ("level" + c).c_str(), 0.3f + 0.4f * lu(draw++));
+                }
+            if (t == "ACCENT" && cableInto(n, pIn(n, "accent")) >= 0
+                && g.node(n).parameterValue("external") <= 0.0f) {
+                setP(n, "external", 0.4f + 0.5f * lu(draw++));   // a entrada passa a contar
+            } else if (t == "DRUM") {
+                // ACC é o nível do golpe: um gatilho esparso zera os golpes
+                // que caem fora dele (a seed 9632931214563377924 ficava sem bumbo)
+                const long ci = cableInto(n, pIn(n, "accent"));
+                // — e uma CV bipolar (DRIFT, TURING) fica negativa metade do
+                // tempo e zera os golpes também (seed 5927432802200630593):
+                // o ACC só fica quando vem do ACCENT, feito pra isso
+                if (ci >= 0 && typ(g.cable(static_cast<std::size_t>(ci)).source().node) != "ACCENT")
+                    drop(n, pIn(n, "accent"));
+            }
+        }
+        // (6/12/2026) STAGES com o LOOP desligado só corre num GATE: sem
+        // cabo no GATE fica parado para sempre (seed 12181866691238665008,
+        // LOOP 0,47 do sorteio genérico). Sem gate, corre livre — o padrão
+        // do próprio módulo. Sem sorteio novo.
+        for (std::size_t n = 0; n < N; ++n)
+            if (typ(n) == "STAGES" && g.node(n).parameterValue("loop") < 0.5f
+                && cableInto(n, pIn(n, "gate")) < 0)
+                g.node(n).setParameter("loop", 1.0f);
+        // saídas vivas, nó a nó (ponto fixo)
+        std::vector<std::vector<char>> lo(N);
+        auto fedLive = [&](std::size_t n, int pi) {
+            const long ci = cableInto(n, pi);
+            if (ci < 0) return false;
+            const auto s = g.cable(static_cast<std::size_t>(ci)).source();
+            return s.port < lo[s.node].size() && lo[s.node][s.port];
+        };
+        auto driven = [&](std::size_t n) {
+            const std::string t = typ(n);
+            if (t == "VCA" || t == "VCA4") {
+                const int chans = t == "VCA" ? 2 : 4;
+                for (int k = 1; k <= chans; ++k) {
+                    const std::string c = std::to_string(k);
+                    if (fedLive(n, pIn(n, ("in" + c).c_str()))
+                        && (fedLive(n, pIn(n, ("cv" + c).c_str()))
+                            || g.node(n).parameterValue("level" + c) > 0.0f)) return true;
+                }
+                return t == "VCA4" && fedLive(n, pIn(n, "chain"));
+            }
+            const SeedLifeRule* r = seedLifeRule(t.c_str());
+            if (!r) return true;   // autônomo
+            for (const auto& alt : r->alt) {
+                if (!alt[0].input) break;
+                bool all = true;
+                for (const auto& need : alt) {
+                    if (!need.input) break;
+                    if (!fedLive(n, pIn(n, need.input))) { all = false; break; }
+                }
+                if (all) return true;
+            }
+            return false;
+        };
+        auto computeLive = [&]() {
+            for (std::size_t n = 0; n < N; ++n) lo[n].assign(g.node(n).outputCount(), 0);
+            for (bool grew = true; grew;) {
+                grew = false;
+                for (std::size_t n = 0; n < N; ++n) {
+                    const std::size_t no = lo[n].size();
+                    if (typ(n) == "VCA" || typ(n) == "VCA4") {   // canal a canal
+                        const bool four = typ(n) == "VCA4";
+                        bool any = four && fedLive(n, pIn(n, "chain"));
+                        for (int k = 1; k <= (four ? 4 : 2); ++k) {
+                            const std::string c = std::to_string(k);
+                            const bool on = fedLive(n, pIn(n, ("in" + c).c_str()))
+                                && (fedLive(n, pIn(n, ("cv" + c).c_str()))
+                                    || g.node(n).parameterValue("level" + c) > 0.0f);
+                            const int po = pOut(n, ("out" + c).c_str());
+                            if (on && po >= 0 && !lo[n][static_cast<std::size_t>(po)]) {
+                                lo[n][static_cast<std::size_t>(po)] = 1; grew = true;
+                            }
+                            any = any || on;
+                        }
+                        const int pm = pOut(n, four ? "mix" : "sum");
+                        if (any && pm >= 0 && !lo[n][static_cast<std::size_t>(pm)]) {
+                            lo[n][static_cast<std::size_t>(pm)] = 1; grew = true;
+                        }
+                        continue;
+                    }
+                    const SeedTypeMap* m = seedTypeMap(typ(n).c_str());
+                    const bool all = isBus(n) || !m || static_cast<std::size_t>(m->outputs) != no;
+                    const bool dv = all ? true : driven(n);
+                    // saídas que a medida conhece (já as viu vivas); uma saída
+                    // que ela nunca viu viva (precisa de duas entradas juntas
+                    // ou de um parâmetro) tem o benefício da dúvida
+                    std::uint32_t known = 0;
+                    if (!all) {
+                        known = m->alone;
+                        for (const auto& im : m->in) if (im.input) known |= im.wakes | im.mods;
+                    }
+                    const bool external = !all && seedLifeRule(typ(n).c_str())
+                        && !seedLifeRule(typ(n).c_str())->alt[0][0].input;
+                    for (std::size_t p = 0; p < no; ++p) {
+                        if (lo[n][p]) continue;
+                        bool v;
+                        if (all) v = isBus(n) || driven(n);
+                        else if (external) v = false;
+                        else if (!(known >> p & 1u)) {
+                            // a sonda nunca a viu viva: parada, salvo as saídas
+                            // que as funções da seed usam de propósito
+                            const std::string on = g.node(n).outputDescriptor(p).name, tn = typ(n);
+                            const bool role = (tn == "COHERENCE" && on == "collapse")
+                                || ((tn == "HARMONY" || tn == "SEASON") && on == "scale")
+                                || (tn == "INTERPRET" && (on == "pitch" || on == "phrase"));
+                            v = role && dv;
+                        }
+                        else {
+                            v = dv && (m->alone >> p & 1u);
+                            for (std::size_t i = 0; i < g.node(n).inputCount() && !v; ++i) {
+                                const SeedInMap* im = seedInMap(*m, g.node(n).inputDescriptor(i).name.c_str());
+                                if (!im || !fedLive(n, static_cast<int>(i))) continue;
+                                v = (im->wakes >> p & 1u) || (dv && (im->mods >> p & 1u));
+                            }
+                        }
+                        if (v) { lo[n][p] = 1; grew = true; }
+                    }
+                }
+            }
+        };
+        // saídas usadas: com cabo ou modulação saindo
+        auto usedMask = [&](std::size_t n) {
+            std::uint32_t u = 0;
+            for (std::size_t i = 0; i < g.cableCount(); ++i)
+                if (g.cable(i).source().node == n) u |= 1u << g.cable(i).source().port;
+            for (std::size_t i = 0; i < g.parameterLinkCount(); ++i)
+                if (g.parameterLink(i).sourceNode == n) u |= 1u << g.parameterLink(i).sourcePort;
+            return u;
+        };
+        auto liveMask = [&](std::size_t n) {
+            std::uint32_t u = 0;
+            for (std::size_t p = 0; p < lo[n].size(); ++p) if (lo[n][p]) u |= 1u << p;
+            return u;
+        };
+        // fontes vivas por tipo (A/G/P/C), preferindo as que já estão no
+        // patch (não traz módulo novo para reanimar outro)
+        auto pickSource = [&](char kind, std::size_t forNode) -> Port {
+            std::vector<char> wired(N, 0);
+            for (std::size_t i = 0; i < g.cableCount(); ++i) {
+                wired[g.cable(i).source().node] = 1;
+                wired[g.cable(i).target().node] = 1;
+            }
+            std::vector<Port> cand;
+            auto ok = [&](const Port& p) {
+                return p.node != forNode && p.port < lo[p.node].size() && lo[p.node][p.port]
+                    && (wired[p.node] || spine[p.node]) && !isBus(p.node);
+            };
+            auto addFrom = [&](const std::vector<Port>& v) { for (const Port& p : v) if (ok(p)) cand.push_back(p); };
+            auto addNamed = [&](const char* t, const char* o) {
+                if (!hasT(t)) return;
+                const int po = pOut(firstT(t), o);
+                if (po >= 0) { const Port p{firstT(t), static_cast<std::size_t>(po)}; if (ok(p)) cand.push_back(p); }
+            };
+            if (kind == 'A') {
+                // a voz da seed, crua (sem laço); o corpo só se não houver
+                const int vo = pOut(voiceNode, voiceOutNm), bo = pOut(bodyNode, bodyOut);
+                if (vo >= 0 && ok({voiceNode, static_cast<std::size_t>(vo)}))
+                    cand.push_back({voiceNode, static_cast<std::size_t>(vo)});
+                else if (bo >= 0 && ok({bodyNode, static_cast<std::size_t>(bo)}))
+                    cand.push_back({bodyNode, static_cast<std::size_t>(bo)});
+                if (cand.empty()) { addFrom(src[SEED_SRC_VOICE]); addFrom(src[SEED_SRC_BUS]); }
+            } else if (kind == 'G') {
+                for (const char* o : {"euclid", "accent", "clock"}) addNamed("CLOCK", o);
+                addNamed("QUANTIZER", "gate");
+            } else if (kind == 'P') {
+                addNamed("QUANTIZER", "pitch");
+                if (cand.empty()) addFrom(src[SEED_SRC_PITCH]);
+            } else {   // 'C': uma CV lenta viva; senão a DRIFT; senão a altura
+                addFrom(src[SEED_SRC_SLOW]);
+                if (cand.empty()) for (const char* o : {"a", "b", "c", "d"}) {
+                    if (!hasT("DRIFT") || firstT("DRIFT") == forNode) break;
+                    const int po = pOut(firstT("DRIFT"), o);
+                    if (po >= 0) cand.push_back({firstT("DRIFT"), static_cast<std::size_t>(po)});
+                }
+                if (cand.empty()) addFrom(src[SEED_SRC_PITCH]);
+            }
+            if (cand.empty()) return {N, 0};
+            return cand[static_cast<std::size_t>(lu(draw++) * static_cast<float>(cand.size())) % cand.size()];
+        };
+        auto feed = [&](std::size_t n, int pi, char kind) {
+            if (pi < 0) return false;
+            const Port s = pickSource(kind, n);
+            if (s.node >= N) return false;
+            drop(n, pi);
+            return connect(s, {n, static_cast<std::size_t>(pi)});
+        };
+        // (2) reanimar
+        for (int round = 0; round < 6; ++round) {
+            computeLive();
+            const std::vector<char> pf = g.nodesFeeding(sink);
+            bool changed = false;
+            for (std::size_t n = 0; n < N; ++n) {
+                if (isBus(n) || n >= pf.size() || !pf[n]) continue;
+                const std::uint32_t used = usedMask(n), dead = used & ~liveMask(n);
+                if (!used || !dead) continue;
+                const std::string t = typ(n);
+                // a) alimentação mínima, se ainda não tem
+                if (!driven(n)) {
+                    if (t == "VCA" || t == "VCA4") {
+                        bool fixed = false;
+                        const int chans = t == "VCA" ? 2 : 4;
+                        for (int k = 1; k <= chans && !fixed; ++k)
+                            if (fedLive(n, pIn(n, ("in" + std::to_string(k)).c_str()))) {
+                                setP(n, ("level" + std::to_string(k)).c_str(), 0.4f + 0.4f * lu(draw++));
+                                fixed = true;
+                            }
+                        if (!fixed && feed(n, pIn(n, "in1"), 'A')) {
+                            setP(n, "level1", 0.4f + 0.4f * lu(draw++));
+                            fixed = true;
+                        }
+                        changed = changed || fixed;
+                        continue;
+                    }
+                    const SeedLifeRule* r = seedLifeRule(t.c_str());
+                    if (r && r->alt[0][0].input) {
+                        // a alternativa que pede menos cabos novos
+                        int best = -1, bestMissing = 99;
+                        for (int a = 0; a < 6 && r->alt[a][0].input; ++a) {
+                            int missing = 0;
+                            for (const auto& need : r->alt[a]) {
+                                if (!need.input) break;
+                                if (!fedLive(n, pIn(n, need.input))) ++missing;
+                            }
+                            if (missing < bestMissing) { bestMissing = missing; best = a; }
+                        }
+                        bool all = best >= 0;
+                        for (int k = 0; all && k < 4 && r->alt[best][k].input; ++k) {
+                            const auto& need = r->alt[best][k];
+                            if (fedLive(n, pIn(n, need.input))) continue;
+                            all = feed(n, pIn(n, need.input), need.kind);
+                        }
+                        changed = changed || all;
+                        continue;
+                    }
+                }
+                // b) uma saída usada e parada: a entrada que a acorda
+                const SeedTypeMap* m = seedTypeMap(t.c_str());
+                if (!m) continue;
+                for (std::size_t p = 0; p < 32; ++p) {
+                    if (!(dead >> p & 1u)) continue;
+                    for (std::size_t i = 0; i < g.node(n).inputCount(); ++i) {
+                        const SeedInMap* im = seedInMap(*m, g.node(n).inputDescriptor(i).name.c_str());
+                        if (!im || !(im->wakes >> p & 1u) || im->wakeKind == '-') continue;
+                        if (fedLive(n, static_cast<int>(i))) continue;
+                        // entrada de gatilho recebe gatilho, de altura recebe
+                        // altura — a sonda anota a primeira fonte que acorda,
+                        // e um ruído de áudio no NEXT do FORM o fazia trocar
+                        // de seção a cada amostra
+                        const auto& dsc = g.node(n).inputDescriptor(i);
+                        char kind = im->wakeKind;
+                        if (seedIsGateName(dsc.name) || dsc.unit == "gate" || dsc.unit == "trig"
+                            || dsc.name == "next" || dsc.name == "tap" || dsc.name == "advance") kind = 'G';
+                        else if (dsc.name == "pitch" || dsc.unit == "v/oct") kind = 'P';
+                        if (feed(n, static_cast<int>(i), kind)) { changed = true; break; }
+                    }
+                }
+            }
+            if (!changed) break;
+        }
+        // saídas que CHEGAM ao som (de trás pra frente, a partir do
+        // barramento): a vida acima olha se o sinal entra num módulo; isto
+        // olha se o que sai dele vai dar em algum lugar. Uma corrente que
+        // termina numa porta sem efeito (o RESET do ADDITIVE, o FM com FM
+        // AMOUNT em 0) é toda ela muda — medido cabo a cabo em 40 seeds
+        // (manual-ferramentas/ligacoes_inertes_5dez.jsonl).
+        std::vector<std::uint32_t> eff(N, 0);
+        auto isSink = [&](std::size_t n) { return isBus(n) || typ(n) == "NOTE-OUT"; };
+        // saídas de `d` que a entrada `i` pode mudar
+        auto inEffect = [&](std::size_t d, std::size_t i) -> std::uint32_t {
+            const std::string t = typ(d), in = g.node(d).inputDescriptor(i).name;
+            if (t == "VCA" || t == "VCA4") {
+                if (in.size() == 3 && (in.rfind("in", 0) == 0 || in.rfind("cv", 0) == 0)) {
+                    std::uint32_t e = 0;
+                    const int po = pOut(d, ("out" + in.substr(2)).c_str());
+                    const int pm = pOut(d, t == "VCA4" ? "mix" : "sum");
+                    if (po >= 0) e |= 1u << po;
+                    if (pm >= 0) e |= 1u << pm;
+                    return e ? e : ~0u;
+                }
+                return ~0u;
+            }
+            const SeedTypeMap* m = seedTypeMap(t.c_str());
+            if (!m || static_cast<std::size_t>(m->outputs) != g.node(d).outputCount()) return ~0u;
+            const SeedInMap* im = seedInMap(*m, in.c_str());
+            if (!im) return ~0u;
+            // portas que só um knob abre
+            if (in == "fm" && (t == "OSC" || t == "ADDITIVE" || t == "WAVETABLE" || t == "PLL"))
+                return g.node(d).parameterValue("fm_amount") > 0.0f ? ~0u : 0u;
+            if (in == "sync" && (t == "OSC" || t == "FUNCTION"))
+                return g.node(d).parameterValue("sync_enable") > 0.0f ? ~0u : 0u;
+            if ((t == "ADDITIVE" && in == "reset") || (t == "INTERFERENCE" && in == "ratio_cv")) return 0u;
+            // (6/12/2026, decisão do autor "faça o 2b") portas que quase não
+            // agem: cortadas uma a uma em 53 seeds × 30 s, num módulo vivo,
+            // ficaram abaixo de −60 dB em 2/3 ou mais das vezes — ou se
+            // repetiram mudas nas rodadas de 5/12 (GLIDE, MAGNET, PREDATOR…)
+            // (manual-ferramentas/ligacoes_inertes_6dez.jsonl)
+            static const char* const kWeakIn[][2] = {
+                {"SPRING", "kick"}, {"SEASON", "reset"}, {"TRIGSEQ", "reset"},
+                {"LADDER", "res_mod"}, {"INTERPRET", "character"},
+                {"QUANTIZER", "scale_cv"},
+                {"ADDITIVE", "tension"}, {"ACCENT", "accent"}, {"POLYGON", "reset"},
+                {"ARP", "reset"}, {"BLEFE", "reset"}, {"BUDGET", "g1"},
+                {"GLIDE", "gate"}, {"GLIDE", "slide"}, {"MAGNET", "quench"},
+                {"PREDATOR", "catch"}, {"ORBIT", "nudge"}, {"PHRASE", "reset"},
+                {"TAP", "reset"}, {"STAGES", "reset"}, {"MEMORY", "pitch_mod"},
+                {"MEMORY", "position_mod"}, {"FORMANT", "mod"},
+                // (6/12/2026, caminho 1) sem efeito em ≥ 2/3 das medidas
+                // cabo a cabo: LOAD do SUPPLY 4/5, RESET do ABACUS 2/3, TAP
+                // do TAP 6/8 (sem toque regular ele não trava)
+                {"SUPPLY", "load"}, {"ABACUS", "reset"}, {"TAP", "tap"}};
+            for (const auto& w : kWeakIn)
+                if (t == w[0] && in == w[1]) return 0u;
+            // (6/12/2026, lido no DSP) a CAPTURA do WAVETABLE só grava na
+            // borda do GRAB; os cantos do PLANAR só entram no OUT (X'/Y' são
+            // a posição); as entradas do SWITCH não movem o STEP
+            if (t == "WAVETABLE" && in == "capture")
+                return fedLive(d, pIn(d, "grab")) ? ~0u : 0u;
+            // o GESTO do PLANAR grava o caminho do ponto: sem CV em X/Y e
+            // sem DRIFT, o ponto está parado e o gesto gravado também
+            // (seed 12181866691238665008)
+            if (t == "PLANAR" && in == "gesture" && !fedLive(d, pIn(d, "x"))
+                && !fedLive(d, pIn(d, "y")) && g.node(d).parameterValue("drift") <= 0.0f)
+                return 0u;
+            const bool sigIn = in == "a" || in == "b" || in == "c" || in == "d";
+            if (t == "PLANAR" && sigIn) {
+                const int po = pOut(d, "out");
+                return po >= 0 ? 1u << po : ~0u;
+            }
+            if (t == "SWITCH" && sigIn) {
+                const int ps = pOut(d, "step");
+                const std::uint32_t moved = ps >= 0 ? ~(1u << ps) : ~0u;
+                // (6/12/2026, seed 5556938585949004919, lido no DSP) em DIR
+                // 1→N só o A entra; sem ADDR e sem CLOCK (ou no modo 3) o
+                // passo fica no 1 e só o A passa — B/C/D ficavam mudos
+                if (in != "a") {
+                    if (g.node(d).parameterValue("dir") >= 0.5f) return 0u;
+                    const bool walks = fedLive(d, pIn(d, "addr"))
+                        || (fedLive(d, pIn(d, "clock"))
+                            && std::lround(g.node(d).parameterValue("mode")) != 3);
+                    if (!walks) return 0u;
+                }
+                return moved;
+            }
+            // (6/12/2026, lido no DSP) MULT: com o IN2 ligado, O3/O4 seguem
+            // o IN2 e o IN só chega a O1/O2 (o mapa de vida via o IN2 mudo)
+            if (t == "MULT" && (in == "in" || in == "in2")) {
+                const bool dual = cableInto(d, pIn(d, "in2")) >= 0;
+                if (in == "in2") return 0xcu;
+                return dual ? 0x3u : 0xfu;
+            }
+            // a sonda mede uma entrada por vez com o módulo sozinho: só vale
+            // quando as saídas que importam já viviam sozinhas (o GATE do
+            // ENVELOPE só muda o OUT junto com o IN)
+            if (eff[d] & ~m->alone) return ~0u;
+            const std::uint32_t e = im->wakes | im->mods;
+            return e ? e : ~0u;   // nunca visto agir: precisa de outra entrada
+        };
+        // (6/12/2026, "faça o 2b") saídas de evento raro: em 30 s quase
+        // nunca disparam, e o que elas alimentam fica parado (mesma medida)
+        auto rareOut = [&](std::size_t n, std::size_t p) {
+            static const char* const kRare[][2] = {
+                {"COHERENCE", "collapse"}, {"KEY", "changed"}, {"LISTEN", "mid_hit"},
+                {"LISTEN", "high_hit"}, {"ORBIT", "conj"}, {"PENDULUM", "flip"},
+                {"SUPPLY", "fail"}, {"ECLIPSE", "align"},
+                // as demandas D2–D4 do SUPPLY ficam perto de zero (pico
+                // 0,002 na seed 17198495436922140657; 5 de 6 mudas)
+                {"SUPPLY", "d2"}, {"SUPPLY", "d3"}, {"SUPPLY", "d4"},
+                // (6/12/2026, caminho 1) sem efeito em ≥ 2/3 das medidas:
+                // SURPRISE do COHERENCE 7/9, EOC/STEP do STAGES 4/4, CARRY
+                // do ABACUS 2/3, CLOCK/LOCKED do TAP 6/8, SPEED do MOUSSE 2/2
+                {"COHERENCE", "surprise"}, {"STAGES", "eoc"}, {"STAGES", "step"},
+                {"ABACUS", "carry"}, {"TAP", "clock"}, {"TAP", "locked"},
+                {"MOUSSE", "speed"},
+                // DUSK do SEASON (uma vez por "dia") e BETRAYAL do BLEFE: num
+                // RESET ou CAPTURE, 0 de efeito em 30 s nas duas medidas
+                {"SEASON", "dusk"}, {"BLEFE", "betrayal"},
+                // COMP do VERSUS: 2/2 sem efeito (6/12, medida filtrada)
+                {"VERSUS", "comp"}};
+            const std::string t = typ(n), o = g.node(n).outputDescriptor(p).name;
+            for (const auto& r : kRare)
+                if (t == r[0] && o == r[1]) return true;
+            return false;
+        };
+        auto cableEffective = [&](std::size_t i) {
+            const auto d = g.cable(i).target();
+            const auto sp = g.cable(i).source();
+            if (!isSink(d.node) && rareOut(sp.node, sp.port)) return false;
+            // (6/12/2026, seeds 16102328880794266965, 6059198466281118000,
+            // 4905687566578630568) CV lento numa entrada de GATILHO: o SEASON
+            // (dia de minutos), o ORBIT e o DRIFT contínuos quase não cruzam o
+            // limiar em 30 s — YEAR no CLOCK do CELL, DIST no RESEED do CHAOS,
+            // LIGHT no RESET do MARKOV deixavam o destino parado
+            if (!isSink(d.node)) {
+                const std::string du = g.node(d.node).inputDescriptor(d.port).unit;
+                const std::string st = typ(sp.node);
+                const auto& so = g.node(sp.node).outputDescriptor(sp.port);
+                const bool slow = st == "SEASON"
+                    || ((st == "ORBIT" || st == "DRIFT") && so.unit.empty() && so.name != "event");
+                if ((du == "trig" || du == "gate") && slow) return false;
+                // ... e no TRANSPOSE/ROOT do QUANTIZER, que arredondam a
+                // semitons: a deriva lenta e pequena vira zero (YEAR 2/2)
+                const std::string dn = g.node(d.node).inputDescriptor(d.port).name;
+                if (slow && typ(d.node) == "QUANTIZER" && (dn == "transpose" || dn == "root_cv"))
+                    return false;
+            }
+            if (typ(d.node) == "MIXER") {
+                // o PAN de um canal vazio não move nada
+                const std::string in = g.node(d.node).inputDescriptor(d.port).name;
+                if (in.rfind("pan", 0) == 0) return fedLive(d.node, pIn(d.node, ("ch" + in.substr(3)).c_str()));
+            }
+            return isSink(d.node) || (inEffect(d.node, d.port) & eff[d.node]) != 0;
+        };
+        auto computeEff = [&]() {
+            std::fill(eff.begin(), eff.end(), 0u);
+            for (bool grew = true; grew;) {
+                grew = false;
+                for (std::size_t i = 0; i < g.cableCount(); ++i) {
+                    const auto s = g.cable(i).source();
+                    const std::uint32_t b = 1u << s.port;
+                    if (!(eff[s.node] & b) && cableEffective(i)) { eff[s.node] |= b; grew = true; }
+                }
+                for (std::size_t i = 0; i < g.parameterLinkCount(); ++i) {
+                    const ParameterLink& l = g.parameterLink(i);
+                    const std::uint32_t b = 1u << l.sourcePort;
+                    if (!(eff[l.sourceNode] & b) && (eff[l.targetNode] || isSink(l.targetNode))) {
+                        eff[l.sourceNode] |= b; grew = true;
+                    }
+                }
+            }
+        };
+        // (3) poda pela vida: fonte parada, porta inerte, modulação sem alvo,
+        // e ligação que não chega ao som
+        for (std::size_t guard = 0; guard < 512; ++guard) {
+            computeLive();
+            computeEff();
+            bool cut = false;
+            for (std::size_t i = g.cableCount(); i-- > 0 && !cut;) {
+                const auto s = g.cable(i).source(), d = g.cable(i).target();
+                bool useless = !(s.port < lo[s.node].size() && lo[s.node][s.port])
+                    || !cableEffective(i);
+                if (!useless && (typ(d.node) == "VCA" || typ(d.node) == "VCA4")) {
+                    const std::string in = g.node(d.node).inputDescriptor(d.port).name;
+                    if (in.rfind("cv", 0) == 0 && in.size() == 3
+                        && !fedLive(d.node, pIn(d.node, ("in" + in.substr(2)).c_str())))
+                        useless = true;   // CV de um canal sem sinal
+                } else if (!useless && !isBus(d.node)) {
+                    // a entrada muda alguma saída usada do destino?
+                    const SeedTypeMap* m = seedTypeMap(typ(d.node).c_str());
+                    if (m && static_cast<std::size_t>(m->outputs) == g.node(d.node).outputCount()) {
+                        // só quando a medida sabe: a entrada muda ALGUMA saída
+                        // (não é caso de parâmetro), nenhuma das usadas, e
+                        // todas as usadas estavam VIVAS na medida de base —
+                        // senão a sonda (uma entrada por vez) não viu o efeito
+                        // dela (o GATE do ENVELOPE só muda o OUT junto com IN)
+                        const SeedInMap* im = seedInMap(*m, g.node(d.node).inputDescriptor(d.port).name.c_str());
+                        const std::uint32_t used = usedMask(d.node);
+                        if (im && used && (im->wakes | im->mods) && !(used & ~m->alone)
+                            && !((im->wakes | im->mods) & used)) useless = true;
+                    }
+                }
+                if (useless) { drop(d.node, static_cast<int>(d.port)); cut = true; }
+            }
+            for (std::size_t i = g.parameterLinkCount(); i-- > 0 && !cut;) {
+                const ParameterLink l = g.parameterLink(i);   // cópia: o vetor muda abaixo
+                const bool srcDead = !(l.sourcePort < lo[l.sourceNode].size() && lo[l.sourceNode][l.sourcePort]);
+                const bool tgtDead = (!liveMask(l.targetNode) || !eff[l.targetNode]) && !isSink(l.targetNode);
+                const bool pwInert = typ(l.targetNode) == "OSC" && l.parameterId == "pw"
+                    && pOut(l.targetNode, "pulse") >= 0
+                    && !(usedMask(l.targetNode) >> pOut(l.targetNode, "pulse") & 1u);
+                if (srcDead) { g.disconnectParameterLinksFrom(l.sourceNode, l.sourcePort); cut = true; }
+                else if (tgtDead || pwInert) { g.disconnectParameterLinks(l.targetNode, l.parameterId); cut = true; }
+            }
+            if (!cut) break;
+        }
+    }
+
+    // ================ poda de novo, depois da VIDA ==================
+    // O passeio e a DRIFT já são restritos ao subgrafo audível; isto
+    // varre os cabos de MONTAGEM que ficaram órfãos — ex.: quando a voz
+    // é ruído e nenhum oscilador consome a altura, `CLOCK→QUANTIZER` e
+    // `TURING→QUANTIZER` não têm pra onde ir. Remover um cabo pode secar
+    // outro (era o único elo audível de um ramo), então repete até
+    // estabilizar (limitado pelo nº de cabos).
+    if (haveSink) {
+        for (std::size_t guard = 0; guard <= g.cableCount() + 1; ++guard) {
+            const std::vector<char> pf = g.nodesFeeding(sink);
+            bool cut = false;
+            for (std::size_t i = g.cableCount(); i-- > 0;) {
+                const auto& cb = g.cable(i);
+                if (cb.target().node < pf.size() && !pf[cb.target().node]) {
+                    g.disconnect(cb.target().node, cb.target().port);
+                    cut = true;
+                    break;
+                }
+            }
+            if (!cut) break;
+        }
+        // modulação num módulo que já não chega à saída (os cabos dele
+        // foram podados) também não tem função sonora
+        const std::vector<char> pf = g.nodesFeeding(sink);
+        for (std::size_t i = g.parameterLinkCount(); i-- > 0;) {
+            if (i >= g.parameterLinkCount()) continue;   // a remoção anterior levou mais de um
+            const ParameterLink l = g.parameterLink(i);
+            if (l.targetNode < pf.size() && !pf[l.targetNode])
+                g.disconnectParameterLinks(l.targetNode, l.parameterId);
+        }
+    }
+
 }
 
 }  // namespace rasgo::panel

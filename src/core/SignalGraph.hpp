@@ -4,6 +4,7 @@
 #include "Graph.hpp"  // AudioBlock, PortDescriptor, PortKind, Parameter, ParameterDescriptor
 #include "Panel.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <functional>
@@ -499,6 +500,43 @@ public:
         followers_.clear();
         prepared_ = false;
     }
+
+    // Remove os links de parâmetro que chegam a `targetNode` (só os de
+    // `parameterId`, ou todos se vazio) ou que partem de `sourceNode`.
+    // Consumidor: a VIDA de `seedPatch` (4/12/2026) — uma modulação num
+    // módulo mudo, ou num parâmetro que não age, não tem função sonora.
+    // Devolve quantos removeu. Requer novo prepare() antes de process().
+    std::size_t disconnectParameterLinks(const std::size_t targetNode,
+                                         const std::string& parameterId = {}) {
+        const auto before = parameterLinks_.size();
+        parameterLinks_.erase(
+            std::remove_if(parameterLinks_.begin(), parameterLinks_.end(),
+                           [&](const ParameterLink& l) {
+                               return l.targetNode == targetNode
+                                   && (parameterId.empty() || l.parameterId == parameterId);
+                           }),
+            parameterLinks_.end());
+        if (parameterLinks_.size() != before) prepared_ = false;
+        return before - parameterLinks_.size();
+    }
+    // `sourcePort` = SIZE_MAX: todas as saídas do nó.
+    std::size_t disconnectParameterLinksFrom(const std::size_t sourceNode,
+                                             const std::size_t sourcePort = static_cast<std::size_t>(-1)) {
+        const auto before = parameterLinks_.size();
+        parameterLinks_.erase(
+            std::remove_if(parameterLinks_.begin(), parameterLinks_.end(),
+                           [&](const ParameterLink& l) {
+                               return l.sourceNode == sourceNode
+                                   && (sourcePort == static_cast<std::size_t>(-1)
+                                       || l.sourcePort == sourcePort);
+                           }),
+            parameterLinks_.end());
+        if (parameterLinks_.size() != before) prepared_ = false;
+        return before - parameterLinks_.size();
+    }
+    // Leitura dos links de parâmetro (front-ends e a VIDA da seed).
+    std::size_t parameterLinkCount() const noexcept { return parameterLinks_.size(); }
+    const ParameterLink& parameterLink(const std::size_t i) const { return parameterLinks_.at(i); }
 
     // Atualiza o VALOR DE INTENÇÃO (o knob) de um parâmetro: se ele tem
     // modulação (link de parâmetro ou follower de qualidade), a `base` da

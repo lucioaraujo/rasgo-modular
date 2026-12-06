@@ -42,7 +42,7 @@ if (APPLE)
 endif()
 
 # `C` além de `CXX`: o JUCE compila fontes C nos seus módulos.
-project(RasgoModularPrototype VERSION 0.1.16 LANGUAGES C CXX)
+project(RasgoModularPrototype VERSION 0.1.17 LANGUAGES C CXX)
 set(RASGO_MODULAR_VERSION_LABEL "${PROJECT_VERSION}")
 
 # MSVC: /bigobj em todos os alvos. O catálogo (LEARN nos 4 idiomas, 88
@@ -576,6 +576,11 @@ if(BUILD_TESTING)
     target_include_directories(rasgo_modular_seed_quality_tests PRIVATE src apps)
     target_compile_options(rasgo_modular_seed_quality_tests PRIVATE ${rasgo_modular_warnings})
     add_test(NAME rasgo_modular_seed_quality_tests COMMAND rasgo_modular_seed_quality_tests)
+    add_executable(rasgo_modular_seed_life_tests tests/test_seed_life.cpp)
+    target_include_directories(rasgo_modular_seed_life_tests PRIVATE src apps)
+    target_compile_options(rasgo_modular_seed_life_tests PRIVATE ${rasgo_modular_warnings})
+    add_test(NAME rasgo_modular_seed_life_tests COMMAND rasgo_modular_seed_life_tests)
+    set_tests_properties(rasgo_modular_seed_life_tests PROPERTIES TIMEOUT 900)
 
     add_executable(rasgo_modular_declick_tests tests/test_declick.cpp)
     target_include_directories(rasgo_modular_declick_tests PRIVATE src apps)
