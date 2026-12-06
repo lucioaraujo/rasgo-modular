@@ -1,7 +1,8 @@
 /* Rasgo Modular — identidade própria do instrumento.
    A paleta é EXTRAÍDA do app real (`apps/juce/RasgoModularApp.cpp`,
    struct Tokens — os mesmos valores do painel X11): fundo verde-azulado
-   quase preto, superfície fria, laranja como acento único e vermelho
+   quase preto, superfície fria, prata como acento único (o laranja saiu
+   do app em 27/11/2026 e do site em 6/12/2026, pedido do autor) e vermelho
    reservado pra aviso/ruptura. Não compartilha a paleta do portal geral
    nem a âmbar/madeira do Antitotem — cada instrumento mantém identidade
    visual própria (WEBSITES.md §3, GOVERNANCA_E_TRANSVERSALIDADE.md §10).
@@ -26,7 +27,7 @@
   --line: #485060;          /* Tokens::line */
   --ink: #e0e4ec;           /* Tokens::textPrimary */
   --muted: #8890a0;         /* Tokens::textSecondary */
-  --accent: #ff9d4c;        /* Tokens::accent */
+  --accent: #d8dde6;        /* Tokens::accent — o prata: o laranja saiu do app (27/11) e do site (6/12) */
   --warning: #ff6b5b;       /* Tokens::warning */
   --cable-ctrl: #5cb0d4;    /* frio = controle, como no rack */
 }
@@ -100,7 +101,7 @@ a:hover { color: var(--warning); }
   color: var(--ink);
   font: 700 1.05rem "DejaVu Sans Mono", monospace; letter-spacing: .12em;
 }
-.brand:hover { color: var(--warning); }
+.brand:hover { color: var(--ink); }   /* o vermelho fica só para aviso */
 .brand:hover span { color: var(--ink); }
 
 .header-nav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
@@ -350,7 +351,7 @@ footer p { max-width: 46rem; }
 /* Contato oficial. Linha própria e separada porque tem função diferente
    do resto do rodapé: as outras linhas informam, esta é acionável — é
    por onde chega um relato de defeito ou uma questão de licença. O link
-   fica em `--accent` (8,6:1 sobre o fundo) e o texto em `--muted`
+   fica em `--accent` (12,9:1 sobre o fundo) e o texto em `--muted`
    (5,5:1), ambos acima de AA. */
 footer .contato { margin-top: 1.1rem; }
 
