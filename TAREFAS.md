@@ -470,6 +470,13 @@ pelo `git log` e pela conversa.
   push → tag → CI → abrir anexos → commit do site (play, guias MIXER,
   modulos, estado/seo 0.1.17) → VCV 2.1.3 (STRING). Fora do commit:
   `dossies/propostas_paineis/`.
+  **v0.1.17 e VCV 2.1.3 PUBLICADOS (6/12):** `537489f` + tag (CI
+  47687644743, 9 anexos conferidos), site `e7eea93` no ar (página de tocar
+  v0.1.17, MIXER/PALCO, módulos, manual); VCV `e21e8c1` + tag v2.1.3 (CI
+  47691808033, 4 `.vcvplugin`). Ponto de retomada: escuta do autor na
+  v0.1.17; sobra do caminho 1 é modulação fraca (−46 a −76 dB) e eventos
+  lentos (SEASON, ECLIPSE) — forma, não defeito. Fora do commit:
+  `dossies/propostas_paineis/`.
   **MIXER, referência do PAN em tempo real (5/12, autor "faça o visor e o
   ponto nos knobs"):** visor do PALCO com escala −1..+1, E/D e número do
   canal; ponto do lugar de agora na borda de cada knob PAN. App e web
