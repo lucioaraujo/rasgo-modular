@@ -262,8 +262,8 @@ th { color: var(--muted); font: 700 .72rem "DejaVu Sans Mono", monospace; letter
    numa barra só; no computador ela acompanha a rolagem, logo abaixo do
    cabeçalho (o `top` vem do script, que mede o cabeçalho) */
 .guia-menu {
-  display: grid; grid-template-columns: 1fr 19rem; gap: .7rem 1.2rem;
-  align-items: end; margin: 0 0 2.5rem; padding: .8rem 0;
+  display: grid; grid-template-columns: 1fr; gap: .7rem;
+  align-items: center; margin: 0 0 2.5rem; padding: .8rem 0;
   background: var(--ground); border-bottom: 1px solid var(--line);
   /* o fundo vai de borda a borda da janela, sobre as seções escuras */
   box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax);
@@ -273,13 +273,16 @@ th { color: var(--muted); font: 700 .72rem "DejaVu Sans Mono", monospace; letter
   .guia-menu { position: sticky; top: 5.6rem; z-index: 5; }
   .modulo, section[id^="fam-"] { scroll-margin-top: 12rem; }
 }
+/* a busca numa linha só, abaixo das famílias (que assim não quebram) */
+.busca-modulos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
+.busca-modulos[hidden] { display: none; }
 .busca-modulos label {
-  display: block; margin-bottom: .35rem; color: var(--muted);
+  display: block; margin: 0; color: var(--muted);
   font: 700 .7rem "DejaVu Sans Mono", monospace; letter-spacing: .06em;
   text-transform: uppercase;
 }
 .busca-modulos input {
-  box-sizing: border-box; width: 100%; padding: .5rem .7rem;
+  box-sizing: border-box; flex: 0 1 22rem; min-width: 12rem; padding: .45rem .7rem;
   background: var(--recessed); color: var(--ink);
   border: 1px solid var(--line); border-radius: 0;
   font: 400 .95rem "DejaVu Sans", sans-serif;
@@ -287,7 +290,7 @@ th { color: var(--muted); font: 700 .72rem "DejaVu Sans Mono", monospace; letter
 .busca-modulos input::placeholder { color: var(--muted); }
 .busca-modulos input:focus { outline: none; border-color: var(--accent); }
 .busca-status {
-  min-height: 1.1em; margin: .3rem 0 0; color: var(--muted);
+  margin: 0; color: var(--muted);
   font: 400 .75rem "DejaVu Sans Mono", monospace;
 }
 .familia-lista {

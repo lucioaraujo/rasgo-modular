@@ -477,6 +477,12 @@ pelo `git log` e pela conversa.
   v0.1.17; sobra do caminho 1 é modulação fraca (−46 a −76 dB) e eventos
   lentos (SEASON, ECLIPSE) — forma, não defeito. Fora do commit:
   `dossies/propostas_paineis/`.
+  **Site (6/12, noite):** manual do MIXER com o PALCO no exercício
+  (`6cfb5ac`); **menu do Guia dos módulos** (`29a666e`, autor "avance"):
+  famílias que abrem a lista dos nomes + busca por nome/função, barra fixa no
+  computador, `?q=` na URL (`website/assets/busca-modulos.js`, gerado por
+  `gerar_modulos.py`). No ar. Ideia em aberto: a mesma busca no menu das
+  outras páginas. Este registro ainda não foi enviado (só local).
   **MIXER, referência do PAN em tempo real (5/12, autor "faça o visor e o
   ponto nos knobs"):** visor do PALCO com escala −1..+1, E/D e número do
   canal; ponto do lugar de agora na borda de cada knob PAN. App e web

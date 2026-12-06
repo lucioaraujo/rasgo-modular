@@ -450,6 +450,12 @@ def html_tecnico(codigo, tipo, familia, tec):
     L.append("    </details>")
     return L
 
+# nomes antigos ou do painel que alguém pode digitar na busca (6/12/2026,
+# autor: "escrevo um módulo que existe, mas ela me retorna que nenhum")
+APELIDOS = {"SIGNAL-IN": "AUDIO-IN audioin", "VERSUS": "COMPARADOR",
+            "CUTUP": "CUT-UP", "MIXER": "PALCO"}
+
+
 def chave_busca(*textos):
     """Texto de busca (6/12/2026, autor: "falta no site um campo de busca de
     módulo"): minúsculo e sem acento, para "relogio" achar "relógio"."""
@@ -555,7 +561,7 @@ def pagina(codigo, dados, familias, marca):
             didatico = ler_verbete(codigo, mod["tipo"])
             manual = ("manual/%s%s.html" % (mod["tipo"], "" if codigo == "pt" else "-" + codigo)
                       if mod["tipo"] in MANUAL else "")
-            busca = chave_busca(mod["tipo"], fam["familia"],
+            busca = chave_busca(mod["tipo"], APELIDOS.get(mod["tipo"], ""), fam["familia"],
                                 " ".join(didatico["O que é"]) if didatico else "",
                                 verbete[0] if verbete else "")
             L.append('  <article class="modulo" id="mod-%s" data-busca="%s"%s>'

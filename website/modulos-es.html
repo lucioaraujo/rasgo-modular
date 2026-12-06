@@ -916,7 +916,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-SIGNAL-IN" data-busca="signal-in source signal-in trae el mundo de fuera al patch. recibe el sonido de la entrada de audio del ordenador, como un microfono u otro instrumento, y las notas de un teclado o controlador midi, y lo convierte todo en senales que los demas modulos entienden. la entrada del mundo — audio en vivo alsa + midi en un solo adaptador; voz monofonica last-note con salidas pitch/gate/vel/cc, y el reloj midi clk/run/rst para seguir una daw.">
+  <article class="modulo" id="mod-SIGNAL-IN" data-busca="signal-in audio-in audioin source signal-in trae el mundo de fuera al patch. recibe el sonido de la entrada de audio del ordenador, como un microfono u otro instrumento, y las notas de un teclado o controlador midi, y lo convierte todo en senales que los demas modulos entienden. la entrada del mundo — audio en vivo alsa + midi en un solo adaptador; voz monofonica last-note con salidas pitch/gate/vel/cc, y el reloj midi clk/run/rst para seguir una daw.">
     <h3>SIGNAL-IN</h3>
     <figure class="painel"><img src="assets/modulos/SIGNAL-IN.webp" alt="Panel del módulo SIGNAL-IN" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -4506,7 +4506,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-VERSUS" data-busca="versus decision versus mezcla dos senales con polaridad y decide cuando la mezcla pasa de un umbral. los mandos a y b tienen el cero en el centro: hacia la derecha la entrada suma, hacia la izquierda entra invertida. la salida comp es un gate que queda alto mientras la mezcla esta por encima del umbral. el umbral como acontecimiento — mezcla dos senales con el cero en el centro sumar, oponer, anular y convierte la relacion entre ellas en un gate con histeresis.">
+  <article class="modulo" id="mod-VERSUS" data-busca="versus comparador decision versus mezcla dos senales con polaridad y decide cuando la mezcla pasa de un umbral. los mandos a y b tienen el cero en el centro: hacia la derecha la entrada suma, hacia la izquierda entra invertida. la salida comp es un gate que queda alto mientras la mezcla esta por encima del umbral. el umbral como acontecimiento — mezcla dos senales con el cero en el centro sumar, oponer, anular y convierte la relacion entre ellas en un gate con histeresis.">
     <h3>VERSUS</h3>
     <figure class="painel"><img src="assets/modulos/VERSUS.webp" alt="Panel del módulo VERSUS" width="95" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5577,7 +5577,7 @@
       <p class="nota">En la aplicación y el navegador, las señales corren en la escala interna de Rasgo. Las tensiones son las del plugin de VCV Rack, según las convenciones de Eurorack: audio a ±5 V y CV en la escala 1 = 5 V (cada salida tiene su rango), gate y trigger de 0 a 10 V, afinación en 1 V/oct.</p>
     </details>
   </article>
-  <article class="modulo" id="mod-CUTUP" data-busca="cutup space cutup recorta el propio sonido del patch a tempo. guarda los ultimos cuatro segundos y, cuando se lo llama, hace un gesto de montaje sobre los ultimos tiempos del reloj: un tartamudeo, una rafaga barajada, una repeticion microscopica o un silencio. el recorte del navalha sobre el sonido en vivo — stut, burst, micro y gap sobre los ultimos tiempos del reloj, con bordes sin clic.">
+  <article class="modulo" id="mod-CUTUP" data-busca="cutup cut-up space cutup recorta el propio sonido del patch a tempo. guarda los ultimos cuatro segundos y, cuando se lo llama, hace un gesto de montaje sobre los ultimos tiempos del reloj: un tartamudeo, una rafaga barajada, una repeticion microscopica o un silencio. el recorte del navalha sobre el sonido en vivo — stut, burst, micro y gap sobre los ultimos tiempos del reloj, con bordes sin clic.">
     <h3>CUTUP</h3>
     <figure class="painel"><img src="assets/modulos/CUTUP.webp" alt="Panel del módulo CUTUP" width="119" height="300" loading="lazy" /></figure>
     <h4>Qué es</h4>
@@ -5675,7 +5675,7 @@
 </section>
 <section class="section section-dark" id="fam-OUT">
   <h2>OUT <small>5 módulos</small></h2>
-  <article class="modulo" id="mod-MIXER" data-busca="mixer out mixer junta hasta cuatro sonidos en una salida estereo. cada canal tiene su volumen, su posicion entre los altavoces izquierdo y derecho, y un interruptor para silenciarlo. es por el que las voces del patch llegan al master y de ahi a sus oidos. mezclador de 4 canales — nivel deslizador , paneo y mute por canal, mas una salida general, y el escenario: trayectos de paneo equilibrados por un movil que pesa el sonido de cada canal." data-manual="manual/MIXER-es.html">
+  <article class="modulo" id="mod-MIXER" data-busca="mixer palco out mixer junta hasta cuatro sonidos en una salida estereo. cada canal tiene su volumen, su posicion entre los altavoces izquierdo y derecho, y un interruptor para silenciarlo. es por el que las voces del patch llegan al master y de ahi a sus oidos. mezclador de 4 canales — nivel deslizador , paneo y mute por canal, mas una salida general, y el escenario: trayectos de paneo equilibrados por un movil que pesa el sonido de cada canal." data-manual="manual/MIXER-es.html">
     <h3>MIXER</h3>
     <figure class="painel"><img src="assets/modulos/MIXER.webp" alt="Panel del módulo MIXER" width="214" height="300" loading="lazy" /></figure>
     <p class="pagina-modulo"><a href="manual/MIXER-es.html">Página del módulo, con un patch para escuchar →</a></p>

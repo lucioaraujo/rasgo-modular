@@ -24,23 +24,54 @@
   }
 
   function filtrar() {
-    var q = norm(campo.value).replace(/[^a-z0-9 -]+/g, " ").trim();
-    var palavras = q ? q.split(" ") : [];
+    var q = norm(campo.value);
+    // o nome inteiro sem hífen nem espaço ("cut-up", "signal in", "vca 4")
+    var junto = q.replace(/[^a-z0-9]+/g, "");
+    var palavras = q.replace(/[^a-z0-9]+/g, " ").trim();
+    palavras = palavras ? palavras.split(" ") : [];
     cartoes.forEach(function (c) {
-      var nome = norm(c.id.replace(/^mod-/, ""));
+      var nome = norm(c.id.replace(/^mod-/, "")).replace(/[^a-z0-9]+/g, "");
       // pelo começo das palavras: "eco" acha "ecos", não "começo"
-      var texto = " " + c.getAttribute("data-busca").replace(/[^a-z0-9]+/g, " ");
-      c.hidden = palavras.length > 0 && !palavras.every(function (p) {
-        return nome.indexOf(p) === 0 || texto.indexOf(" " + p) >= 0;
-      });
+      var bruto = c.getAttribute("data-busca");
+      var texto = " " + bruto.replace(/[^a-z0-9]+/g, " ");
+      var compacto = " " + bruto.replace(/[^a-z0-9 ]+/g, "");
+      c.hidden = palavras.length > 0 && !(nome.indexOf(junto) === 0
+        || compacto.indexOf(" " + junto) >= 0
+        || palavras.every(function (p) { return texto.indexOf(" " + p) >= 0; }));
     });
     secoes.forEach(function (s) {
       s.hidden = !s.querySelector("article.modulo:not([hidden])");
     });
     var n = visiveis().length;
+    // (6/12/2026, autor: "a busca não está funcionando") com a página já
+    // rolada, os cartões filtrados ficavam acima da tela e parecia que nada
+    // acontecia: leva o primeiro resultado para logo abaixo da barra
+    // depois do novo layout (a âncora de rolagem do navegador mexe nele)
+    if (palavras.length && n) requestAnimationFrame(function () { mostrarPrimeiro(); setTimeout(mostrarPrimeiro, 120); });
     if (!palavras.length) status.textContent = "";
     else if (!n) status.textContent = caixa.getAttribute("data-nada");
     else status.textContent = caixa.getAttribute("data-n").replace("%d", n).replace("%d", total);
+  }
+
+  function mostrarPrimeiro() {
+    if (!norm(campo.value)) return;   // a busca foi limpa nesse meio-tempo
+    var menu = document.querySelector(".guia-menu");
+    var sec = secoes.filter(function (x) { return !x.hidden; })[0];
+    if (!menu || !sec) return;
+    var fixo = getComputedStyle(menu).position === "sticky";
+    var acima = fixo ? menu.getBoundingClientRect().bottom + 8 : 8;
+    var topo = sec.getBoundingClientRect().top;
+    if (!fixo) {
+      // no celular a barra não acompanha: a caixa de busca sobe para o alto
+      // da tela (continua à vista enquanto se digita) e os resultados vêm
+      // logo abaixo dela; só rola se o resultado está fora da tela
+      if (topo > 0 && topo < innerHeight - 80) return;
+      var cx = campo.getBoundingClientRect().top - 8;
+      window.scrollTo({ top: scrollY + cx, behavior: "instant" });
+      return;
+    }
+    if (Math.abs(topo - acima) < 4) return;
+    window.scrollTo({ top: scrollY + topo - acima, behavior: "instant" });
   }
 
   function abrir() {
