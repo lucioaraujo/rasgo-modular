@@ -8,7 +8,8 @@ Fedora e Ubuntu, e a release com os nove anexos. Baixados e conferidos: `.deb`,
 dependência faltando; zips de Windows e macOS com 0.1.17. A janela do app não
 foi aberta aqui (o autor ouvia a prova). Windows e macOS não foram abertos por
 ninguém. Site virado para a 0.1.17 (página de tocar, guias do MIXER,
-módulos, manual). VCV 2.1.3 no mesmo dia.
+módulos, manual). VCV 2.1.3 no mesmo dia. O autor instalou a v0.1.17 no
+computador dele (Linux) na mesma noite: "está funcionando muito bem".
 
 ## Release v0.1.17 — preparação (6 dez. 2026)
 

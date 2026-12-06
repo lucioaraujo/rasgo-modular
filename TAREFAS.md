@@ -489,6 +489,11 @@ pelo `git log` e pela conversa.
   inclusive o logo (`607915f`, autor: "ficou bom"). Sobra: a captura da
   página inicial ainda mostra o app antigo (cabos laranja) — trocar quando
   houver foto nova.
+  Depois (6–7/12): foto nova do rack na v0.1.17, cabeçalho numa linha e o
+  quadro de ajuste de cabo aberto (`fcc57d9`, `0f42328`); busca nas outras
+  páginas: o autor disse que não precisa. O autor instalou a v0.1.17 e
+  ela funciona bem; vídeo dele (OBS, app em francês) com descrição em 4
+  línguas para o YouTube.
   **MIXER, referência do PAN em tempo real (5/12, autor "faça o visor e o
   ponto nos knobs"):** visor do PALCO com escala −1..+1, E/D e número do
   canal; ponto do lugar de agora na borda de cada knob PAN. App e web
