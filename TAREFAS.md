@@ -482,7 +482,13 @@ pelo `git log` e pela conversa.
   famílias que abrem a lista dos nomes + busca por nome/função, barra fixa no
   computador, `?q=` na URL (`website/assets/busca-modulos.js`, gerado por
   `gerar_modulos.py`). No ar. Ideia em aberto: a mesma busca no menu das
-  outras páginas. Este registro ainda não foi enviado (só local).
+  outras páginas. Depois, a pedido do autor (6/12, noite): famílias numa
+  linha e busca embaixo, apelidos e nomes genéricos nas 4 línguas
+  (filtro → FILTER, eco → SPACE…), o nome digitado vem primeiro na linha
+  de resultados (`14d9a52`, `9b275aa`); **site em prata** como o app,
+  inclusive o logo (`607915f`, autor: "ficou bom"). Sobra: a captura da
+  página inicial ainda mostra o app antigo (cabos laranja) — trocar quando
+  houver foto nova.
   **MIXER, referência do PAN em tempo real (5/12, autor "faça o visor e o
   ponto nos knobs"):** visor do PALCO com escala −1..+1, E/D e número do
   canal; ponto do lugar de agora na borda de cada knob PAN. App e web
