@@ -1,7 +1,8 @@
 // Busca de módulos da página Módulos (6/12/2026, autor: "falta no site um
 // campo de busca de módulo"). Filtra os cartões enquanto se digita, pelo nome
 // e pelo que o módulo faz (o `data-busca` que gerar_modulos.py escreve, já
-// minúsculo e sem acento). Enter com um só resultado abre a página dele.
+// minúsculo e sem acento). Os resultados aparecem em ordem numa linha abaixo
+// da caixa, com o nome digitado primeiro; Enter abre o primeiro.
 // `modulos.html?q=string` abre já filtrado. Sem script, a lista fica inteira.
 (function () {
   var caixa = document.querySelector(".busca-modulos");
@@ -23,65 +24,126 @@
     return cartoes.filter(function (c) { return !c.hidden; });
   }
 
+  // a linha de resultados, em ordem, logo abaixo da caixa (6/12/2026,
+  // autor: "deveria aparecer como primeira opção o que eu digitei")
+  var sugestoes = document.createElement("div");
+  sugestoes.className = "busca-sugestoes";
+  sugestoes.hidden = true;
+  caixa.parentNode.insertBefore(sugestoes, caixa.nextSibling);
+  var ordem = [];
+
+  function nomeDe(c) { return c.id.replace(/^mod-/, ""); }
+
   function filtrar() {
     var q = norm(campo.value);
     // o nome inteiro sem hífen nem espaço ("cut-up", "signal in", "vca 4")
     var junto = q.replace(/[^a-z0-9]+/g, "");
     var palavras = q.replace(/[^a-z0-9]+/g, " ").trim();
     palavras = palavras ? palavras.split(" ") : [];
+    var exato = [], prefixo = [], citam = [];
     cartoes.forEach(function (c) {
-      var nome = norm(c.id.replace(/^mod-/, "")).replace(/[^a-z0-9]+/g, "");
+      if (!palavras.length) { c.hidden = false; return; }
+      var nomes = c.getAttribute("data-nomes").split(" ");
       // pelo começo das palavras: "eco" acha "ecos", não "começo"
       var bruto = c.getAttribute("data-busca");
       var texto = " " + bruto.replace(/[^a-z0-9]+/g, " ");
       var compacto = " " + bruto.replace(/[^a-z0-9 ]+/g, "");
-      c.hidden = palavras.length > 0 && !(nome.indexOf(junto) === 0
-        || compacto.indexOf(" " + junto) >= 0
-        || palavras.every(function (p) { return texto.indexOf(" " + p) >= 0; }));
+      if (nomes.indexOf(junto) >= 0) exato.push(c);
+      else if (nomes.some(function (n) { return n.indexOf(junto) === 0; })) prefixo.push(c);
+      else if (compacto.indexOf(" " + junto) >= 0
+               || palavras.every(function (p) { return texto.indexOf(" " + p) >= 0; })) {
+        // onde a palavra aparece primeiro: "O FILTER é um filtro…" vem antes
+        // de quem só a cita no fim do texto
+        c._pos = Math.min.apply(null, palavras.map(function (p) {
+          var k = texto.indexOf(" " + p); return k < 0 ? 1e9 : k;
+        }));
+        citam.push(c);
+      }
+      else { c.hidden = true; return; }
+      c.hidden = false;
     });
+    // o nome digitado primeiro; depois os nomes que começam assim (os mais
+    // curtos antes); por fim os que só citam a palavra, quem a diz mais cedo
+    // no texto antes
+    prefixo.sort(function (a, b) { return nomeDe(a).length - nomeDe(b).length; });
+    citam.sort(function (a, b) { return a._pos - b._pos; });
+    ordem = palavras.length ? exato.concat(prefixo, citam) : [];
     secoes.forEach(function (s) {
       s.hidden = !s.querySelector("article.modulo:not([hidden])");
     });
-    var n = visiveis().length;
-    // (6/12/2026, autor: "a busca não está funcionando") com a página já
-    // rolada, os cartões filtrados ficavam acima da tela e parecia que nada
-    // acontecia: leva o primeiro resultado para logo abaixo da barra
-    // depois do novo layout (a âncora de rolagem do navegador mexe nele)
-    if (palavras.length && n) requestAnimationFrame(function () { mostrarPrimeiro(); setTimeout(mostrarPrimeiro, 120); });
+    desenharSugestoes();
+    var n = ordem.length;
+    // com a página já rolada, os cartões filtrados ficavam acima da tela e
+    // parecia que nada acontecia ("a busca não está funcionando"): leva o
+    // primeiro resultado para a vista, depois do novo layout
+    if (n) requestAnimationFrame(function () { mostrarPrimeiro(); setTimeout(mostrarPrimeiro, 120); });
     if (!palavras.length) status.textContent = "";
     else if (!n) status.textContent = caixa.getAttribute("data-nada");
     else status.textContent = caixa.getAttribute("data-n").replace("%d", n).replace("%d", total);
   }
 
-  function mostrarPrimeiro() {
-    if (!norm(campo.value)) return;   // a busca foi limpa nesse meio-tempo
+  function destino(c) {
+    return c.getAttribute("data-manual") || "#" + c.id;
+  }
+
+  function desenharSugestoes() {
+    sugestoes.textContent = "";
+    sugestoes.hidden = !ordem.length;
+    ordem.slice(0, 14).forEach(function (c, i) {
+      var a = document.createElement("a");
+      a.href = destino(c);
+      a.textContent = nomeDe(c);
+      if (i === 0) a.className = "primeiro";
+      sugestoes.appendChild(a);
+    });
+    if (ordem.length > 14) {
+      var mais = document.createElement("span");
+      mais.textContent = "+" + (ordem.length - 14);
+      sugestoes.appendChild(mais);
+    }
+  }
+
+  // leva um cartão para logo abaixo da barra (no computador, onde ela
+  // acompanha a rolagem) ou, no celular, a caixa de busca para o alto
+  function irAte(card, forcar) {
     var menu = document.querySelector(".guia-menu");
-    var sec = secoes.filter(function (x) { return !x.hidden; })[0];
-    if (!menu || !sec) return;
+    if (!menu || !card) return;
     var fixo = getComputedStyle(menu).position === "sticky";
-    var acima = fixo ? menu.getBoundingClientRect().bottom + 8 : 8;
-    var topo = sec.getBoundingClientRect().top;
+    var topo = card.getBoundingClientRect().top;
     if (!fixo) {
-      // no celular a barra não acompanha: a caixa de busca sobe para o alto
-      // da tela (continua à vista enquanto se digita) e os resultados vêm
-      // logo abaixo dela; só rola se o resultado está fora da tela
-      if (topo > 0 && topo < innerHeight - 80) return;
-      var cx = campo.getBoundingClientRect().top - 8;
-      window.scrollTo({ top: scrollY + cx, behavior: "instant" });
+      if (!forcar && topo > 0 && topo < innerHeight - 80) return;
+      var alvo = forcar ? topo - 8 : campo.getBoundingClientRect().top - 8;
+      window.scrollTo({ top: scrollY + alvo, behavior: "instant" });
       return;
     }
+    var acima = menu.getBoundingClientRect().bottom + 12;
     if (Math.abs(topo - acima) < 4) return;
     window.scrollTo({ top: scrollY + topo - acima, behavior: "instant" });
   }
 
+  function mostrarPrimeiro() {
+    if (!norm(campo.value) || !ordem.length) return;   // limpa nesse meio-tempo
+    irAte(ordem[0], false);
+  }
+
   function abrir() {
-    var v = visiveis();
-    if (v.length !== 1 || !norm(campo.value)) return false;
-    var alvo = v[0].getAttribute("data-manual");
-    if (alvo) location.href = alvo;
-    else v[0].scrollIntoView({ block: "start" });
+    if (!ordem.length || !norm(campo.value)) return false;
+    var c = ordem[0];
+    if (c.getAttribute("data-manual")) location.href = c.getAttribute("data-manual");
+    else irAte(c, true);
     return true;
   }
+
+  sugestoes.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    if (!a || a.getAttribute("href").charAt(0) !== "#") return;
+    var c = document.getElementById(a.getAttribute("href").slice(1));
+    if (!c) return;
+    ev.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    irAte(c, true);
+    setTimeout(function () { irAte(c, true); }, 400);
+  });
 
   campo.addEventListener("input", filtrar);
   campo.addEventListener("keydown", function (ev) {

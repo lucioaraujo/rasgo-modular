@@ -299,6 +299,16 @@ th { color: var(--muted); font: 700 .72rem "DejaVu Sans Mono", monospace; letter
   padding: .6rem; border: 1px solid var(--accent);
 }
 .familia-lista[hidden] { display: none; }
+/* os resultados da busca, em ordem; o primeiro em destaque (6/12/2026) */
+.busca-sugestoes { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.busca-sugestoes[hidden] { display: none; }
+.busca-sugestoes a {
+  padding: .3rem .6rem; border: 1px solid var(--line); color: var(--ink);
+  text-decoration: none; font: 700 .72rem "DejaVu Sans Mono", monospace; letter-spacing: .05em;
+}
+.busca-sugestoes a.primeiro { border-color: var(--accent); color: var(--accent); }
+.busca-sugestoes a:hover, .busca-sugestoes a:focus { border-color: var(--accent); color: var(--accent); }
+.busca-sugestoes span { color: var(--muted); font: 400 .75rem "DejaVu Sans Mono", monospace; }
 .familia-lista a {
   padding: .3rem .6rem; border: 1px solid var(--line); color: var(--ink);
   text-decoration: none; font: 700 .72rem "DejaVu Sans Mono", monospace; letter-spacing: .05em;

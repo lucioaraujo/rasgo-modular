@@ -454,6 +454,20 @@ def html_tecnico(codigo, tipo, familia, tec):
 # autor: "escrevo um módulo que existe, mas ela me retorna que nenhum")
 APELIDOS = {"SIGNAL-IN": "AUDIO-IN audioin", "VERSUS": "COMPARADOR",
             "CUTUP": "CUT-UP", "MIXER": "PALCO"}
+# o nome genérico que se procura, nas quatro línguas (6/12/2026, autor:
+# "deveria aparecer como primeira opção o que eu digitei"): conta como nome,
+# então "filtro" traz o FILTER primeiro, e não quem só cita a palavra
+GENERICOS = {
+    "FILTER": "filtro filtre", "SPACE": "eco echo delay atraso retardo",
+    "HALL": "reverb reverberacao reverberation reverberacion",
+    "CLOCK": "relogio horloge reloj", "NOISE": "ruido bruit",
+    "OSC": "oscilador oscillateur oscillator vco",
+    "SEQUENCE": "sequenciador sequenceur secuenciador sequencer",
+    "ENVELOPE": "envolvente enveloppe adsr", "MIXER": "misturador melangeur mezclador",
+    "VCA": "amplificador amplificateur", "QUANTIZER": "quantizador quantificateur cuantizador",
+    "DRUM": "bateria percussao percussion", "SAMPLER": "amostrador echantillonneur muestreador",
+    "DYNAMICS": "compressor compresseur compresor", "FUNCTION": "lfo",
+}
 
 
 def chave_busca(*textos):
@@ -564,8 +578,12 @@ def pagina(codigo, dados, familias, marca):
             busca = chave_busca(mod["tipo"], APELIDOS.get(mod["tipo"], ""), fam["familia"],
                                 " ".join(didatico["O que é"]) if didatico else "",
                                 verbete[0] if verbete else "")
-            L.append('  <article class="modulo" id="mod-%s" data-busca="%s"%s>'
-                     % (mod["tipo"], html.escape(busca),
+            # os nomes (o tipo e os apelidos), sem hífen: têm prioridade na busca
+            nomes = " ".join(re.sub(r"[^a-z0-9]", "", n.lower())
+                             for n in (mod["tipo"] + " " + APELIDOS.get(mod["tipo"], "") + " "
+                                       + GENERICOS.get(mod["tipo"], "")).split())
+            L.append('  <article class="modulo" id="mod-%s" data-nomes="%s" data-busca="%s"%s>'
+                     % (mod["tipo"], html.escape(nomes), html.escape(busca),
                         ' data-manual="%s"' % manual if manual else ""))
             L.append("    <h3>%s</h3>" % e(mod["tipo"]))
             L.extend(figura_painel(codigo, mod["tipo"]))
