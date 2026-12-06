@@ -38,10 +38,10 @@ TEXTOS = {
  "fr": ("Le TURING tire des valeurs au sort et le QUANTIZER les place dans une gamme.", "Changez SCALE : la même suite devient une autre mélodie. ROOT transpose."),
  "es": ("El TURING sortea valores y el QUANTIZER los pone en una escala.", "Cambie SCALE: la misma secuencia se vuelve otra melodía. ROOT transporta.")},
 "MIXER": {
- "pt": ("Um OSC à esquerda e uma STRING à direita, equilibrados pelo MIXER.", "Mova os PAN e use MUTE para ouvir cada voz sozinha."),
- "en": ("An OSC on the left and a STRING on the right, balanced by MIXER.", "Move the PAN knobs and use MUTE to hear each voice alone."),
- "fr": ("Un OSC à gauche et une STRING à droite, équilibrés par le MIXER.", "Bougez les PAN et utilisez MUTE pour écouter chaque voix seule."),
- "es": ("Un OSC a la izquierda y una STRING a la derecha, equilibrados por el MIXER.", "Mueva los PAN y use MUTE para oír cada voz sola.")},
+ "pt": ("Um OSC à esquerda e uma STRING à direita, equilibrados pelo MIXER.", "Mova os PAN e use MUTE para ouvir cada voz sozinha. Depois gire MODO até Roda: as duas vozes passeiam em volta do lugar que o PAN marcou."),
+ "en": ("An OSC on the left and a STRING on the right, balanced by MIXER.", "Move the PAN knobs and use MUTE to hear each voice alone. Then turn MODO to Roda: the two voices wander around the place their PAN marked."),
+ "fr": ("Un OSC à gauche et une STRING à droite, équilibrés par le MIXER.", "Bougez les PAN et utilisez MUTE pour écouter chaque voix seule. Puis tournez MODO jusqu'à Roda : les deux voix se promènent autour de la place marquée par leur PAN."),
+ "es": ("Un OSC a la izquierda y una STRING a la derecha, equilibrados por el MIXER.", "Mueva los PAN y use MUTE para oír cada voz sola. Luego gire MODO hasta Roda: las dos voces pasean alrededor del lugar que marcó su PAN.")},
 "MASTER": {
  "pt": ("Um OSC passa pelo SWIRL, que separa os dois lados, e o MASTER abre a largura.", "Leve WIDTH de zero ao máximo. Ele age sobre a diferença entre os dois lados do som."),
  "en": ("An OSC goes through SWIRL, which separates the two sides, and MASTER opens the width.", "Take WIDTH from zero to maximum. It acts on the difference between the two sides of the sound."),
